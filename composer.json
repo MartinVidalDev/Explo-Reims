@@ -82,7 +82,30 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+        "start" : [
+            "Composer\\Config::disableProcessTimeout",
+            "symfony serve"
+        ],
+        "fix:phpcs": [
+            "php-cs-fixer fix"
+        ],
+        "test:phpcs" : [
+            "php-cs-fixer fix --dry-run"
+        ],
+        "fix:twigcs" : [
+            "twig-cs-fixer lint"
+        ],
+        "test:twigcs" : [
+            "twig-cs-fixer lint --fix"
         ]
+    },
+    "scripts-descriptions": {
+        "start" : "Run symfony server",
+        "fix:twigcs" : "Fix Twig code with TWIG CS FIXER",
+        "test:twigcs" : "Test Twig code with TWIG CS FIXER",
+        "fix:phpcs": "Fix PHP code with PHP CS Fixer",
+        "test:phpcs" : "Test PHP code with PHP CS Fixer"
     },
     "conflict": {
         "symfony/symfony": "*"
