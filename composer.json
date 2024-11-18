@@ -98,6 +98,15 @@
         ],
         "test:twigcs" : [
             "twig-cs-fixer lint --fix"
+        ],
+        "test:codeception" : [
+            "php vendor/bin/codecept clean",
+            "php vendor/bin/codecept run"
+        ],
+        "test" : [
+            "@test:phpcs",
+            "@test:twigcs",
+            "@test:codeception"
         ]
     },
     "scripts-descriptions": {
@@ -105,7 +114,9 @@
         "fix:twigcs" : "Fix Twig code with TWIG CS FIXER",
         "test:twigcs" : "Test Twig code with TWIG CS FIXER",
         "fix:phpcs": "Fix PHP code with PHP CS Fixer",
-        "test:phpcs" : "Test PHP code with PHP CS Fixer"
+        "test:phpcs" : "Test PHP code with PHP CS Fixer",
+        "test:codeception" : "Initialise test Database before run all the tests",
+        "test" : "Run all the verifications and tests of this project"
     },
     "conflict": {
         "symfony/symfony": "*"
