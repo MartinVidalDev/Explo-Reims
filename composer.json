@@ -107,6 +107,12 @@
             "@test:phpcs",
             "@test:twigcs",
             "@test:codeception"
+        ],
+        "db": [
+            "php bin/console doctrine:database:drop --force --if-exists",
+            "php bin/console doctrine:database:create",
+            "php bin/console doctrine:migrations:migrate --no-interaction",
+            "php bin/console doctrine:fixtures:load --no-interaction"
         ]
     },
     "scripts-descriptions": {
@@ -116,7 +122,8 @@
         "fix:phpcs": "Fix PHP code with PHP CS Fixer",
         "test:phpcs" : "Test PHP code with PHP CS Fixer",
         "test:codeception" : "Initialise test Database before run all the tests",
-        "test" : "Run all the verifications and tests of this project"
+        "test" : "Run all the verifications and tests of this project",
+        "db" : "Forced delete of DB then Create application of following migrations and finnaly generate fake data with faker"
     },
     "conflict": {
         "symfony/symfony": "*"
