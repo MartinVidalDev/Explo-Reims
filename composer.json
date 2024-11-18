@@ -137,6 +137,7 @@
     "require-dev": {
         "codeception/codeception": "*",
         "codeception/module-asserts": "*",
+        "codeception/module-doctrine": "*",
         "codeception/module-symfony": "*",
         "doctrine/doctrine-fixtures-bundle": "*",
         "friendsofphp/php-cs-fixer": "*",
