@@ -85,3 +85,15 @@ composer install
 >  💡 If you don't have a DB, it will be created with “yourBDName” in all cases.
 
 
+
+## Base de Donnée
+
+![](Database.png)
+
+Les champs prenant une heure pour obtenir les minute faire sur le chiffre après la virgules :` /100*60 `:
+
+* time dans Path
+* visitTime dans Place
+* openning dans TimeTable
+* closing dans TimeTable
+
