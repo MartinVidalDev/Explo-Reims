@@ -61,10 +61,17 @@ class Place
     #[ORM\JoinColumn(nullable: false)]
     private ?Category $category = null;
 
+    /**
+     * @var Collection<int, PathOrder>
+     */
+    #[ORM\OneToMany(targetEntity: PathOrder::class, mappedBy: 'place')]
+    private Collection $pathOrder;
+
     public function __construct()
     {
         $this->timeTable = new ArrayCollection();
         $this->accessibility = new ArrayCollection();
+        $this->pathOrder = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -254,6 +261,36 @@ class Place
     public function setCategory(?Category $category): static
     {
         $this->category = $category;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PathOrder>
+     */
+    public function getPathOrder(): Collection
+    {
+        return $this->pathOrder;
+    }
+
+    public function addPathOrder(PathOrder $pathOrder): static
+    {
+        if (!$this->pathOrder->contains($pathOrder)) {
+            $this->pathOrder->add($pathOrder);
+            $pathOrder->setPlace($this);
+        }
+
+        return $this;
+    }
+
+    public function removePathOrder(PathOrder $pathOrder): static
+    {
+        if ($this->pathOrder->removeElement($pathOrder)) {
+            // set the owning side to null (unless already changed)
+            if ($pathOrder->getPlace() === $this) {
+                $pathOrder->setPlace(null);
+            }
+        }
 
         return $this;
     }

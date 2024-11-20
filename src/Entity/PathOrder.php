@@ -16,6 +16,10 @@ class PathOrder
     #[ORM\Column]
     private ?int $position = null;
 
+    #[ORM\ManyToOne(inversedBy: 'pathOrder')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Place $place = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -29,6 +33,18 @@ class PathOrder
     public function setPosition(int $position): static
     {
         $this->position = $position;
+
+        return $this;
+    }
+
+    public function getPlace(): ?Place
+    {
+        return $this->place;
+    }
+
+    public function setPlace(?Place $place): static
+    {
+        $this->place = $place;
 
         return $this;
     }
