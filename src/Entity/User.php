@@ -39,6 +39,9 @@ class User
     #[ORM\OneToMany(targetEntity: Path::class, mappedBy: 'user')]
     private Collection $parcour;
 
+    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    private ?Image $image = null;
+
     public function __construct()
     {
         $this->parcour = new ArrayCollection();
@@ -147,6 +150,18 @@ class User
                 $parcour->setUser(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getImage(): ?Image
+    {
+        return $this->image;
+    }
+
+    public function setImage(?Image $image): static
+    {
+        $this->image = $image;
 
         return $this;
     }
