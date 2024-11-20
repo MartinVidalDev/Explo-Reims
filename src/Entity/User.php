@@ -48,10 +48,17 @@ class User
     #[ORM\OneToMany(targetEntity: Note::class, mappedBy: 'user', orphanRemoval: true)]
     private Collection $notes;
 
+    /**
+     * @var Collection<int, Path>
+     */
+    #[ORM\ManyToMany(targetEntity: Path::class)]
+    private Collection $favoritePath;
+
     public function __construct()
     {
         $this->parcour = new ArrayCollection();
         $this->notes = new ArrayCollection();
+        $this->favoritePath = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -199,6 +206,30 @@ class User
                 $note->setUser(null);
             }
         }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Path>
+     */
+    public function getFavoritePath(): Collection
+    {
+        return $this->favoritePath;
+    }
+
+    public function addFavoritePath(Path $favoritePath): static
+    {
+        if (!$this->favoritePath->contains($favoritePath)) {
+            $this->favoritePath->add($favoritePath);
+        }
+
+        return $this;
+    }
+
+    public function removeFavoritePath(Path $favoritePath): static
+    {
+        $this->favoritePath->removeElement($favoritePath);
 
         return $this;
     }
