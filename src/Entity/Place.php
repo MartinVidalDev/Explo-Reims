@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\PlaceRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PlaceRepository::class)]
@@ -42,6 +44,17 @@ class Place
 
     #[ORM\Column(nullable: true)]
     private ?float $visitTime = null;
+
+    /**
+     * @var Collection<int, TimeTable>
+     */
+    #[ORM\OneToMany(targetEntity: TimeTable::class, mappedBy: 'place', orphanRemoval: true)]
+    private Collection $timeTable;
+
+    public function __construct()
+    {
+        $this->timeTable = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -164,6 +177,36 @@ class Place
     public function setVisitTime(?float $visitTime): static
     {
         $this->visitTime = $visitTime;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, TimeTable>
+     */
+    public function getTimeTable(): Collection
+    {
+        return $this->timeTable;
+    }
+
+    public function addTimeTable(TimeTable $timeTable): static
+    {
+        if (!$this->timeTable->contains($timeTable)) {
+            $this->timeTable->add($timeTable);
+            $timeTable->setPlace($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTimeTable(TimeTable $timeTable): static
+    {
+        if ($this->timeTable->removeElement($timeTable)) {
+            // set the owning side to null (unless already changed)
+            if ($timeTable->getPlace() === $this) {
+                $timeTable->setPlace(null);
+            }
+        }
 
         return $this;
     }

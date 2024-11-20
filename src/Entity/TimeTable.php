@@ -22,6 +22,10 @@ class TimeTable
     #[ORM\Column]
     private ?float $closing = null;
 
+    #[ORM\ManyToOne(inversedBy: 'timeTable')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Place $place = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -59,6 +63,18 @@ class TimeTable
     public function setClosing(float $closing): static
     {
         $this->closing = $closing;
+
+        return $this;
+    }
+
+    public function getPlace(): ?Place
+    {
+        return $this->place;
+    }
+
+    public function setPlace(?Place $place): static
+    {
+        $this->place = $place;
 
         return $this;
     }
