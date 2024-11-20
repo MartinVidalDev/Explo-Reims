@@ -51,9 +51,16 @@ class Place
     #[ORM\OneToMany(targetEntity: TimeTable::class, mappedBy: 'place', orphanRemoval: true)]
     private Collection $timeTable;
 
+    /**
+     * @var Collection<int, Accessibility>
+     */
+    #[ORM\ManyToMany(targetEntity: Accessibility::class, inversedBy: 'places')]
+    private Collection $accessibility;
+
     public function __construct()
     {
         $this->timeTable = new ArrayCollection();
+        $this->accessibility = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -207,6 +214,30 @@ class Place
                 $timeTable->setPlace(null);
             }
         }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Accessibility>
+     */
+    public function getAccessibility(): Collection
+    {
+        return $this->accessibility;
+    }
+
+    public function addAccessibility(Accessibility $accessibility): static
+    {
+        if (!$this->accessibility->contains($accessibility)) {
+            $this->accessibility->add($accessibility);
+        }
+
+        return $this;
+    }
+
+    public function removeAccessibility(Accessibility $accessibility): static
+    {
+        $this->accessibility->removeElement($accessibility);
 
         return $this;
     }
