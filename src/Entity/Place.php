@@ -73,12 +73,22 @@ class Place
     #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'place')]
     private Collection $images;
 
+    #[ORM\Column(nullable: true)]
+    private ?float $note = null;
+
+    /**
+     * @var Collection<int, Note>
+     */
+    #[ORM\OneToMany(targetEntity: Note::class, mappedBy: 'place')]
+    private Collection $notes;
+
     public function __construct()
     {
         $this->timeTable = new ArrayCollection();
         $this->accessibility = new ArrayCollection();
         $this->pathOrder = new ArrayCollection();
         $this->images = new ArrayCollection();
+        $this->notes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -326,6 +336,48 @@ class Place
             // set the owning side to null (unless already changed)
             if ($image->getPlace() === $this) {
                 $image->setPlace(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getNote(): ?float
+    {
+        return $this->note;
+    }
+
+    public function setNote(?float $note): static
+    {
+        $this->note = $note;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Note>
+     */
+    public function getNotes(): Collection
+    {
+        return $this->notes;
+    }
+
+    public function addNote(Note $note): static
+    {
+        if (!$this->notes->contains($note)) {
+            $this->notes->add($note);
+            $note->setPlace($this);
+        }
+
+        return $this;
+    }
+
+    public function removeNote(Note $note): static
+    {
+        if ($this->notes->removeElement($note)) {
+            // set the owning side to null (unless already changed)
+            if ($note->getPlace() === $this) {
+                $note->setPlace(null);
             }
         }
 
