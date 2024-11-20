@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\PathRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PathRepository::class)]
@@ -34,6 +36,17 @@ class Path
 
     #[ORM\OneToOne(cascade: ['persist', 'remove'])]
     private ?Image $image = null;
+
+    /**
+     * @var Collection<int, PathOrder>
+     */
+    #[ORM\OneToMany(targetEntity: PathOrder::class, mappedBy: 'path', orphanRemoval: true)]
+    private Collection $PathOrder;
+
+    public function __construct()
+    {
+        $this->PathOrder = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -120,6 +133,36 @@ class Path
     public function setImage(?Image $image): static
     {
         $this->image = $image;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PathOrder>
+     */
+    public function getPathOrder(): Collection
+    {
+        return $this->PathOrder;
+    }
+
+    public function addPathOrder(PathOrder $pathOrder): static
+    {
+        if (!$this->PathOrder->contains($pathOrder)) {
+            $this->PathOrder->add($pathOrder);
+            $pathOrder->setPath($this);
+        }
+
+        return $this;
+    }
+
+    public function removePathOrder(PathOrder $pathOrder): static
+    {
+        if ($this->PathOrder->removeElement($pathOrder)) {
+            // set the owning side to null (unless already changed)
+            if ($pathOrder->getPath() === $this) {
+                $pathOrder->setPath(null);
+            }
+        }
 
         return $this;
     }
