@@ -54,11 +54,18 @@ class User
     #[ORM\ManyToMany(targetEntity: Path::class)]
     private Collection $favoritePath;
 
+    /**
+     * @var Collection<int, Place>
+     */
+    #[ORM\ManyToMany(targetEntity: Place::class)]
+    private Collection $favoritePlace;
+
     public function __construct()
     {
         $this->parcour = new ArrayCollection();
         $this->notes = new ArrayCollection();
         $this->favoritePath = new ArrayCollection();
+        $this->favoritePlace = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -230,6 +237,30 @@ class User
     public function removeFavoritePath(Path $favoritePath): static
     {
         $this->favoritePath->removeElement($favoritePath);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Place>
+     */
+    public function getFavoritePlace(): Collection
+    {
+        return $this->favoritePlace;
+    }
+
+    public function addFavoritePlace(Place $favoritePlace): static
+    {
+        if (!$this->favoritePlace->contains($favoritePlace)) {
+            $this->favoritePlace->add($favoritePlace);
+        }
+
+        return $this;
+    }
+
+    public function removeFavoritePlace(Place $favoritePlace): static
+    {
+        $this->favoritePlace->removeElement($favoritePlace);
 
         return $this;
     }
