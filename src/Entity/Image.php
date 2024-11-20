@@ -17,6 +17,9 @@ class Image
     #[ORM\Column(type: Types::BLOB)]
     private $image = null;
 
+    #[ORM\ManyToOne(inversedBy: 'images')]
+    private ?Place $place = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -30,6 +33,18 @@ class Image
     public function setImage($image): static
     {
         $this->image = $image;
+
+        return $this;
+    }
+
+    public function getPlace(): ?Place
+    {
+        return $this->place;
+    }
+
+    public function setPlace(?Place $place): static
+    {
+        $this->place = $place;
 
         return $this;
     }
