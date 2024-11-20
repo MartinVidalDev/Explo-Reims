@@ -9,3 +9,15 @@
 - **VIDAL Martin**      (vida0018)
 
 ## Installation / Configuration
+
+## Base de Donnée
+
+![](Database.png)
+
+Les champs prenant une heure pour obtenir les minute faire sur le chiffre après la virgules :` /100*60 `:
+
+* time dans Path
+* visitTime dans Place
+* openning dans TimeTable
+* closing dans TimeTable
+
