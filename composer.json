@@ -41,6 +41,7 @@
         "symfony/ux-turbo": "^2.21",
         "symfony/validator": "6.4.*",
         "symfony/web-link": "6.4.*",
+        "symfony/webpack-encore-bundle": "^2.2",
         "symfony/yaml": "6.4.*",
         "twig/extra-bundle": "^2.12|^3.0",
         "twig/twig": "^2.12|^3.0"
@@ -79,10 +80,14 @@
             "importmap:install": "symfony-cmd"
         },
         "post-install-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "npm install",
+            "npm run build"
         ],
         "post-update-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "npm install",
+            "npm run build"
         ],
         "start" : [
             "Composer\\Config::disableProcessTimeout",
@@ -127,7 +132,9 @@
         "test:phpcs" : "Test PHP code with PHP CS Fixer",
         "test:codeception" : "Initialise test Database before run all the tests",
         "test" : "Run all the verifications and tests of this project",
-        "db" : "Forced delete of DB then Create application of following migrations and finnaly generate fake data with faker"
+        "db" : "Forced delete of DB then Create application of following migrations and finnaly generate fake data with faker",
+        "npm install" : "This command installs all necessary dependencies (e.g. Tailwind CSS, Webpack Encore).",
+        "npm run build" : "This will generate the necessary files in the public/build folder"
     },
     "conflict": {
         "symfony/symfony": "*"
