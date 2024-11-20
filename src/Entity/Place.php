@@ -57,6 +57,10 @@ class Place
     #[ORM\ManyToMany(targetEntity: Accessibility::class, inversedBy: 'places')]
     private Collection $accessibility;
 
+    #[ORM\ManyToOne(inversedBy: 'places')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Category $category = null;
+
     public function __construct()
     {
         $this->timeTable = new ArrayCollection();
@@ -238,6 +242,18 @@ class Place
     public function removeAccessibility(Accessibility $accessibility): static
     {
         $this->accessibility->removeElement($accessibility);
+
+        return $this;
+    }
+
+    public function getCategory(): ?Category
+    {
+        return $this->category;
+    }
+
+    public function setCategory(?Category $category): static
+    {
+        $this->category = $category;
 
         return $this;
     }
