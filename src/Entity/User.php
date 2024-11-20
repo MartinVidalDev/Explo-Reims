@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
@@ -30,6 +32,17 @@ class User
 
     #[ORM\Column]
     private ?bool $admin = null;
+
+    /**
+     * @var Collection<int, Path>
+     */
+    #[ORM\OneToMany(targetEntity: Path::class, mappedBy: 'user')]
+    private Collection $parcour;
+
+    public function __construct()
+    {
+        $this->parcour = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -104,6 +117,36 @@ class User
     public function setAdmin(bool $admin): static
     {
         $this->admin = $admin;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Path>
+     */
+    public function getParcour(): Collection
+    {
+        return $this->parcour;
+    }
+
+    public function addParcour(Path $parcour): static
+    {
+        if (!$this->parcour->contains($parcour)) {
+            $this->parcour->add($parcour);
+            $parcour->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeParcour(Path $parcour): static
+    {
+        if ($this->parcour->removeElement($parcour)) {
+            // set the owning side to null (unless already changed)
+            if ($parcour->getUser() === $this) {
+                $parcour->setUser(null);
+            }
+        }
 
         return $this;
     }
