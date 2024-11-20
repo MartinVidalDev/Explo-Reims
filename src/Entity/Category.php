@@ -21,6 +21,9 @@ class Category
     #[ORM\OneToMany(targetEntity: Place::class, mappedBy: 'category')]
     private Collection $places;
 
+    #[ORM\Column(length: 30)]
+    private ?string $name = null;
+
     public function __construct()
     {
         $this->places = new ArrayCollection();
@@ -57,6 +60,18 @@ class Category
                 $place->setCategory(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): static
+    {
+        $this->name = $name;
 
         return $this;
     }
