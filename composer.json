@@ -93,6 +93,11 @@
             "Composer\\Config::disableProcessTimeout",
             "symfony serve"
         ],
+        "start-dev" : [
+            "Composer\\Config::disableProcessTimeout",
+            "symfony serve -d",
+            "npm run watch"
+        ],
         "fix:phpcs": [
             "php-cs-fixer fix"
         ],
@@ -126,6 +131,7 @@
     },
     "scripts-descriptions": {
         "start" : "Run symfony server",
+        "start-dev" : "Start Symfony server in background and watch for changes in assets (e.g., CSS, JS) during development",
         "fix:twigcs" : "Fix Twig code with TWIG CS FIXER",
         "test:twigcs" : "Test Twig code with TWIG CS FIXER",
         "fix:phpcs": "Fix PHP code with PHP CS Fixer",
