@@ -2,8 +2,12 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>{% block title %}{% endblock %}</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"/>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
         {% endblock %}
@@ -13,7 +17,39 @@
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
     </head>
-    <body>
+    <body class="bg-pastel">
+    <div class="">
+        <p class="
+        fixed bottom-20 left-1/2 -translate-x-1/2 z-10
+        bg-gold hover:bg-white border-2 border-[#422800]-2 rounded-[30px] shadow-[4px_4px_0_0_#422800] text-white
+        cursor-pointer inline-block font-semibold text-lg px-5 leading-[50px] text-center no-underline select-none
+        touch-manipulation">
+            CARTE
+        </p>
+    </div>
+        <nav class="flex justify-between h-16 items-center bg-primary">
+            <img class="max-w-12 max-h-12 pl-2.5" src="{{ asset('images/logo.svg') }}" />
+            <div class="border-t-2 border-zinc-300 fixed bottom-0 left-0 w-full grid content-center">
+                <ul class="flex justify-around pt-1 bg-primary font-medieval">
+                    <li class="flex flex-col items-center">
+                        <i class='bx bx-home-alt text-3xl'></i>
+                        <p>Accueil</p>
+                    </li>
+                    <li class="flex flex-col items-center">
+                        <i class='bx bx-trip text-3xl'></i>
+                        <p>Parcours</p>
+                    </li>
+                    <li class="flex flex-col items-center">
+                        <i class='bx bx-buildings text-3xl'></i>
+                        <p>Lieux</p>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <i class="bx bx-search-alt text-3xl pr-2.5"></i>
+                <i class="bx bxs-user text-3xl pr-2.5"></i>
+            </div>
+        </nav>
         {% block body %}{% endblock %}
     </body>
 </html>
