@@ -28,24 +28,28 @@
         </p>
     </div>
         <nav class="flex justify-between h-16 items-center bg-primary">
-            <img class="max-w-12 max-h-12 pl-2.5" src="{{ asset('images/logo.svg') }}" />
-            <div class="border-t-2 border-zinc-300 fixed bottom-0 left-0 w-full grid content-center">
-                <ul class="flex justify-around pt-1 bg-primary font-medieval">
-                    <li class="flex flex-col items-center">
-                        <i class='bx bx-home-alt text-3xl'></i>
+            <div class="flex items-center">
+            <img class="w-10 h-10 ml-2.5" src="{{ asset('images/logo.svg') }}" alt="couronne"/>
+            <h1 class="font-medieval hidden text-4xl font-extrabold ml-3 pt-2 z-10 md:block">Explo'Reims</h1>
+            </div>
+            <div class="box-border border-t-2 border-zinc-300 fixed bottom-0 left-0 w-full grid content-center md:static md:border-none">
+                <ul class="box-border flex justify-around pt-1 bg-primary font-medieval md:justify-end md:pt-0 md:text-lg md:font-bold
+                           md:pr-5 md:bg-none">
+                    <li class="flex flex-col items-center md:mr-5">
+                        <i class='bx bx-home-alt text-3xl md:hidden'></i>
                         <p>Accueil</p>
                     </li>
-                    <li class="flex flex-col items-center">
-                        <i class='bx bx-trip text-3xl'></i>
+                    <li class="flex flex-col items-center md:mr-5">
+                        <i class='bx bx-trip text-3xl md:hidden'></i>
                         <p>Parcours</p>
                     </li>
-                    <li class="flex flex-col items-center">
-                        <i class='bx bx-buildings text-3xl'></i>
+                    <li class="flex flex-col items-center md:mr-5">
+                        <i class='bx bx-buildings text-3xl md:hidden'></i>
                         <p>Lieux</p>
                     </li>
                 </ul>
             </div>
-            <div>
+            <div class="flex flex-row">
                 <i class="bx bx-search-alt text-3xl pr-2.5"></i>
                 <i class="bx bxs-user text-3xl pr-2.5"></i>
             </div>
