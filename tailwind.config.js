@@ -5,7 +5,17 @@ module.exports = {
     "./templates/**/*.html.twig",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        medieval: ['"MedievalSharp"', 'cursive']
+      },
+
+      colors: {
+        primary: '#f6eccf',
+        pastel: '#c4c4a5',
+        gold: '#c7aa5f'
+      }
+    },
   },
   plugins: [],
 }
