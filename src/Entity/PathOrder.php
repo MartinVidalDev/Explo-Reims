@@ -53,12 +53,12 @@ class PathOrder
         return $this;
     }
 
-    public function getPath(): ?Itinerary
+    public function getItinerary(): ?Itinerary
     {
         return $this->itinerary;
     }
 
-    public function setPath(?Itinerary $itinerary): static
+    public function setItinerary(?Itinerary $itinerary): static
     {
         $this->itinerary = $itinerary;
 

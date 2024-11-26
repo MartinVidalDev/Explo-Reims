@@ -171,7 +171,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->Itinerary;
     }
 
-    public function addParcour(Itinerary $Itinerary): static
+    public function addItinerary(Itinerary $Itinerary): static
     {
         if (!$this->Itinerary->contains($Itinerary)) {
             $this->Itinerary->add($Itinerary);
@@ -181,7 +181,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function removeParcour(Itinerary $itinerary): static
+    public function removeItinerary(Itinerary $itinerary): static
     {
         if ($this->Itinerary->removeElement($itinerary)) {
             // set the owning side to null (unless already changed)
@@ -243,7 +243,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->favoriteItinerary;
     }
 
-    public function addFavoritePath(Itinerary $favoritePath): static
+    public function addFavoriteItinerary(Itinerary $favoritePath): static
     {
         if (!$this->favoriteItinerary->contains($favoritePath)) {
             $this->favoriteItinerary->add($favoritePath);
@@ -252,7 +252,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function removeFavoritePath(Itinerary $favoritePath): static
+    public function removeFavoriteItinerary(Itinerary $favoritePath): static
     {
         $this->favoriteItinerary->removeElement($favoritePath);
 
