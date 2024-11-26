@@ -33,7 +33,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $pass = null;
 
     #[ORM\Column]
-    private ?bool $admin = null;
+    private array $roles = [];
 
     /**
      * @var Collection<int, Itinerary>
@@ -144,14 +144,21 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return (string) $this->email;
     }
 
-    public function isAdmin(): ?bool
+    /**
+     * @see UserInterface
+     */
+    public function getRoles(): array
     {
-        return $this->admin;
+        $roles = $this->roles;
+        // guarantee every user at least has ROLE_USER
+        $roles[] = 'ROLE_USER';
+
+        return array_unique($roles);
     }
 
-    public function setAdmin(bool $admin): static
+    public function setRoles(array $roles): static
     {
-        $this->admin = $admin;
+        $this->roles = $roles;
 
         return $this;
     }
