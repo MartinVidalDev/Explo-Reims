@@ -34,10 +34,10 @@ class User
     private ?bool $admin = null;
 
     /**
-     * @var Collection<int, Path>
+     * @var Collection<int, Itinerary>
      */
-    #[ORM\OneToMany(targetEntity: Path::class, mappedBy: 'user')]
-    private Collection $parcour;
+    #[ORM\OneToMany(targetEntity: Itinerary::class, mappedBy: 'user')]
+    private Collection $Itinerary;
 
     #[ORM\OneToOne(cascade: ['persist', 'remove'])]
     private ?Image $image = null;
@@ -49,10 +49,10 @@ class User
     private Collection $notes;
 
     /**
-     * @var Collection<int, Path>
+     * @var Collection<int, Itinerary>
      */
-    #[ORM\ManyToMany(targetEntity: Path::class)]
-    private Collection $favoritePath;
+    #[ORM\ManyToMany(targetEntity: Itinerary::class)]
+    private Collection $favoriteItinerary;
 
     /**
      * @var Collection<int, Place>
@@ -62,9 +62,9 @@ class User
 
     public function __construct()
     {
-        $this->parcour = new ArrayCollection();
+        $this->Itinerary = new ArrayCollection();
         $this->notes = new ArrayCollection();
-        $this->favoritePath = new ArrayCollection();
+        $this->favoriteItinerary = new ArrayCollection();
         $this->favoritePlace = new ArrayCollection();
     }
 
@@ -146,29 +146,29 @@ class User
     }
 
     /**
-     * @return Collection<int, Path>
+     * @return Collection<int, Itinerary>
      */
-    public function getParcour(): Collection
+    public function getItinerary(): Collection
     {
-        return $this->parcour;
+        return $this->Itinerary;
     }
 
-    public function addParcour(Path $parcour): static
+    public function addParcour(Itinerary $Itinerary): static
     {
-        if (!$this->parcour->contains($parcour)) {
-            $this->parcour->add($parcour);
-            $parcour->setUser($this);
+        if (!$this->Itinerary->contains($Itinerary)) {
+            $this->Itinerary->add($Itinerary);
+            $Itinerary->setUser($this);
         }
 
         return $this;
     }
 
-    public function removeParcour(Path $parcour): static
+    public function removeParcour(Itinerary $itinerary): static
     {
-        if ($this->parcour->removeElement($parcour)) {
+        if ($this->Itinerary->removeElement($itinerary)) {
             // set the owning side to null (unless already changed)
-            if ($parcour->getUser() === $this) {
-                $parcour->setUser(null);
+            if ($itinerary->getUser() === $this) {
+                $itinerary->setUser(null);
             }
         }
 
@@ -218,25 +218,25 @@ class User
     }
 
     /**
-     * @return Collection<int, Path>
+     * @return Collection<int, Itinerary>
      */
     public function getFavoritePath(): Collection
     {
-        return $this->favoritePath;
+        return $this->favoriteItinerary;
     }
 
-    public function addFavoritePath(Path $favoritePath): static
+    public function addFavoritePath(Itinerary $favoritePath): static
     {
-        if (!$this->favoritePath->contains($favoritePath)) {
-            $this->favoritePath->add($favoritePath);
+        if (!$this->favoriteItinerary->contains($favoritePath)) {
+            $this->favoriteItinerary->add($favoritePath);
         }
 
         return $this;
     }
 
-    public function removeFavoritePath(Path $favoritePath): static
+    public function removeFavoritePath(Itinerary $favoritePath): static
     {
-        $this->favoritePath->removeElement($favoritePath);
+        $this->favoriteItinerary->removeElement($favoritePath);
 
         return $this;
     }

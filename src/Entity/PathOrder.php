@@ -22,7 +22,7 @@ class PathOrder
 
     #[ORM\ManyToOne(inversedBy: 'PathOrder')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Path $path = null;
+    private ?Itinerary $itinerary = null;
 
     public function getId(): ?int
     {
@@ -53,14 +53,14 @@ class PathOrder
         return $this;
     }
 
-    public function getPath(): ?Path
+    public function getPath(): ?Itinerary
     {
-        return $this->path;
+        return $this->itinerary;
     }
 
-    public function setPath(?Path $path): static
+    public function setPath(?Itinerary $itinerary): static
     {
-        $this->path = $path;
+        $this->itinerary = $itinerary;
 
         return $this;
     }
