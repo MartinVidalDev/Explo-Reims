@@ -30,7 +30,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $phone = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $pass = null;
+    private ?string $password = null;
 
     #[ORM\Column]
     private array $roles = [];
@@ -123,14 +123,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getPass(): ?string
+    public function getPassword(): ?string
     {
-        return $this->pass;
+        return $this->passwordword;
     }
 
-    public function setPass(string $pass): static
+    public function setPassword(string $password): static
     {
-        $this->pass = $pass;
+        $this->passwordword = $password;
 
         return $this;
     }
