@@ -125,12 +125,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getPassword(): ?string
     {
-        return $this->passwordword;
+        return $this->password;
     }
 
     public function setPassword(string $password): static
     {
-        $this->passwordword = $password;
+        $this->password = $password;
 
         return $this;
     }
