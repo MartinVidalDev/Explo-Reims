@@ -3,6 +3,7 @@
 namespace App\Factory;
 
 use App\Entity\Category;
+use Zenstruck\Foundry\LazyValue;
 use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
 
 /**
@@ -34,7 +35,7 @@ final class CategoryFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'name' => mb_convert_case(self::faker()->word(), MB_CASE_TITLE, 'UTF-8'),
+            'name' => LazyValue::new(fn () => mb_convert_case(self::faker()->word(), MB_CASE_TITLE, 'UTF-8')),
         ];
     }
 
