@@ -2,22 +2,22 @@
 
 namespace App\Repository;
 
-use App\Entity\Path;
+use App\Entity\Itinerary;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Path>
+ * @extends ServiceEntityRepository<Itinerary>
  */
 class PathRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Path::class);
+        parent::__construct($registry, Itinerary::class);
     }
 
     //    /**
-    //     * @return Path[] Returns an array of Path objects
+    //     * @return Itinerary[] Returns an array of Itinerary objects
     //     */
     //    public function findByExampleField($value): array
     //    {
@@ -31,7 +31,7 @@ class PathRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-    //    public function findOneBySomeField($value): ?Path
+    //    public function findOneBySomeField($value): ?Itinerary
     //    {
     //        return $this->createQueryBuilder('p')
     //            ->andWhere('p.exampleField = :val')

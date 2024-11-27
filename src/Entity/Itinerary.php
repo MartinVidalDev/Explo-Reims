@@ -8,7 +8,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PathRepository::class)]
-class Path
+class Itinerary
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
