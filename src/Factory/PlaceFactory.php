@@ -28,6 +28,8 @@ final class PlaceFactory extends PersistentProxyObjectFactory
      */
     protected function defaults(): array|callable
     {
+        $name = ['Cathedrale', 'Musee', 'Burger King', 'La Marotte', 'Bowling', 'Laser Game'];
+
         return [
             'PostalCode' => '51100',
             'address' => self::faker()->address(),
@@ -35,7 +37,7 @@ final class PlaceFactory extends PersistentProxyObjectFactory
             'city' => 'Reims',
             'latitude' => self::faker()->randomFloat(6, 3.9667, 4.05),
             'longitude' => self::faker()->randomFloat(6, 49.2167, 49.2833),
-            'name' => self::faker()->name(10),
+            'name' => self::faker()->randomElement($name),
         ];
     }
 
