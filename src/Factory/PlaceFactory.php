@@ -40,7 +40,7 @@ final class PlaceFactory extends PersistentProxyObjectFactory
             'name' => self::faker()->randomElement($name),
             'price_min' => self::faker()->randomFloat(2, 0, 4),
             'price_max' => self::faker()->randomFloat(2, 4, 8),
-            'visite_time' => self::faker()->randomFloat(2, 0.5, 2),
+            'visit_time' => self::faker()->randomFloat(2, 0.5, 2),
         ];
     }
 
