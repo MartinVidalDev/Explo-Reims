@@ -3,6 +3,7 @@
 namespace App\Factory;
 
 use App\Entity\Place;
+use Zenstruck\Foundry\LazyValue;
 use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
 
 /**
@@ -28,13 +29,13 @@ final class PlaceFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'PostalCode' => self::faker()->randomNumber(),
-            'address' => self::faker()->text(100),
-            'category' => CategoryFactory::new(),
-            'city' => self::faker()->text(30),
-            'latitude' => self::faker()->randomFloat(),
-            'longitude' => self::faker()->randomFloat(),
-            'name' => self::faker()->text(30),
+            'PostalCode' => '51100',
+            'address' => self::faker()->address(),
+            'category' => LazyValue::new(fn () => null),
+            'city' => 'Reims',
+            'latitude' => self::faker()->randomFloat(6, 3.9667, 4.05),
+            'longitude' => self::faker()->randomFloat(6, 49.2167, 49.2833),
+            'name' => self::faker()->name(10),
         ];
     }
 
@@ -44,6 +45,6 @@ final class PlaceFactory extends PersistentProxyObjectFactory
     protected function initialize(): static
     {
         return $this// ->afterInstantiate(function(Place $place): void {})
-            ;
+        ;
     }
 }
