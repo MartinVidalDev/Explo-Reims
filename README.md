@@ -102,4 +102,4 @@ Les champs prenant une heure pour obtenir les minute faire sur le chiffre après
 In the development context, here are some users you can use to log to the app, all of them having the password **test** :
 
 - Admin : **admin@example.com**, **root@example.com**
-- User : **skibidi@toilet.com**
+- User : **alain.proviste@example.com**

@@ -25,9 +25,9 @@ class UserFixtures extends Fixture
             'roles' => ['ROLE_ADMIN'],
         ])->getPassword();
         UserFactory::createOne([
-            'email' => 'skibidi@toilet.com',
-            'firstname' => 'Skibidi',
-            'lastname' => 'Toilet',
+            'email' => 'alain.proviste@example.com',
+            'firstname' => 'Alain',
+            'lastname' => 'Proviste',
             'password' => 'test',
             'roles' => ['ROLE_USER'],
         ])->getPassword();
