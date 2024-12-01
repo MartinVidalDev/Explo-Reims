@@ -38,6 +38,9 @@ final class PlaceFactory extends PersistentProxyObjectFactory
             'latitude' => self::faker()->randomFloat(6, 3.9667, 4.05),
             'longitude' => self::faker()->randomFloat(6, 49.2167, 49.2833),
             'name' => self::faker()->randomElement($name),
+            'price_min' => self::faker()->randomFloat(2, 0, 4),
+            'price_max' => self::faker()->randomFloat(2, 4, 8),
+            'visite_time' => self::faker()->randomFloat(2, 0.5, 2),
         ];
     }
 
