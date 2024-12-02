@@ -14,4 +14,9 @@ class Note extends Fixture
 
         $manager->flush();
     }
+
+    public function getDependencies(): array
+    {
+        return [];
+    }
 }
