@@ -31,9 +31,11 @@ final class ItineraryFactory extends PersistentProxyObjectFactory
      */
     protected function defaults(): array|callable
     {
+        $itineraryName = mb_convert_case(self::faker()->word(), MB_CASE_TITLE, 'UTF-8');
+
         return [
-            'name' => self::faker()->text(30),
-            'user' => null, // TODO add App\Entity\User type manually
+            'name' => $itineraryName,
+            'description' => self::faker()->text(150),
         ];
     }
 
