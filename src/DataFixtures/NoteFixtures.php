@@ -5,7 +5,7 @@ namespace App\DataFixtures;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
-class Note extends Fixture
+class NoteFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
