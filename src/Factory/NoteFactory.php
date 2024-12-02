@@ -32,8 +32,7 @@ final class NoteFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'note' => self::faker()->randomNumber(),
-            'user' => UserFactory::new(),
+            'note' => self::faker()->randomNumber(5),
         ];
     }
 
