@@ -31,11 +31,7 @@ final class PathOrderFactory extends PersistentProxyObjectFactory
      */
     protected function defaults(): array|callable
     {
-        return [
-            'itinerary' => ItineraryFactory::random(),
-            'place' => PlaceFactory::random(),
-            'position' => self::faker()->numberBetween(1, 10),
-        ];
+        return [];
     }
 
     /**
