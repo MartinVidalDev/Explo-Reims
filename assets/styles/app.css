@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+.lieu-category {
+    display: flex;
+    flex-direction: column;
+    margin: 1em;
+}
 .leaflet-popup-content-wrapper {
     text-align: center;
 }

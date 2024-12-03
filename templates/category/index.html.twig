@@ -3,5 +3,11 @@
 {% block title %}Catégories{% endblock %}
 
 {% block body %}
+    {% for category in categories %}
+    <li><a href="{{ path('app_category_show', id: category.id) }}" class="category">{{ category.name }}</a></li>
+        {% for place in category.places %}
+            <a href="{{ path('app_place_show', id: place.id) }}" class="lieu-category">{{ place.name }} {{ place.note }}</a>
+        {% endfor %}
+    {% endfor %}
 
 {% endblock %}
