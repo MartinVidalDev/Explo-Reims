@@ -13,6 +13,7 @@ class CategoryController extends AbstractController
     public function index(CategoryRepository $categoryRepository): Response
     {
         $categories = $categoryRepository->findAll();
+
         return $this->render('category/index.html.twig', [
             'categories' => $categories,
         ]);
