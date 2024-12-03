@@ -27,18 +27,19 @@ final class ImageFactory extends PersistentProxyObjectFactory
     /**
      * Default values for the Image entity attributes.
      * It generates simulated binary data for the BLOB type.
-     * For example with a base64 encoded image of cats.
-     *
+     * Create images with picsum then download in base 64.
+     * And place is either null or defined.
      */
     protected function defaults(): array|callable
     {
-        $imageBinary = base64_encode(self::faker()->image(null, 640, 480, 'cats', false));
+        $imageUrl = 'https://picsum.photos/640/480';
+
+        $imageBinary = base64_encode(file_get_contents($imageUrl));
 
         return [
             'image' => $imageBinary,
             'place' => null,
         ];
-
     }
 
     /**
