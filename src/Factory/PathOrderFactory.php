@@ -31,6 +31,7 @@ final class PathOrderFactory extends PersistentProxyObjectFactory
      */
     protected function defaults(): array|callable
     {
+        return [];
     }
 
     /**
