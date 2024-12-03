@@ -16,6 +16,20 @@ class PlaceRepository extends ServiceEntityRepository
         parent::__construct($registry, Place::class);
     }
 
+    /**
+     * This query return the id, latitude, longitude and description attributes of PlaceEntity.
+     *
+     * @return Place[]
+     */
+    public function findPlaceLocation(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->select('p.id, p.name, p.latitude, p.longitude, p.description')
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+
     //    /**
     //     * @return Place[] Returns an array of Place objects
     //     */

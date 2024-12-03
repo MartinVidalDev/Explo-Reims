@@ -3,5 +3,18 @@
 {% block title %}Carte{% endblock %}
 
 {% block body %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
+    <!--
+        This div element is used to pass JSON data from the Symfony controller to the Twig view,
+        and then make it accessible to JavaScript with data-* attribute.
+    -->
+    <div id="places" data-places="{{ places|escape('html_attr') }}"></div>
+
+    <div class="bg-pastel text-primary">
+        <div id="map" class="z-10 w-full h-screen border border-gold rounded-lg shadow-lg"></div>
+    </div>
+
+    <script src="{{ asset('js/map.js') }}"></script>
 {% endblock %}
