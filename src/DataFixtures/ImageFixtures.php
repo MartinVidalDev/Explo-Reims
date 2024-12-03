@@ -13,7 +13,7 @@ class ImageFixtures extends Fixture
         // $product = new Product();
         // $manager->persist($product);
 
-        ImageFactory::createMany(10);
+        ImageFactory::createMany(3);
         $manager->flush();
     }
 }
