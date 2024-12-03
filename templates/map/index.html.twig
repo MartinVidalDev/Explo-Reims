@@ -3,5 +3,12 @@
 {% block title %}Carte{% endblock %}
 
 {% block body %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
+    <div class="bg-pastel text-primary">
+        <div id="map" class="z-10 w-full h-screen border border-gold rounded-lg shadow-lg"></div>
+    </div>
+
+    <script src="{{ asset('js/map.js') }}"></script>
 {% endblock %}
