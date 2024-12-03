@@ -14,8 +14,8 @@ class NoteFixtures extends Fixture
     {
         NoteFactory::createMany(50, function () {
             return [
-                'user_id' => UserFactory::random()->getId(),
-                'place_id' => PlaceFactory::random()->getId(),
+                'user_id' => UserFactory::random(),
+                'place_id' => PlaceFactory::random(),
             ];
         });
     }
