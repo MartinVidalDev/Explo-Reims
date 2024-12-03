@@ -1,11 +1,10 @@
-let map = L.map('map').setView([51.505, -0.09], 13);
+let map = L.map('map').setView([49.25, 4.0333], 13);
 
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-}).addTo(map);
+let Jawg_Streets = L.tileLayer('https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token={accessToken}', {
+    attribution: '<a href="https://jawg.io" title="Tiles Courtesy of Jawg Maps" target="_blank">&copy; <b>Jawg</b>Maps</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    minZoom: 0,
+    maxZoom: 40,
+    accessToken: 'uEbi9BXnUOY9p9bOMfqbunp6uai7xWz7CLzv4v75m1OlbAjXuM38PjGDD6uUJcGF'
+});
 
-L.marker([51.505, -0.09])
-    .addTo(map)
-    .bindPopup('Carte initialisée!')
-    .openPopup();
+Jawg_Streets.addTo(map);
