@@ -16,6 +16,9 @@ module.exports = {
         pastel: '#c4c4a5',
         gold: '#c7aa5f',
         almond_pastel: '#FEF0CB',
+        dark_blue: '#0D234B',
+        dark_gold: '#B79629',
+        burgundy_red: '#540321'
       },
       boxShadow: {
         'map-button': '2px 4px 0px 0px rgba(0, 0, 0, 0.77)',
