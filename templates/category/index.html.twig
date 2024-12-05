@@ -1,25 +1,32 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Catégories{% endblock %}
+{% block title %}Explo'Reims | Catégories{% endblock %}
+
+{% set allNote = 0.0 %}
+{% set nbNote = 0 %}
 
 {% block body %}
-    <main>
-        {% for category in categories %}
-            <li>
-                <div class="flex items-center my-7">
-                    <div class="flex-1 border-t-4 border-dark_gold"></div>
-                    <a href="category/{{ category.id }}"><h1 class="font-medieval font-semibold" style="font-size:40px">{{ category.name }}</h1></a>
-                    <div class="flex-1 border-t-4 border-dark_gold"></div>
-                </div>
-                <section class="flex flex-col px-5 mx-auto mb-6 w-full max-w-6xl">
-                    {{ include('_places_list.html.twig', {places: category.places}) }}
-                </section>
-            </li>
-        {% endfor %}
-    </main>
-    {{ include('_map_button.html.twig') }}
-    {{ include(('_footer.html.twig')) }}
-
-
+    {% for category in categories %}
+        <li>
+            <a class="category">{{ category.name }}</a>
+            <a class="lieu-category">
+                {% for place in category.places %}
+                    {% for note in place.notes %}
+                        {% set allNote = allNote + note.note%}
+                        {% set nbNote = nbNote+1 %}
+                    {% endfor %}
+                    <span class="lieu">
+                <span class="lieu-image">
+                    {% for image in place.images %}
+                        {{ image.image }}
+                    {% endfor %}
+                </span>
+                <span class="lieu-nom">{{ place.name }}</span>
+                <span class="lieu-note">{{ (allNote/nbNote)|round(1, 'floor') }}</span>
+            </span>
+                {% endfor %}
+            </a>
+        </li>
+    {% endfor %}
 
 {% endblock %}
