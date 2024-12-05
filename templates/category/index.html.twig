@@ -1,13 +1,32 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Catégories{% endblock %}
+{% block title %}Explo'Reims | Catégories{% endblock %}
+
+{% set allNote = 0.0 %}
+{% set nbNote = 0 %}
 
 {% block body %}
     {% for category in categories %}
-    <li><a href="{{ path('app_category_show', {id: category.id }) }}" class="category">{{ category.name }}</a></li>
-        {% for place in category.places %}
-            <a  class="lieu-category">{{ place.name }} {{ place.note }}</a>
-        {% endfor %}
+        <li>
+            <a class="category">{{ category.name }}</a>
+            <a class="lieu-category">
+                {% for place in category.places %}
+                    {% for note in place.notes %}
+                        {% set allNote = allNote + note.note%}
+                        {% set nbNote = nbNote+1 %}
+                    {% endfor %}
+                    <span class="lieu">
+                <span class="lieu-image">
+                    {% for image in place.images %}
+                        {{ image.image }}
+                    {% endfor %}
+                </span>
+                <span class="lieu-nom">{{ place.name }}</span>
+                <span class="lieu-note">{{ (allNote/nbNote)|round(1, 'floor') }}</span>
+            </span>
+                {% endfor %}
+            </a>
+        </li>
     {% endfor %}
 
 {% endblock %}
