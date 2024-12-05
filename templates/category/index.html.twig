@@ -1,25 +1,32 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Catégories{% endblock %}
+{% block title %}Explo'Reims | Catégories{% endblock %}
+
+{% set allNote = 0.0 %}
+{% set nbNote = 0 %}
 
 {% block body %}
-    <main class="w-full max-w-6xl mx-auto flex flex-col px-5">
-        <h1 class="font-montserrat text-dark_blue font-bold mt-10 text-4xl">Catégories</h1>
-        {% for category in categories %}
-            <section class="flex flex-col mb-6">
-                <div class="flex items-center my-7">
-                    <div class="flex-1 border-t-4 border-dark_gold"></div>
-                    <h2 class="mx-2 text-2xl sm:text-4xl font-medieval font-semibold text-dark_blue text-center">{{ category.name }}</h2>
-                    <div class="flex-1 border-t-4 border-dark_gold"></div>
-                </div>
-                {% if category.places|length == 0 %}
-                    <span class="font-montserrat text-dark_blue italic font-medium">Aucun lieu pour cette catégorie.</span>
-                {% else %}
-                    {{ include('_places_list.html.twig', {places: category.places}) }}
-                {% endif %}
-            </section>
-        {% endfor %}
-    </main>
-    {{ include('_map_button.html.twig') }}
-    {{ include(('_footer.html.twig')) }}
+    {% for category in categories %}
+        <li>
+            <a class="category">{{ category.name }}</a>
+            <a class="lieu-category">
+                {% for place in category.places %}
+                    {% for note in place.notes %}
+                        {% set allNote = allNote + note.note%}
+                        {% set nbNote = nbNote+1 %}
+                    {% endfor %}
+                    <span class="lieu">
+                <span class="lieu-image">
+                    {% for image in place.images %}
+                        {{ image.image }}
+                    {% endfor %}
+                </span>
+                <span class="lieu-nom">{{ place.name }}</span>
+                <span class="lieu-note">{{ (allNote/nbNote)|round(1, 'floor') }}</span>
+            </span>
+                {% endfor %}
+            </a>
+        </li>
+    {% endfor %}
+
 {% endblock %}
