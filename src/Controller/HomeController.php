@@ -17,6 +17,7 @@ class HomeController extends AbstractController
     {
         $place = $placeRepository->findOneBy(['id' => 2]);
         $averageRate = $noteRepository->getPlaceAverageRating(2) ? round($noteRepository->getPlaceAverageRating(2), 1) : 0;
+        $countRate = $noteRepository->getPlaceRateCount(2);
 
         $place->setNote($averageRate);
 
@@ -25,6 +26,7 @@ class HomeController extends AbstractController
 
         return $this->render('home/index.html.twig', [
             'place' => $place,
+            'count_rate' => $countRate,
         ]);
     }
 

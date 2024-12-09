@@ -26,6 +26,16 @@ class NoteRepository extends ServiceEntityRepository
         return $qb->getQuery()->getSingleScalarResult();
     }
 
+    public function getPlaceRateCount(int $id)
+    {
+        $qb = $this->createQueryBuilder('n')
+            ->select('COUNT(n.id)')
+            ->where('n.place = :id')
+            ->setParameter('id', $id);
+
+        return $qb->getQuery()->getSingleScalarResult();
+    }
+
     //    /**
     //     * @return NoteFixtures[] Returns an array of NoteFixtures objects
     //     */
