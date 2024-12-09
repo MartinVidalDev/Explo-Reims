@@ -13,24 +13,53 @@
                 <p class="leading-8">Que vous soyez de passage ou résident, laissez-vous inspirer par les lieux incontournables de la ville.</p>
             </div>
         </section>
-        <section class="flex flex-col px-5 mb-6">
+        <section class="flex flex-col px-5 mb-6 w-full ">
             <div class="flex items-center my-7">
                 <div class="flex-1 border-t-4 border-dark_gold"></div>
                 <h2 class="mx-2 text-4xl font-medieval font-semibold text-dark_blue text-center">Notre sélection</h2>
                 <div class="flex-1 border-t-4 border-dark_gold"></div>
             </div>
-            <div class="flex flex-col font-montserrat font-semibold w-48 tracking-tight bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
-                <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="https://placedog.net/300/600"  alt="placeholder"/>
-                <div class="px-2 pb-2">
-                    <p class="text-dark_blue text-base">{{ place.name }}</p>
-                    <div class="flex text-burgundy_red mb-6 items-center">
-                        {% for i in 0..4 %}
-                        <i class="bx bxs-star"></i>
-                        {% endfor %}
-                        <span>(10)</span>
+            <div class="flex gap-5 pb-2 w-full overflow-x-auto scrollbar scrollbar-thumb-dark_gold scrollbar-track-transparent">
+                <div class="flex flex-col font-montserrat font-semibold w-48 shrink-0 tracking-tight bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+                    <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="https://placedog.net/300/600"  alt="placeholder"/>
+                    <div class="px-2 pb-2">
+                        <p class="text-dark_blue text-base">{{ place.name }}</p>
+                        <div class="flex text-burgundy_red mb-6 items-center">
+                            {% for i in 0..4 %}
+                            <i class="bx bxs-star"></i>
+                            {% endfor %}
+                            <span>(10)</span>
+                        </div>
+                        <p class="w-fit text-dark_gold ml-auto">En savoir plus</p>
                     </div>
-                    <p class="w-fit text-dark_gold ml-auto">En savoir plus</p>
                 </div>
+                <div class="flex flex-col font-montserrat font-semibold w-48 shrink-0 tracking-tight bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+                    <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="https://placedog.net/300/600"  alt="placeholder"/>
+                    <div class="px-2 pb-2">
+                        <p class="text-dark_blue text-base">{{ place.name }}</p>
+                        <div class="flex text-burgundy_red mb-6 items-center">
+                            {% for i in 0..4 %}
+                                <i class="bx bxs-star"></i>
+                            {% endfor %}
+                            <span>(10)</span>
+                        </div>
+                        <p class="w-fit text-dark_gold ml-auto">En savoir plus</p>
+                    </div>
+                </div>
+                <div class="flex flex-col font-montserrat font-semibold w-48 shrink-0 tracking-tight bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+                    <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="https://placedog.net/300/600"  alt="placeholder"/>
+                    <div class="px-2 pb-2">
+                        <p class="text-dark_blue text-base">{{ place.name }}</p>
+                        <div class="flex text-burgundy_red mb-6 items-center">
+                            {% for i in 0..4 %}
+                                <i class="bx bxs-star"></i>
+                            {% endfor %}
+                            <span>(10)</span>
+                        </div>
+                        <p class="w-fit text-dark_gold ml-auto">En savoir plus</p>
+                    </div>
+                </div>
+
             </div>
         </section>
         <section class="flex flex-col px-5">
