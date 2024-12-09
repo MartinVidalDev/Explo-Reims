@@ -2,6 +2,8 @@
 
 {% block title %}Explo'Reims{% endblock %}
 
+{% dump(place) %}
+
 {% block body %}
     <main>
         <section class="flex flex-col h-mobile-landing-page-height md:h-md-landing-page-height w-full
@@ -19,14 +21,14 @@
                 <h2 class="mx-2 text-4xl font-medieval font-semibold text-dark_blue text-center">Notre sélection</h2>
                 <div class="flex-1 border-t-4 border-dark_gold"></div>
             </div>
-            <div class="flex gap-5 pb-2 w-full overflow-x-auto scrollbar scrollbar-thumb-dark_gold scrollbar-track-transparent">
+            <div class="flex gap-6 pb-2 w-full overflow-x-auto scrollbar scrollbar-thumb-dark_gold scrollbar-track-transparent">
                 <div class="flex flex-col font-montserrat font-semibold w-48 shrink-0 tracking-tight bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
                     <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="https://placedog.net/300/600"  alt="placeholder"/>
                     <div class="px-2 pb-2">
-                        <p class="text-dark_blue text-base">{{ place.name }}</p>
+                        <p class="text-dark_blue text-base">{{ place.name }} {{ place.note }}</p>
                         <div class="flex text-burgundy_red mb-6 items-center">
                             {% for i in 0..4 %}
-                            <i class="bx bxs-star"></i>
+                            <i class="bx bx-star"></i>
                             {% endfor %}
                             <span>(10)</span>
                         </div>
@@ -59,7 +61,6 @@
                         <p class="w-fit text-dark_gold ml-auto">En savoir plus</p>
                     </div>
                 </div>
-
             </div>
         </section>
         <section class="flex flex-col px-5">

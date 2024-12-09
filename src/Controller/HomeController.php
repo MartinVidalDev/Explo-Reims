@@ -2,7 +2,9 @@
 
 namespace App\Controller;
 
+use App\Repository\NoteRepository;
 use App\Repository\PlaceRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -11,9 +13,15 @@ use Symfony\Component\Routing\Attribute\Route;
 class HomeController extends AbstractController
 {
     #[Route('/home', name: 'app_home')]
-    public function index(PlaceRepository $placeRepository): Response
+    public function index(PlaceRepository $placeRepository, NoteRepository $noteRepository, EntityManagerInterface $entityManager): Response
     {
-        $place = $placeRepository->findOneBy(['id' => 1]);
+        $place = $placeRepository->findOneBy(['id' => 2]);
+        $averageRate = $noteRepository->getPlaceAverageRating(2) ? round($noteRepository->getPlaceAverageRating(2), 1) : 0;
+
+        $place->setNote($averageRate);
+
+        $entityManager->persist($place);
+        $entityManager->flush();
 
         return $this->render('home/index.html.twig', [
             'place' => $place,
