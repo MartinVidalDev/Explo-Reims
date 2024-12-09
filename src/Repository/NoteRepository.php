@@ -16,7 +16,7 @@ class NoteRepository extends ServiceEntityRepository
         parent::__construct($registry, Note::class);
     }
 
-    public function getPlaceAverageRating(int $id)
+    public function getPlaceAverageRating(int $id): ?float
     {
         $qb = $this->createQueryBuilder('n')
             ->select('AVG(n.note)')
@@ -26,7 +26,7 @@ class NoteRepository extends ServiceEntityRepository
         return $qb->getQuery()->getSingleScalarResult();
     }
 
-    public function getPlaceRateCount(int $id)
+    public function getPlaceRateCount(int $id): ?int
     {
         $qb = $this->createQueryBuilder('n')
             ->select('COUNT(n.id)')
