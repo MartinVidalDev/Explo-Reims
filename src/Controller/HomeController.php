@@ -15,18 +15,28 @@ class HomeController extends AbstractController
     #[Route('/home', name: 'app_home')]
     public function index(PlaceRepository $placeRepository, NoteRepository $noteRepository, EntityManagerInterface $entityManager): Response
     {
-        $place = $placeRepository->findOneBy(['id' => 2]);
-        $averageRate = $noteRepository->getPlaceAverageRating(2) ? round($noteRepository->getPlaceAverageRating(2), 1) : 0;
-        $countRate = $noteRepository->getPlaceRateCount(2);
+        // Comme il s'agit que de notre sélection, les lieux choisis ne sont pas importants, donc j'ai pris les 3 premiers.
+        $selectionPlaces = $placeRepository->findBy(['id' => [1, 2, 3]]);
+        // Ce tableau contiendra le nombre de notes pour chaque lieu.
+        $ratesCounts = [];
 
-        $place->setNote($averageRate);
+        foreach ($selectionPlaces as $place) {
+            // Gestion de la note moyenne du lieu : calcul, sauvegarde et enregistrement dans la bd (moyenne de 0 s'il n'a aucune note)
+            $averageRate = $noteRepository->getPlaceAverageRating($place->getId()) ? round($noteRepository->getPlaceAverageRating($place->getId()), 1) : 0;
 
-        $entityManager->persist($place);
-        $entityManager->flush();
+            $place->setNote($averageRate);
+
+            $entityManager->persist($place);
+            $entityManager->flush();
+
+            // On récupère le nombre de notes pour chaque lieu (ou 0 s'il n'a aucune note)
+            $ratesCount = $noteRepository->getPlaceRateCount($place->getId()) ? $noteRepository->getPlaceRateCount($place->getId()) : 0;
+            $ratesCounts[$place->getId()] = $ratesCount;
+        }
 
         return $this->render('home/index.html.twig', [
-            'place' => $place,
-            'count_rate' => $countRate,
+            'selection_places' => $selectionPlaces,
+            'rates_counts' => $ratesCounts,
         ]);
     }
 

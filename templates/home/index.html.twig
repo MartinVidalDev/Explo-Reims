@@ -2,8 +2,6 @@
 
 {% block title %}Explo'Reims{% endblock %}
 
-{% dump(place) %}
-
 {% block body %}
     <main>
         <section class="flex flex-col h-mobile-landing-page-height md:h-md-landing-page-height w-full
@@ -22,6 +20,7 @@
                 <div class="flex-1 border-t-4 border-dark_gold"></div>
             </div>
             <div class="flex gap-6 pb-2 w-full overflow-x-auto scrollbar scrollbar-thumb-dark_gold scrollbar-track-transparent">
+                {% for place in selection_places %}
                 <div class="flex flex-col font-montserrat font-semibold w-48 shrink-0 tracking-tight bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
                     <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="https://placedog.net/300/600"  alt="placeholder"/>
                     <div class="px-2 pb-2">
@@ -47,37 +46,12 @@
                                     {% endfor %}
                                 {% endif %}
                             {% endif %}
-                            <span class="ml-1 block">{{ place.note }} ({{ count_rate }})</span>
+                            <span class="ml-1 block">{{ place.note }} ({{ rates_counts[place.id] }})</span>
                         </div>
                         <p class="w-fit text-dark_gold ml-auto">En savoir plus</p>
                     </div>
                 </div>
-                <div class="flex flex-col font-montserrat font-semibold w-48 shrink-0 tracking-tight bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
-                    <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="https://placedog.net/300/600"  alt="placeholder"/>
-                    <div class="px-2 pb-2">
-                        <p class="text-dark_blue text-base">{{ place.name }}</p>
-                        <div class="flex text-burgundy_red mb-6 items-center">
-                            {% for i in 0..4 %}
-                                <i class="bx bxs-star"></i>
-                            {% endfor %}
-                            <span>(10)</span>
-                        </div>
-                        <p class="w-fit text-dark_gold ml-auto">En savoir plus</p>
-                    </div>
-                </div>
-                <div class="flex flex-col font-montserrat font-semibold w-48 shrink-0 tracking-tight bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
-                    <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="https://placedog.net/300/600"  alt="placeholder"/>
-                    <div class="px-2 pb-2">
-                        <p class="text-dark_blue text-base">{{ place.name }}</p>
-                        <div class="flex text-burgundy_red mb-6 items-center">
-                            {% for i in 0..4 %}
-                                <i class="bx bxs-star"></i>
-                            {% endfor %}
-                            <span>(10)</span>
-                        </div>
-                        <p class="w-fit text-dark_gold ml-auto">En savoir plus</p>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
         </section>
         <section class="flex flex-col px-5">
@@ -86,18 +60,39 @@
                 <h2 class="mx-2 text-4xl font-medieval font-semibold text-dark_blue text-center">Autour de vous</h2>
                 <div class="flex-1 border-t-4 border-dark_gold"></div>
             </div>
-            <div class="flex flex-col font-montserrat font-semibold w-48 tracking-tight bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
-                <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="https://placedog.net/500/500"  alt="placeholder"/>
-                <div class="px-2 pb-2">
-                    <p class="text-dark_blue text-base">{{ place.name }}</p>
-                    <div class="flex text-burgundy_red mb-6 items-center">
-                        {% for i in 0..4 %}
-                            <i class="bx bxs-star"></i>
-                        {% endfor %}
-                        <span>(10)</span>
+            <div class="flex gap-6 pb-2 w-full overflow-x-auto scrollbar scrollbar-thumb-dark_gold scrollbar-track-transparent">
+                {% for place in selection_places %}
+                    <div class="flex flex-col font-montserrat font-semibold w-48 shrink-0 tracking-tight bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+                        <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="https://placedog.net/300/600"  alt="placeholder"/>
+                        <div class="px-2 pb-2">
+                            <p class="text-dark_blue text-base">{{ place.name }}</p>
+                            {% set rate = place.note %}
+                            {% set nb_full_stars = rate|round(0, 'floor') %}
+                            {% set nb_empty_stars = 5 - nb_full_stars %}
+                            <div class="flex text-burgundy_red mb-6 items-center">
+                                {% for i in range(nb_full_stars, 1) %}
+                                    <i class="bx bxs-star"></i>
+                                {% endfor %}
+                                {% if rate < 5 %}
+                                    {% if rate - nb_full_stars >= 0.5 %}
+                                        <i class="bx bxs-star-half"></i>
+                                        {% if nb_full_stars < 4 %}
+                                            {% for i in range(nb_empty_stars - 1, 1) %}
+                                                <i class="bx bx-star"></i>
+                                            {% endfor %}
+                                        {% endif %}
+                                    {% else %}
+                                        {% for i in range(nb_empty_stars, 1) %}
+                                            <i class="bx bx-star"></i>
+                                        {% endfor %}
+                                    {% endif %}
+                                {% endif %}
+                                <span class="ml-1 block">{{ place.note }} ({{ rates_counts[place.id] }})</span>
+                            </div>
+                            <p class="w-fit text-dark_gold ml-auto">En savoir plus</p>
+                        </div>
                     </div>
-                    <p class="w-fit text-dark_gold ml-auto">En savoir plus</p>
-                </div>
+                {% endfor %}
             </div>
         </section>
     </main>
