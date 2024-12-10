@@ -61,9 +61,11 @@ class HomeController extends AbstractController
         }
 
         // TODO:  Places "Autour de vous"
+        $nearPlaces = [];
 
         return $this->render('home/index.html.twig', [
             'selection_places' => $selectionPlaces,
+            'near_places' => $nearPlaces,
             'rates_counts' => $ratesCounts,
             'images' => $images,
         ]);
