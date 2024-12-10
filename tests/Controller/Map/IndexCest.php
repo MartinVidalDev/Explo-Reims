@@ -1,5 +1,6 @@
 <?php
 
+
 namespace App\Tests\Controller\Map;
 
 use App\Factory\CategoryFactory;
