@@ -45,7 +45,6 @@ class HomeController extends AbstractController
             if ($image) {
                 // Get the BLOB field of the image
                 $imageData = $image->getImage();
-                dump($imageData);
 
                 // If this is a stream, we have to read the content
                 if (is_resource($imageData)) {
