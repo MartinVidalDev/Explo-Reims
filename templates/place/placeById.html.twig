@@ -6,8 +6,9 @@
             {% for image in place.images %}
                 <img src="{{ path('app_imageById',{id: image.id}) }}" alt="image">
             {% endfor %}
-            {% if place.images is null %}
-                <img src="{{ path('app_imageById',{id: image.id}) }}" alt="image">
+            {% if place.images ?? true %}
+                <img src="{{ asset('/images/default.jpg')}}" alt="image">
+            {% endif %}
         </div>
     </section>
     <section class = "description">
