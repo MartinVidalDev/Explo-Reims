@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <section class = "image">
+        <div class="flex gap-6 pb-2 pt-2 w-full overflow-x-auto scrollbar scrollbar-thumb-dark_gold scrollbar-track-transparent">
+            {% for image in place.images %}
+                <img src="{{ path('app_imageById',{id: image.id}) }}" alt="image">
+            {% endfor %}
+            {% if place.images is null %}
+                <img src="{{ path('app_imageById',{id: image.id}) }}" alt="image">
+        </div>
+    </section>
+    <section class = "description">
+        <p>{{ place.description }}</p>
+    </section>
+    <section class = "content">
+
+    </section>
+{% endblock %}
