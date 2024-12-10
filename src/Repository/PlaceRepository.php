@@ -75,6 +75,19 @@ class PlaceRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function findAllForOne(int $id): ?Place
+    {
+        return $this->createQueryBuilder('p')
+            ->AddSelect('a as accessibility, t as timeTable, c as category, i as image')
+            ->LeftJoin('p.accessibility', 'a')
+            ->LeftJoin('p.timeTable', 't')
+            ->LeftJoin('p.category', 'c')
+            ->LeftJoin('p.images', 'i')
+            ->where('p.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
     //    /**
     //     * @return Place[] Returns an array of Place objects
     //     */
