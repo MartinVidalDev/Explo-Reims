@@ -1,9 +1,7 @@
 <?php
 
-
 namespace App\Tests\Controller\Map;
 
-use App\Entity\Place;
 use App\Factory\CategoryFactory;
 use App\Factory\PlaceFactory;
 use App\Tests\Support\ControllerTester;
