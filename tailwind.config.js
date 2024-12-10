@@ -24,7 +24,8 @@ module.exports = {
         'map-button': '2px 4px 0px 0px rgba(0, 0, 0, 0.77)',
       },
       screens: {
-        'h700': { 'raw': '(max-height: 700px)' },
+        'max-h700': { 'raw': '(max-height: 700px)' },
+        'min-h800': { 'raw': '(min-height: 800px)' },
       },
       height: {
         'mobile-landing-page-height': 'calc(100vh - 8rem)',
