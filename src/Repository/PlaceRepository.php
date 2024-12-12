@@ -30,6 +30,26 @@ class PlaceRepository extends ServiceEntityRepository
         ;
     }
 
+    public function findNearbyPlaces(float $latitude, float $longitude, float $radius = 5): array
+    {
+        return $this->createQueryBuilder('p')
+            ->select('p,
+            (6371 * acos(
+                cos(radians(:latitude))
+                * cos(radians(p.latitude))
+                * cos(radians(p.longitude) - radians(:longitude))
+                + sin(radians(:latitude))
+                * sin(radians(p.latitude))
+            )) AS distance')
+            ->having('distance <= :radius')
+            ->setParameter('latitude', $latitude)
+            ->setParameter('longitude', $longitude)
+            ->setParameter('radius', $radius)
+            ->orderBy('distance', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return Place[] Returns an array of Place objects
     //     */

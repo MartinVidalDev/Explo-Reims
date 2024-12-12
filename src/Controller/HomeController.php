@@ -8,6 +8,7 @@ use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -17,7 +18,8 @@ class HomeController extends AbstractController
     public function index(PlaceRepository $placeRepository,
         NoteRepository $noteRepository,
         ImageRepository $imageRepository,
-        EntityManagerInterface $entityManager): Response
+        EntityManagerInterface $entityManager,
+        Request $request): Response
     {
         // Because it is only our selection, I decided to choose the first 3 places, but the choice isn't important
         $selectionPlaces = $placeRepository->findBy(['id' => [1, 2, 3]]);
@@ -61,13 +63,22 @@ class HomeController extends AbstractController
         }
 
         // TODO:  Places "Autour de vous"
-        $nearPlaces = [];
+        $latitude = $request->query->get('latitude');
+        $longitude = $request->query->get('longitude');
+        $nearbyPlaces = [];
+
+        if ($latitude && $longitude) {
+            $nearbyPlaces = $placeRepository->findNearbyPlaces($latitude, $longitude);
+            dump($nearbyPlaces);
+        }
 
         return $this->render('home/index.html.twig', [
             'selection_places' => $selectionPlaces,
-            'near_places' => $nearPlaces,
+            'nearby_places' => $nearbyPlaces,
             'rates_counts' => $ratesCounts,
             'images' => $images,
+            'latitude' => $latitude,
+            'longitude' => $longitude,
         ]);
     }
 
