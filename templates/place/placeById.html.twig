@@ -7,7 +7,7 @@
         }
     </style>
     <section class = "image">
-        <div class="flex w-full overflow-x-auto ">
+        <div class="flex w-full overflow-x-auto m-0">
             {% for image in place.images %}
                 <img src="{{ path('app_imageById',{id: image.id}) }}" alt="image">
             {% endfor %}
@@ -17,9 +17,22 @@
         </div>
     </section>
     <section class = "description border-t-4 border-t-gold py-2 ">
-        <button class='bx bx-map bg-blue-500 hover:bg-blue-700 text-white rounded-full p-1 '></button>
+        <button class='justify-self-end bx bx-map bg-blue-500 hover:bg-blue-700 text-white rounded-full p-1 text-xl'></button>
+        <h2 class = "">{{ place.name }}</h2>
         <p>{{ place.description }}</p>
-    <section class = "content">
-
     </section>
+    <div class = "content flex flex-row flex-1 p-1 border-r border-black">
+        <div class = "Timetable flex flex-column border-2 border-gold">
+                <h3> Horaires </h3>
+            {% for timetable in  place.timetable %}
+                <p> timetable.day | timetable.opening | timetable.closing </p>
+            {% endfor %}
+            {% if place.timetable is empty %}
+                <p> pas d'horaire disponible </p>
+            {% endif %}
+        </div>
+        <div class = "Autre">
+            <p> {{ place.category.name }}</p>
+        </div>
+    </div>
 {% endblock %}
