@@ -8,6 +8,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Truculenta:opsz,wght@12..72,100..900&display=swap" rel="stylesheet">
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
         {% endblock %}
@@ -16,24 +18,30 @@
         <nav class="bg-primary">
             <div class="flex justify-between h-16 items-center bg-primary lg:max-w-6xl lg:m-auto">
                 <div class="flex items-center">
-                <img class="w-10 h-10 ml-2.5" src="{{ asset('images/logo.svg') }}" alt="couronne"/>
-                <h1 class="font-medieval hidden text-4xl font-extrabold ml-3 pt-2 z-40 md:block">Explo'Reims</h1>
+                    <a href="{{ path('app_home') }}"><img class="w-10 h-10 ml-2.5" src="{{ asset('images/logo.svg') }}" alt="couronne"/></a>
+                    <h1 class="font-medieval hidden text-4xl font-extrabold ml-3 pt-2 z-40 md:block">Explo'Reims</h1>
                 </div>
                 <div class="z-30 box-border border-t-2 border-zinc-300 fixed bottom-0 left-0 w-full grid content-center md:static md:border-none">
                     <ul class="box-border flex justify-around pt-1 bg-primary font-medieval font-bold md:justify-end md:pt-0 md:text-xl
                                md:pr-5 md:bg-none lg:text-xl">
-                        <li class="flex flex-col items-center md:mr-5">
-                            <i class='bx bx-home-alt text-3xl md:hidden'></i>
-                            <p>Accueil</p>
-                        </li>
-                        <li class="flex flex-col items-center md:mr-5">
-                            <i class='bx bx-trip text-3xl md:hidden'></i>
-                            <p>Parcours</p>
-                        </li>
-                        <li class="flex flex-col items-center md:mr-5">
-                            <i class='bx bx-buildings text-3xl md:hidden'></i>
-                            <p>Lieux</p>
-                        </li>
+                        <a href="{{ path('app_home') }}">
+                            <li class="flex flex-col items-center md:mr-5">
+                                <i class='bx bx-home-alt text-3xl md:hidden'></i>
+                                <p>Accueil</p>
+                            </li>
+                        </a>
+                        <a href="{{ path('app_itinerary') }}">
+                            <li class="flex flex-col items-center md:mr-5">
+                                <i class='bx bx-trip text-3xl md:hidden'></i>
+                                <p>Parcours</p>
+                            </li>
+                        </a>
+                        <a href="{{ path('app_place') }}">
+                            <li class="flex flex-col items-center md:mr-5">
+                                <i class='bx bx-buildings text-3xl md:hidden'></i>
+                                <p>Lieux</p>
+                            </li>
+                        </a>
                     </ul>
                 </div>
                 <div class="flex flex-row">

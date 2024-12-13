@@ -34,7 +34,7 @@ final class ImageFactory extends PersistentProxyObjectFactory
     {
         $imageUrl = 'https://picsum.photos/640/480';
 
-        $imageBinary = base64_encode(file_get_contents($imageUrl));
+        $imageBinary = file_get_contents($imageUrl);
 
         return [
             'image' => $imageBinary,
