@@ -59,17 +59,53 @@ class HomeController extends AbstractController
                 // If the place has no image, we will use the default image
                 $images[$place->getId()] = '/images/default.jpg';
             }
-
         }
 
-        // TODO:  Places "Autour de vous"
+        // Nearby Places
         $latitude = $request->query->get('latitude');
         $longitude = $request->query->get('longitude');
         $nearbyPlaces = [];
 
         if ($latitude && $longitude) {
-            $nearbyPlaces = $placeRepository->findNearbyPlaces($latitude, $longitude);
+            $nearbyPlaces = $placeRepository->findNearbyPlaces($latitude, $longitude, 3.8);
             dump($nearbyPlaces);
+            if ($nearbyPlaces) {
+                foreach ($nearbyPlaces as $place) {
+                    if (!isset($ratesCounts[$place->getId()])) {
+                        // Average note management: querying, saving and updating (0 if query returns null)
+                        $averageRate = $noteRepository->getPlaceAverageRating($place->getId()) ? round($noteRepository->getPlaceAverageRating($place->getId()), 1) : 0;
+
+                        $place->setNote($averageRate);
+
+                        $entityManager->persist($place);
+                        $entityManager->flush();
+
+                        // Get number of ratings for this place and saving it in the array (0 if query returns null)
+                        $ratesCount = $noteRepository->getPlaceRateCount($place->getId()) ? $noteRepository->getPlaceRateCount($place->getId()) : 0;
+                        $ratesCounts[$place->getId()] = $ratesCount;
+
+                        // For the Images, we will either query for the Image with the place_id or use a default image
+                        $image = $imageRepository->getOneImageByPlaceId($place->getId());
+                        dump($image);
+
+                        if ($image) {
+                            // Get the BLOB field of the image
+                            $imageData = $image->getImage();
+
+                            // If this is a stream, we have to read the content
+                            if (is_resource($imageData)) {
+                                $imageData = stream_get_contents($imageData);
+                            }
+
+                            // Then we convert the string in base64 and save the source in the array that will be sent to the view
+                            $images[$place->getId()] = 'data:image/jpeg;base64,'.base64_encode($imageData);
+                        } else {
+                            // If the place has no image, we will use the default image
+                            $images[$place->getId()] = '/images/default.jpg';
+                        }
+                    }
+                }
+            }
         }
 
         return $this->render('home/index.html.twig', [

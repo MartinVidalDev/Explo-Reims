@@ -30,8 +30,7 @@
             {% if nearby_places %}
                 {{ include('_places_list.html.twig', {places: nearby_places}) }}
             {% elseif latitude and longitude %}
-                <span class="font-montserrat text-dark_blue italic font-medium">Latitude : {{ latitude }}</span>
-                <span class="font-montserrat text-dark_blue italic font-medium">Longitude : {{ longitude }}</span>
+                <span class="font-montserrat text-dark_blue italic font-medium">Aucun lieu proche trouvé.</span>
             {% else %}
                 <span class="font-montserrat text-dark_blue italic font-medium" id="share-location">Partagez votre localisation.</span>
             {% endif %}

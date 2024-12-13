@@ -30,9 +30,15 @@ class PlaceRepository extends ServiceEntityRepository
         ;
     }
 
-    public function findNearbyPlaces(float $latitude, float $longitude, float $radius = 5): array
+    /**
+     * Get Return Places that are within the radius.
+     *
+     * @return Place[] Places that are within the radius
+     */
+    public function findNearbyPlaces(float $latitude, float $longitude, float $radius = 8): array
     {
-        return $this->createQueryBuilder('p')
+        // Using Haversine Formula
+        $results = $this->createQueryBuilder('p')
             ->select('p,
             (6371 * acos(
                 cos(radians(:latitude))
@@ -48,6 +54,8 @@ class PlaceRepository extends ServiceEntityRepository
             ->orderBy('distance', 'ASC')
             ->getQuery()
             ->getResult();
+
+        return array_map(fn ($row) => $row[0], $results);
     }
 
     //    /**
