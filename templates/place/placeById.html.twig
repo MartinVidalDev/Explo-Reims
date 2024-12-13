@@ -16,28 +16,29 @@
             {% endif %}
         </div>
     </section>
-    <section class = "relative description border-t-4 border-t-gold py-2 ">
+    <section class = "relative description border-t-4 border-t-gold py-2">
         <a class='absolute top-1 right-1 bx bx-map bg-blue-500 hover:bg-blue-700 text-white rounded-full p-1 text-xl'
            href = "{{ path('app_map') }}"></a>
         <h2 class = "text-2xl">{{ place.name }}</h2>
         <p>{{ place.description }}</p>
     </section>
-    <div class = "content flex flex-row flex-1 p-1 border-r border-black">
-        <div class = "Timetable border-2 border-gold m-0 gap-4">
-            <h3 class="ml-1 text-xl"> Horaires </h3>
-            <div class = "grid grid-cols-3">
-            {% for timetable in  place.timetable %}
-                <p class = "m-0.5"> {{ timetable.day }}</p>
-                <p class = "m-0.5"> {{ timetable.opening }}</p>
-                <p class = "m-0.5"> {{ timetable.closing }}</p>
-            {% endfor %}
-            {% if place.timetable is empty %}
-                <p class = "m-0.5"> Aucun horaire disponible </p>
-            {% endif %}
-            </div>
+    <div class = "Timetable border-2 border-gold gap-4 m-2 flex-grow-0">
+        <h3 class="ml-1 text-xl"> Horaires </h3>
+        <div class = "grid grid-cols-3">
+        {% for timetable in  place.timetable %}
+            <p class = "m-0.5"> {{ timetable.day }}</p>
+            <p class = "m-0.5"> {{ timetable.opening|round(0, 'floor') }}h {{ ((timetable.opening-timetable.opening|round(0, 'floor'))/100*6000)|round(0,'floor') }}min</p>
+            <p class = "m-0.5"> {{ timetable.closing|round(0, 'floor') }}h {{ ((timetable.closing-timetable.closing|round(0, 'floor'))/100*6000)|round(0,'floor') }}min</p>
+        {% endfor %}
         </div>
-        <div class = "Autre ml-1">
-            <p> Category : {{ place.category.name }}</p>
-        </div>
+        {% if place.timetable is empty %}
+            <p class = "m-0.5"> Aucun horaire disponible </p>
+        {% endif %}
+    </div>
+    <div class = "Autre flex flex-row flex-1">
+        <p> Category : {{ place.category.name }},</p>
+        <p> prix : [{{ place.priceMin }}]</p>
+        <p class = "ml-1"> Note : </p>
+        {{ include('note.html.twig') }}
     </div>
 {% endblock %}
