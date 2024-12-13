@@ -6,6 +6,7 @@
             background-color: rgba(37, 36, 36, 0.5);
         }
     </style>
+    <section class = "scrollbar-track-white overflow-x-auto">
     <section class = "image">
         <div class="flex w-full overflow-x-auto m-0">
             {% for image in place.images %}
@@ -35,10 +36,17 @@
             <p class = "m-0.5"> Aucun horaire disponible </p>
         {% endif %}
     </div>
-    <div class = "Autre flex flex-row flex-1">
+    <div class = "flex flex-col">
         <p> Category : {{ place.category.name }},</p>
-        <p> prix : [{{ place.priceMin }}]</p>
+        <div class = "flex flex-row">
         <p class = "ml-1"> Note : </p>
         {{ include('note.html.twig') }}
+        </div>
+        {% if prixMax == 0 %}
+            <p>Gratuit</p>
+        {% else %}
+            <p> Prix entre {{ place.priceMin }} et {{ place.priceMax }}</p>
+        {% endif %}
     </div>
+    </section>
 {% endblock %}
