@@ -12,9 +12,11 @@ class ImageFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        ImageFactory::createMany(10);
+        ImageFactory::createMany(2);
         ImageFactory::createOne(function () {return ['place' => PlaceFactory::random()]; });
+        ImageFactory::createMany(7, ['place' => PlaceFactory::random()]);
         ImageFactory::createMany(3, ['place' => PlaceFactory::random()]);
+
     }
 
     public function getDependencies(): array
