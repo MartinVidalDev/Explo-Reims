@@ -1,8 +1,6 @@
-/*
-* Add a carousel at the children of the HTMLElement Specified
-* */
 class Carousel{
-    
+    /*@private {bool}*/
+    #mobile = false;
     /*@private {HTMLDivElement}*/
     #root = this.#createDiv('caroussel');
     /*@private {HTMLDivElement}*/
@@ -39,9 +37,49 @@ class Carousel{
             return item
         });
         this.#style()
-        this.#createNav()
+        this.#onWindowResize()
+        window.addEventListener('resize',this.#onWindowResize.bind(this))
     }
-
+    /*
+    * Look at the screen size to see if you're on mobile.
+    * */
+    #onWindowResize(){
+        if (window.innerWidth < 800) {
+            this.#mobile = true
+            this.#style()
+        }else {
+            this.#mobile = false
+            this.#style()
+        }
+        if(this.getSlidesVisible() < this.#items.length)
+            this.#createNav()
+    }
+    /*
+    * @return {number} this.getSlidesToScroll() || 1 if (mobile)
+    * */
+    getSlidesToScroll(){
+        if(this.#mobile)
+            return 1;
+        return this.#option.slidesToScroll;
+    }
+    /*
+    * @return {number} this.getSlidesVisible() || 1 if (mobile)
+    * */
+    getSlidesVisible(){
+        if(this.#mobile)
+            return 1;
+        return this.#option.slidesVisible;
+    }
+    /*
+    * Refresh image size
+    * */
+    #style(){
+        let ratio = this.#items.length / this.getSlidesVisible();
+        this.#container.style.width = (ratio * 100)+"%"
+        this.#items.forEach((item)=> {
+            item.style.width = ((100 / this.getSlidesVisible()) / ratio) + "%"
+        });
+    }
     /*
     * @param {string} classname
     * @param {string=""} txt
@@ -53,42 +91,29 @@ class Carousel{
         div.appendChild(document.createTextNode(txt))
         return div;
     }
-
-    /*
-    * Refresh image size
-    * */
-    #style(){
-        let ratio = this.#items.length / this.#option.slidesVisible;
-        this.#container.style.width = (ratio * 100)+"%"
-        this.#items.forEach((item)=> {
-            item.style.width = ((100 / this.#option.slidesVisible) / ratio) + "%"
-        });
-    }
-
     /*
     * Create 2 buttons to move the carousel elements
     * */
-    #createNav() {
-        let nextButton = this.#createDiv('carousselNext', ">")
-        let prevButton = this.#createDiv('carousselPrev', "<")
+    #createNav(){
+        let nextButton = this.#createDiv('carousselNext',">")
+        let prevButton = this.#createDiv('carousselPrev',"<")
         this.#root.appendChild(nextButton);
         this.#root.appendChild(prevButton);
-        nextButton.addEventListener('click', () => {
-            this.#goToItem(this.#currentSlide + this.#option.slidesToScroll);
+        nextButton.addEventListener('click',()=>{
+            this.#goToItem(this.#currentSlide + this.getSlidesToScroll());
         })
-        prevButton.addEventListener('click', () => {
-            this.#goToItem(this.#currentSlide - this.#option.slidesToScroll);
+        prevButton.addEventListener('click',()=>{
+            this.#goToItem(this.#currentSlide - this.getSlidesToScroll());
         })
     }
-
     /*
     * @param {number} index
     * Move carousel images to index
     * */
     #goToItem(index){
         if (index < 0){
-            index = this.#items.length - this.#option.slidesVisible;
-        }else if (index >= this.#items.length || this.#items[this.#currentSlide + this.#option.slidesVisible] === undefined && index > this.#currentSlide){
+            index = this.#items.length - this.getSlidesVisible();
+        }else if (index >= this.#items.length || this.#items[this.#currentSlide + this.getSlidesVisible()] === undefined && index > this.#currentSlide){
             index = 0;
         }
         let translateX= index * -100/ this.#items.length
