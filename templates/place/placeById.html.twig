@@ -31,31 +31,35 @@
         <h2 class = "text-2xl">{{ place.name }}</h2>
         <p>{{ place.description }}</p>
     </section>
-    <div class = "Timetable border-2 border-gold gap-4 m-2 flex-grow-0">
-        <h3 class="ml-1 text-xl"> Horaires </h3>
-        <div class = "grid grid-cols-3">
-        {% for timetable in  place.timetable %}
-            <p class = "m-0.5"> {{ timetable.day }}</p>
-            <p class = "m-0.5"> {{ timetable.opening|round(0, 'floor') }}h {{ ((timetable.opening-timetable.opening|round(0, 'floor'))/100*6000)|round(0,'floor') }}min</p>
-            <p class = "m-0.5"> {{ timetable.closing|round(0, 'floor') }}h {{ ((timetable.closing-timetable.closing|round(0, 'floor'))/100*6000)|round(0,'floor') }}min</p>
-        {% endfor %}
-        </div>
-        {% if place.timetable is empty %}
-            <p class = "m-0.5"> Aucun horaire disponible </p>
-        {% endif %}
-    </div>
-    <div class = "flex flex-col mb-20">
-        <div class = "flex md:flex-row">
-            {% if place.priceMax == 0 %}
-                <p>Gratuit</p>
-            {% else %}
-                <p> Prix entre {{ place.priceMin }} et {{ place.priceMax }} euros, </p>
+    <section class="md:flex-row flex-col flex">
+        <div class = "Timetable border-2 border-gold gap-4 m-2 flex-grow-0">
+            <h3 class="ml-1 text-xl"> Horaires </h3>
+            <div class = "grid grid-cols-3">
+            {% for timetable in  place.timetable %}
+                <p class = "m-0.5 md:m-2"> {{ timetable.day }}</p>
+                <p class = "m-0.5 md:m-2"> {{ timetable.opening|round(0, 'floor') }}h {{ ((timetable.opening-timetable.opening|round(0, 'floor'))/100*6000)|round(0,'floor') }}min</p>
+                <p class = "m-0.5 md:m-2"> {{ timetable.closing|round(0, 'floor') }}h {{ ((timetable.closing-timetable.closing|round(0, 'floor'))/100*6000)|round(0,'floor') }}min</p>
+            {% endfor %}
+            </div>
+            {% if place.timetable is empty %}
+                <p class = "m-0.5"> Aucun horaire disponible </p>
             {% endif %}
-            <p> Category : {{ place.category.name }},</p>
         </div>
-        <div class = "flex flex-row">
-            <p class = "ml-1"> Note : </p>
-            {{ include('note.html.twig') }}
+        <div class = "flex flex-col mb-20">
+            <div class = "flex flex-col lg:flex-row">
+                {% if place.priceMax == 0 %}
+                    <p>Gratuit</p>
+                {% else %}
+                    <p> Prix entre {{ place.priceMin }} et {{ place.priceMax }} euros, </p>
+                {% endif %}
+                <p class="ml-1">Categorie : {{ place.category.name }},</p>
+                <div class="flex-row flex">
+                    <p class = "ml-1"> Note Moyenne : </p>
+                    {{ include('note.html.twig') }},
+                </div>
+                <p class = "ml-1">Temps de visite Moyen : {{ place.visitTime|round(0, 'floor') }}h {{ ((place.visitTime-place.visitTime|round(0, 'floor'))/100*6000)|round(0,'floor') }}min</p>
+            </div>
+            <p>{{ place.address }}</p>
         </div>
-    </div>
+    </section>
 {% endblock %}
