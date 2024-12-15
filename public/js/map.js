@@ -1,3 +1,6 @@
+import {LeafIcon} from "./objetcs/Icon.js";
+import {categoryIcons} from "./categoryIcons.js";
+
 let map = L.map('map').setView([49.25, 4.0333], 13);
 
 let Jawg_Streets = L.tileLayer('https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token={accessToken}', {
@@ -12,10 +15,13 @@ console.log(placesInformations);
 
 // Iterate over each place in the placesInformations array
 placesInformations.forEach(place => {
+
     const url = '/place/' + place.id;
+    const iconUrl = categoryIcons[place.categoryName]
+    const pinIcon = new LeafIcon({ iconUrl });
 
     // Create a new Leaflet marker at the specified longitude and latitude
-    const marker = L.marker({lat: place.latitude, lng: place.longitude}, { title: place.name });
+    const marker = L.marker({lat: place.latitude, lng: place.longitude}, {icon: pinIcon}, { title: place.name });
 
     // Bind a popup to the marker with the place's name, description, and a link to its details
     marker.bindPopup(`
