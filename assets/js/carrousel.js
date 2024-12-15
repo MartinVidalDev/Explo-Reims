@@ -7,6 +7,8 @@ class Carousel{
     #root = this.#createDiv('caroussel');
     /*@private {HTMLDivElement}*/
     #container =  this.#createDiv('carousselContainer');
+    /*@private {array}*/
+    #items = [HTMLDivElement];
     /*@private {object}
     * @private {number} option.SlideToScroll
     * @private {number} option.SlideVisible
@@ -28,11 +30,13 @@ class Carousel{
         let children = [].slice.call(element.children)
         this.#root.appendChild(this.#container)
         element.appendChild(this.#root)
-        children.forEach((child) => {
+        this.#items = children.map((child) => {
             let item = this.#createDiv('carousselItem')
             item.appendChild(child)
             this.#container.appendChild(item)
+            return item
         });
+        this.#style()
     }
 
     /*
@@ -45,5 +49,16 @@ class Carousel{
         div.setAttribute('class',className)
         div.appendChild(document.createTextNode(txt))
         return div;
+    }
+
+    /*
+    * Refresh image size
+    * */
+    #style(){
+        let ratio = this.#items.length / this.#option.slidesVisible();
+        this.#container.style.width = (ratio * 100)+"%"
+        this.#items.forEach((item)=> {
+            item.style.width = ((100 / this.#option.slidesVisible()) / ratio) + "%"
+        });
     }
 }
