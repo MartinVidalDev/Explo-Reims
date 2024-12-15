@@ -6,17 +6,25 @@
             background-color: rgba(37, 36, 36, 0.5);
         }
     </style>
-    <section class = "scrollbar-track-white overflow-x-auto">
-    <section class = "image">
-        <div class="flex w-full overflow-x-auto m-0">
-            {% for image in place.images %}
-                <img src="{{ path('app_imageById',{id: image.id}) }}" alt="image">
-            {% endfor %}
-            {% if place.images is empty %}
-                <img src="{{ asset('/images/default.jpg')}}" alt="image">
-            {% endif %}
-        </div>
-    </section>
+    <link href="{{ asset('styles/caroussel.css') }}" rel = "stylesheet"/>
+    <script src="{{ asset('js/carrousel.js') }}" async></script>
+    <script async>
+        document.addEventListener('DOMContentLoaded',function () {
+            new Carousel(document.querySelector("#caroussel1"), {
+                slidesToScroll : 2,
+                slidesVisible : 3,
+            })
+        })
+    </script>
+    <div id = "caroussel1">
+        {% if place.images is not empty %}
+                {% for image in place.images %}
+                    <img src="{{ path('app_imageById',{id: image.id}) }}" alt="image">
+                {% endfor %}
+        {% else %}
+            <img src="{{ asset('/images/default.jpg')}}" alt="image">
+        {% endif %}
+    </div>
     <section class = "relative description border-t-4 border-t-gold py-2">
         <a class='absolute top-1 right-1 bx bx-map bg-blue-500 hover:bg-blue-700 text-white rounded-full p-1 text-xl'
            href = "{{ path('app_map') }}"></a>
@@ -36,17 +44,18 @@
             <p class = "m-0.5"> Aucun horaire disponible </p>
         {% endif %}
     </div>
-    <div class = "flex flex-col">
-        <p> Category : {{ place.category.name }},</p>
-        <div class = "flex flex-row">
-        <p class = "ml-1"> Note : </p>
-        {{ include('note.html.twig') }}
+    <div class = "flex flex-col mb-20">
+        <div class = "flex md:flex-row">
+            {% if place.priceMax == 0 %}
+                <p>Gratuit</p>
+            {% else %}
+                <p> Prix entre {{ place.priceMin }} et {{ place.priceMax }} euros, </p>
+            {% endif %}
+            <p> Category : {{ place.category.name }},</p>
         </div>
-        {% if prixMax == 0 %}
-            <p>Gratuit</p>
-        {% else %}
-            <p> Prix entre {{ place.priceMin }} et {{ place.priceMax }}</p>
-        {% endif %}
+        <div class = "flex flex-row">
+            <p class = "ml-1"> Note : </p>
+            {{ include('note.html.twig') }}
+        </div>
     </div>
-    </section>
 {% endblock %}
