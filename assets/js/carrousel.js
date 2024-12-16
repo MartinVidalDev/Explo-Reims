@@ -1,6 +1,8 @@
 class Carousel{
     /*@private {bool}*/
     #mobile = false;
+    /*@private {bool}*/
+    #tab = false;
     /*@private {HTMLDivElement}*/
     #root = this.#createDiv('caroussel');
     /*@private {HTMLDivElement}*/
@@ -44,11 +46,17 @@ class Carousel{
     * Look at the screen size to see if you're on mobile.
     * */
     #onWindowResize(){
-        if (window.innerWidth < 800) {
-            this.#mobile = true
+        if (window.innerWidth < 500) {
+            this.#mobile = true;
+            this.#tab = false;
             this.#style()
+        }else if(window.innerWidth < 900){
+            this.#tab = true;
+            this.#mobile = false;
+            this.#style();
         }else {
-            this.#mobile = false
+            this.#mobile = false;
+            this.#tab = false;
             this.#style()
         }
         if(this.getSlidesVisible() < this.#items.length)
@@ -60,6 +68,8 @@ class Carousel{
     getSlidesToScroll(){
         if(this.#mobile)
             return 1;
+        if(this.#tab)
+            return 2;
         return this.#option.slidesToScroll;
     }
     /*
@@ -68,6 +78,8 @@ class Carousel{
     getSlidesVisible(){
         if(this.#mobile)
             return 1;
+        if(this.#tab)
+            return 2;
         return this.#option.slidesVisible;
     }
     /*
@@ -79,6 +91,17 @@ class Carousel{
         this.#items.forEach((item)=> {
             item.style.width = ((100 / this.getSlidesVisible()) / ratio) + "%"
         });
+        console.log(this.#items.length);
+        if(this.#items.length < this.getSlidesVisible()){
+            this.#items.forEach((item)=> {
+                item.style.position = "relative";
+                item.style.marginLeft =  (window.innerWidth-(this.#items.length*(ratio*window.innerWidth)))/2+"px";
+            });
+        }else{
+            this.#items.forEach((item)=> {
+                item.style.marginLeft = "0";
+            });
+        }
     }
     /*
     * @param {string} classname
