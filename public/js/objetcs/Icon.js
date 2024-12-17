@@ -1,7 +1,7 @@
 let LeafIcon = L.Icon.extend({
     options: {
-        iconSize:     [64, 64],
-        iconAnchor:   [22, 94],
+        iconSize:     [30, 42],
+        iconAnchor:   [15, 42],
         popupAnchor:  [11, -76]
     }
 });
