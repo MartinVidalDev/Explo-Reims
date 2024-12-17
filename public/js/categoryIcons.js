@@ -1,10 +1,10 @@
 const categoryIcons = {
-    'Hôtel': 'images/map_pins/hotel-location-map-pin.png',
-    'Restaurant': 'images/map_pins/food-location-map-pin.png',
-    'Musée': 'images/map_pins/museum-location-map-pin.png',
-    'Monument': 'images/map_pins/monument-location-map-pin.png',
-    'Centre sportif': 'images/map_pins/sports-location-map-pin.png',
-    'Centre culturel': 'images/map_pins/cultural-location-map-pin.png'
+    'Hôtel': {html: '<i class=\'bx bxs-hotel\'></i>', color: '#FF0000'},
+    'Restaurant': {html: '<i class=\'bx bx-restaurant\' ></i>', color: '#00FF00'},
+    'Musée': {html: '<i class=\'bx bxs-palette\'></i>', color: '#0000FF'},
+    'Monument': {html: '<i class=\'bx bxs-bank\'></i>', color: '#0000FF'},
+    'Centre sportif': {html: '<i class=\'bx bxs-tennis-ball\'></i>', color: '#0000FF'},
+    'Centre culturel': {html: '<i class=\'bx bxs-book\'></i>', color: '#0000FF'}
 };
 
 export { categoryIcons }
