@@ -18,10 +18,17 @@ placesInformations.forEach(place => {
 
     const url = '/place/' + place.id;
     const iconUrl = categoryIcons[place.categoryName]
-    const pinIcon = new LeafIcon({ iconUrl });
+    console.log(iconUrl);
+    // const pinIcon = new LeafIcon({ className: 'custom-div-icon', html: iconUrl });
+    const icon = L.divIcon({
+        className: 'custom-div-icon',
+        html: `<div style="background-color: ${iconUrl['color']}" class="marker-pin"></div>"${iconUrl['type']}`,
+        iconSize: [30, 42],
+        iconAnchor: [15, 42]
+    });
 
     // Create a new Leaflet marker at the specified longitude and latitude
-    const marker = L.marker({lat: place.latitude, lng: place.longitude}, {icon: pinIcon}, { title: place.name });
+    const marker = L.marker({lat: place.latitude, lng: place.longitude}, {icon: icon}, { title: place.name });
 
     // Bind a popup to the marker with the place's name, description, and a link to its details
     marker.bindPopup(`
