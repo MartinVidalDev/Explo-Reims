@@ -33,10 +33,10 @@
                 <span class="font-montserrat text-dark_blue italic font-medium">Aucun lieu proche trouvé.</span>
             {% else %}
                 <span class="font-montserrat text-dark_blue italic font-medium" id="share-location">Partagez votre localisation.</span>
+                <script src="{{ asset('js/getLocation.js') }}"></script>
             {% endif %}
         </section>
     </main>
     {{ include('_map_button.html.twig') }}
     {{ include(('_footer.html.twig')) }}
-    <script src="{{ asset('js/getLocation.js') }}"></script>
 {% endblock %}
