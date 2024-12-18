@@ -11,6 +11,8 @@ class Carousel{
     #items = [HTMLDivElement];
     /*@private {number}*/
     #currentSlide = 0;
+    /*@private {HTMLDivElement}*/
+    #button = false;
     /*@private {object}
     * @private {number} option.SlideToScroll
     * @private {number} option.SlideVisible
@@ -46,11 +48,11 @@ class Carousel{
     * Look at the screen size to see if you're on mobile.
     * */
     #onWindowResize(){
-        if (window.innerWidth < 500) {
+        if (window.innerWidth < 640) {
             this.#mobile = true;
             this.#tab = false;
             this.#style()
-        }else if(window.innerWidth < 900){
+        }else if(window.innerWidth < 1024){
             this.#tab = true;
             this.#mobile = false;
             this.#style();
@@ -59,7 +61,7 @@ class Carousel{
             this.#tab = false;
             this.#style()
         }
-        if(this.getSlidesVisible() < this.#items.length)
+        if(this.getSlidesVisible() < this.#items.length && !(this.#button))
             this.#createNav()
     }
     /*
@@ -120,8 +122,9 @@ class Carousel{
     #createNav(){
         let nextButton = this.#createDiv('carousselNext',">")
         let prevButton = this.#createDiv('carousselPrev',"<")
-        this.#root.appendChild(nextButton);
+        this.#button = true
         this.#root.appendChild(prevButton);
+        this.#root.appendChild(nextButton);
         nextButton.addEventListener('click',()=>{
             this.#goToItem(this.#currentSlide + this.getSlidesToScroll());
         })
