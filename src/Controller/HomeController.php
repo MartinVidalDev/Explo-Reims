@@ -7,18 +7,21 @@ use App\Repository\NoteRepository;
 use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 class HomeController extends AbstractController
 {
-    #[Route('/home', name: 'app_home')]
+    #[Route('/home', name: 'app_home', methods: ['GET', 'POST'])]
     public function index(PlaceRepository $placeRepository,
         NoteRepository $noteRepository,
         ImageRepository $imageRepository,
         EntityManagerInterface $entityManager,
+        SessionInterface $session,
         Request $request): Response
     {
         // Because it is only our selection, I decided to choose the first 3 places, but the choice isn't important
@@ -62,13 +65,21 @@ class HomeController extends AbstractController
         }
 
         // Nearby Places
-        $latitude = $request->query->get('latitude');
-        $longitude = $request->query->get('longitude');
+        // Coords are sent to the controller in the getLocation.js script through a JSON.
+        $locationData = json_decode($request->getContent(), true);
+
+        if (isset($locationData)) {
+            $session->set('latitude', $locationData['latitude']);
+            $session->set('longitude', $locationData['longitude']);
+        }
+
+        $latitude = $session->get('latitude');
+        $longitude = $session->get('longitude');
+
         $nearbyPlaces = [];
 
         if ($latitude && $longitude) {
             $nearbyPlaces = $placeRepository->findNearbyPlaces($latitude, $longitude, 3.8);
-            dump($nearbyPlaces);
             if ($nearbyPlaces) {
                 foreach ($nearbyPlaces as $place) {
                     if (!isset($ratesCounts[$place->getId()])) {
@@ -86,7 +97,6 @@ class HomeController extends AbstractController
 
                         // For the Images, we will either query for the Image with the place_id or use a default image
                         $image = $imageRepository->getOneImageByPlaceId($place->getId());
-                        dump($image);
 
                         if ($image) {
                             // Get the BLOB field of the image
@@ -106,6 +116,9 @@ class HomeController extends AbstractController
                     }
                 }
             }
+        } else {
+            $latitude = '';
+            $longitude = '';
         }
 
         return $this->render('home/index.html.twig', [
