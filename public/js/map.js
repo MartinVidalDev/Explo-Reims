@@ -22,7 +22,7 @@ placesInformations.forEach(place => {
     // const pinIcon = new LeafIcon({ className: 'custom-div-icon', html: iconUrl });
     const icon = L.divIcon({
         className: 'custom-div-icon',
-        html: `<div style="background-color: ${iconUrl['color']}" class="marker-pin"></div>"${iconUrl['type']}`,
+        html: `<div style="background-color: ${iconUrl['color']}" class="marker-pin"></div>${iconUrl['html']}`,
         iconSize: [30, 42],
         iconAnchor: [15, 42]
     });
