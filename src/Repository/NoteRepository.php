@@ -36,6 +36,7 @@ class NoteRepository extends ServiceEntityRepository
         return $qb->getQuery()->getSingleScalarResult();
     }
 
+
     //    /**
     //     * @return NoteFixtures[] Returns an array of NoteFixtures objects
     //     */
