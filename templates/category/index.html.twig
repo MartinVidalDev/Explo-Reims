@@ -5,11 +5,16 @@
 {% block body %}
     {% for category in categories %}
         <li>
-            <a class="category">{{ category.name }}</a>
-            <a class="lieu-category">
+            <div class="flex items-center my-7">
+                <div class="flex-1 border-t-4 border-dark_gold"></div>
+                <h1 class="font-medieval font-semibold" style="font-size:40px">{{ category.name }}</h1>
+                <div class="flex-1 border-t-4 border-dark_gold"></div>
+            </div>
+            <section class="flex flex-col px-5 mx-auto mb-6 w-full max-w-6xl">
                 {{ include('_places_list.html.twig', {places: category.places}) }}
-            </a>
+            </section>
         </li>
+
     {% endfor %}
 
 {% endblock %}
