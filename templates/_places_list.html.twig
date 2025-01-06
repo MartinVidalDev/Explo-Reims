@@ -1,6 +1,6 @@
 <div class="flex gap-6 lg:gap-10 pb-8 pt-2 w-full overflow-x-auto scrollbar scrollbar-thumb-dark_gold scrollbar-track-transparent">
     {% for place in places %}
-        <div class="flex flex-col font-montserrat font-semibold w-48 lg:w-60 shrink-0 tracking-tight
+        <a href="place/{{ place.id }}"><div class="flex flex-col font-montserrat font-semibold w-48 lg:w-60 shrink-0 tracking-tight
                 bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]
                 transition-transform transform hover:translate-y-[-5px] duration-300
                 ease-in-out hover:shadow-[0px_6px_10px_rgba(0,0,0,0.3)]">
@@ -32,6 +32,6 @@
                 </div>
                 <p class="w-fit text-dark_gold ml-auto hover:text-amber-400 transition-transform duration-300">En savoir plus</p>
             </div>
-        </div>
+        </div></a>
     {% endfor %}
 </div>
