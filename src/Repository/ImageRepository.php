@@ -16,6 +16,18 @@ class ImageRepository extends ServiceEntityRepository
         parent::__construct($registry, Image::class);
     }
 
+    public function getOneImageByPlaceId(int $placeId): ?Image
+    {
+        return $this->createQueryBuilder('i')
+            ->innerJoin('i.place', 'p')
+            ->where('p.id = :placeId')
+            ->setParameter('placeId', $placeId)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
+
 //    /**
 //     * @return Image[] Returns an array of Image objects
 //     */

@@ -16,6 +16,27 @@ class NoteRepository extends ServiceEntityRepository
         parent::__construct($registry, Note::class);
     }
 
+    public function getPlaceAverageRating(int $id): ?float
+    {
+        $qb = $this->createQueryBuilder('n')
+            ->select('AVG(n.note)')
+            ->where('n.place = :id')
+            ->setParameter('id', $id);
+
+        return $qb->getQuery()->getSingleScalarResult();
+    }
+
+    public function getPlaceRateCount(int $id): ?int
+    {
+        $qb = $this->createQueryBuilder('n')
+            ->select('COUNT(n.id)')
+            ->where('n.place = :id')
+            ->setParameter('id', $id);
+
+        return $qb->getQuery()->getSingleScalarResult();
+    }
+
+
     //    /**
     //     * @return NoteFixtures[] Returns an array of NoteFixtures objects
     //     */
