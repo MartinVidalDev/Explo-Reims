@@ -2,7 +2,11 @@
 
 namespace App\Controller;
 
+use App\Entity\Image;
 use App\Repository\CategoryRepository;
+use App\Repository\ImageRepository;
+use App\Repository\NoteRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -52,8 +56,11 @@ class CategoryController extends AbstractController
             }
         }
 
+        dump($ratesCounts);
         return $this->render('category/index.html.twig', [
             'categories' => $categories,
+            'images' => $images,
+            'rates_counts' => $ratesCounts
         ]);
     }
 }
