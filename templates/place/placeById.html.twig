@@ -79,7 +79,7 @@
                 <p>Categorie : {{ place.category.name }},</p>
                 <div class="flex-row flex">
                     <p> Note: </p>
-                    {{ include('note.html.twig') }},
+                    {{ include('_note.html.twig') }},
                 </div>
                 <p>Temps de visite Moyen : {{ place.visitTime|round(0, 'floor') }}h {{ ((place.visitTime-place.visitTime|round(0, 'floor'))/100*6000)|round(0,'floor') }}min</p>
                 <p class = "text-lg md:text-xl mt"> Adresse :</p>
