@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Repository\ImageRepository;
+use App\Repository\PathRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -9,10 +11,74 @@ use Symfony\Component\Routing\Attribute\Route;
 class ItineraryController extends AbstractController
 {
     #[Route('/itinerary', name: 'app_itinerary')]
-    public function index(): Response
+    public function index(
+        PathRepository $pathRepository,
+        ImageRepository $imageRepository): Response
     {
+        // TODO: get the user's itineraries
+        $userItineraries = [];
+
+        // A selection of itineraries we recommend
+
+        // Get the itineraries with the ids 1, 2, 3, 4 and 5 from the database
+        $getRecommendedItineraries = $pathRepository->findBy(['id' => [1, 2, 3, 4, 5]]);
+        $recommendedItineraries = [];
+
+        foreach ($getRecommendedItineraries as $itinerary) {
+            // The duration of an itinerary is stored in minutes, so we will convert it to HH:MM format
+            // before sending it to the view
+            $itineraryTime = $itinerary->getTime();
+            $time = '';
+
+            if ($itineraryTime) {
+                $roundedTime = round($itineraryTime / 15) * 15; // Rounds to the nearest 15-minute interval
+                $hours = floor($roundedTime / 60);
+                $minutes = $roundedTime % 60;
+
+                // Format the time as HH:MM (str_pad is used to add a leading zero if necessary)
+                $time = $hours.'h'.str_pad($minutes, 2, '0', STR_PAD_LEFT);
+            }
+
+            // Distance is stored in meters, so we will convert it to kilometers before sending it to the view
+            $itineraryDistance = $itinerary->getDistance();
+            $distance = '';
+
+            if ($itineraryDistance) {
+                $distance = round($itineraryDistance / 1000, 1).' km'; // Convert to kilometers and round to 1 decimal place
+            }
+
+            // We will use a default image if the itinerary has no image
+            $itineraryImage = $itinerary->getImage();
+            $url = '/images/default.jpg';
+
+            if (!empty($itineraryImage)) {
+                // Get the BLOB field of the image
+                $imageData = $itineraryImage->getImage();
+
+                // If this is a stream, we have to read the content
+                if (is_resource($imageData)) {
+                    $imageData = stream_get_contents($imageData);
+                }
+
+                // Then we convert the string in base64 and save the source in the array that will be sent to the view
+                $url = 'data:image/jpeg;base64,'.base64_encode($imageData);
+            }
+
+            $recommendedItineraries[] = [
+                'name' => $itinerary->getName(),
+                'description' => $itinerary->getDescription(),
+                'time' => $time,
+                'distance' => $distance,
+                'note' => $itinerary->getNote(),
+                'image' => $url,
+            ];
+        }
+
+        dump($recommendedItineraries);
+
         return $this->render('itinerary/index.html.twig', [
-            'controller_name' => 'ItineraryController',
+            'user_itineraries' => $userItineraries,
+            'recommended_itineraries' => $recommendedItineraries,
         ]);
     }
 }
