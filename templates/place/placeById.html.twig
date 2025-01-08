@@ -10,12 +10,7 @@
 
         @media screen and (min-width: 1024px) {
             .main {
-                width: 1024px;
-                margin-left: auto;
-                margin-right: auto;
-                height: 100%;
                 background-color: rgb(198, 198, 147);
-                box-shadow: 5px 5px 5px grey;
             }
         }
     </style>
@@ -45,7 +40,7 @@
             }
         })
     </script>
-    <section class = "main lg:rounded-lg flex-col flex lg:p-4 lg:mt-2 ">
+    <section class = "main lg:mx-auto lg:shadow-xl lg:max-w-screen-lg lg:rounded-lg flex-col flex lg:p-4 lg:mt-2 ">
         <div class = "boite lg:flex-row-reverse lg:flex"></div>
         <div id = "caroussel" class="lg:rounded-xl lg:p-1 bg-gray-800 lg:w-2/3 lg:m-2 order-1">
             {% if place.images is not empty %}
