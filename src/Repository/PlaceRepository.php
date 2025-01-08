@@ -75,6 +75,22 @@ class PlaceRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function searchWithImageAndNote(string $text): array
+    {
+        $res = $this->createQueryBuilder('p')
+            ->Select('p', 'i.id as images', 'AVG(n.note) as note')
+            ->LeftJoin('p.images', 'i')
+            ->LeftJoin('p.notes', 'n')
+            ->GroupBy('p.id');
+        if (!empty($text)) {
+            $res->andWhere('(p.name LIKE :val)')
+                ->setParameter('val', '%'.$text.'%');
+        }
+        return $res->orderBy('p.name', 'ASC')
+            ->getQuery()
+            ->execute();
+    }
+
     //    /**
     //     * @return Place[] Returns an array of Place objects
     //     */
