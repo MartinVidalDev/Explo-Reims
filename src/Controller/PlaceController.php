@@ -3,18 +3,25 @@
 namespace App\Controller;
 
 use App\Entity\Place;
+use App\Repository\NoteRepository;
+use App\Repository\PlaceRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 
 class PlaceController extends AbstractController
 {
     #[Route('/place', name: 'app_place')]
-    public function index(): Response
-    {
+    public function index(
+        PlaceRepository $p,
+        #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = ''
+    ): Response {
+        $places = $p->searchWithImageAndNote($search);
         return $this->render('place/index.html.twig', [
-            'controller_name' => 'PlaceController',
+            'places' => $places,
         ]);
     }
 
