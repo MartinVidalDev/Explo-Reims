@@ -3,5 +3,9 @@
 {% block title %}Lieux{% endblock %}
 
 {% block body %}
-
+    <div class ="relative flex flex-rox flex-wrap">
+        {% for place in places %}
+            {{ include('_place.html.twig',{place:place}) }}
+        {% endfor %}
+    </div>
 {% endblock %}
