@@ -10,6 +10,7 @@ module.exports = {
         medieval: ['"MedievalSharp"', 'cursive'],
         montserrat: ['"Montserrat"', 'cursive'],
         truculenta: ['"Truculenta"', 'cursive'],
+        poppins: ['"Poppins"', 'sans-serif'],
       },
       colors: {
         primary: '#f6eccf',
@@ -18,10 +19,15 @@ module.exports = {
         almond_pastel: '#FEF0CB',
         dark_blue: '#0D234B',
         dark_gold: '#B79629',
-        burgundy_red: '#540321'
+        burgundy_red: '#540321',
+        main_admin: '#1a202e',
+        menu_head: '#8da2fb',
+        white_smoke: '#efefef',
+        p_admin: '#5850ec',
       },
       boxShadow: {
         'map-button': '2px 4px 0px 0px rgba(0, 0, 0, 0.77)',
+        'header_admin': '4px 4px 10px rgba(0, 0, 0, .1)',
       },
       screens: {
         'max-h700': { 'raw': '(max-height: 700px)' },
@@ -30,7 +36,12 @@ module.exports = {
       height: {
         'mobile-landing-page-height': 'calc(100vh - 8rem)',
         'md-landing-page-height': 'calc(100vh - 4rem)',
+        '18': '70px',
       },
+      width: {
+        'calc-sidebar': 'calc(100vh - 280px',
+        '70': '280px',
+      }
     },
   },
   plugins: [
