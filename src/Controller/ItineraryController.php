@@ -3,7 +3,12 @@
 namespace App\Controller;
 
 use App\Entity\Itinerary;
+use App\Form\ItineraryType;
+use App\Repository\CategoryRepository;
 use App\Repository\PathOrderRepository;
+use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\EntityManagerInterface;
+use http\Client\Request;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use App\Repository\ImageRepository;
 use App\Repository\PathRepository;
@@ -89,8 +94,8 @@ class ItineraryController extends AbstractController
     #[Route('/itinerary/{id}', name: 'app_itinerary_show', requirements: ['id' => '\d+'])]
     public function show(
         #[MapEntity(expr: 'repository.find(id)')] ?Itinerary $itinerary = null,
-        PathOrderRepository $pathOrderRepository): Response
-    {
+        PathOrderRepository $pathOrderRepository
+    ): Response {
         if (!$itinerary) {
             return $this->redirectToRoute('app_itinerary');
         }
@@ -136,6 +141,30 @@ class ItineraryController extends AbstractController
             'time' => $time,
             'distance' => $distance,
             'places' => $itineraryPlaces,
+        ]);
+    }
+
+    #[Route('/itinerary', name: 'app_itinerary')]
+    public function create(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $itinerary = new Itinerary();
+        $itinerary->setUser($this->getUser());
+        $form = $this->createForm(ItineraryType::class, $itinerary);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            // $form->getData() holds the submitted values
+
+            $itinerary = $form->getData();
+            $entityManager->persist($itinerary);
+            $entityManager->flush();
+            // ... perform some action, such as saving the task to the database
+
+            return $this->redirectToRoute('app_itinerary_show', ['id' => $itinerary->getId()]);
+        }
+
+        return $this->render('itinerary/create.html.twig', [
+            'form' => $form,
         ]);
     }
 }
