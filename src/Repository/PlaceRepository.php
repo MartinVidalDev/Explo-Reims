@@ -78,9 +78,10 @@ class PlaceRepository extends ServiceEntityRepository
     public function searchWithImageAndNote(string $text): array
     {
         $res = $this->createQueryBuilder('p')
-            ->Select('p', 'i.id as images', 'AVG(n.note) as note')
+            ->Select('p', 'c as category', 'i.id as images', 'AVG(n.note) as note')
             ->LeftJoin('p.images', 'i')
             ->LeftJoin('p.notes', 'n')
+            ->leftJoin('p.category', 'c')
             ->GroupBy('p.id');
         if (!empty($text)) {
             $res->andWhere('(p.name LIKE :val)')
