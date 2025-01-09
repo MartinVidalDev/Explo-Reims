@@ -49,7 +49,6 @@ class ItineraryController extends AbstractController
             $distance = round($itineraryDistance / 1000, 1).' km'; // Convert to kilometers and round to 1 decimal place
         }
 
-
         $itineraryOrder = $pathOrderRepository->findByItineraryId($itinerary->getId());
         $itineraryPlaces = [];
 
