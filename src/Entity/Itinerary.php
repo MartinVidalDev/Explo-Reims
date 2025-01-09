@@ -40,7 +40,7 @@ class Itinerary
     /**
      * @var Collection<int, PathOrder>
      */
-    #[ORM\OneToMany(targetEntity: PathOrder::class, mappedBy: 'path', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: PathOrder::class, mappedBy: 'itinerary')]
     private Collection $PathOrder;
 
     public function __construct()
