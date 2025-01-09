@@ -73,7 +73,6 @@
             flex-direction: row;
             margin-left: 20px;
             padding: 20px;
-            margin-top: 20px;
             transition: margin-left 0.3s ease;
         }
 
@@ -83,11 +82,15 @@
             font-size: 32px;
         }
 
+        .favorite-places{
+            text-align: center;
+
+        }
+
         .profile-picture {
             display: flex;
             justify-content: end;
             margin-right: 150px;
-            padding-top: 50px;
         }
 
         .profile-picture img {
@@ -132,6 +135,7 @@
     <div class="burger-menu" id="burger-menu">
         <a href="{{ path('app_home') }}">Accueil</a>
         <a href="{{ path('app_place') }}">Lieux</a>
+        <a href="{{ path('app_itinerary') }}">Parcours</a>
         <a href="#">Se déconnecter</a>
     </div>
 
@@ -139,7 +143,7 @@
         <h1>Profile Utilisateur</h1>
 
         <div class="profile-picture">
-                <img src="" alt="Default Profile Picture">
+            <img src="{{ asset('images/default.jpg') }}" alt="Profile Picture">
         </div>
 
         <div class="profile-info">
@@ -149,6 +153,23 @@
             <div class="info"><strong>Téléphone :</strong> {{ user.phone ? user.phone : 'Pas spécifié' }}</div>
             <div class="info"><strong>Rôle :</strong> {{ user.roles ? user.roles|join(', ') : 'Non attribué' }}</div>
         </div>
+    </div>
+
+    <div class="favorite-places">
+        <h2>Lieux favoris</h2>
+        {% if favoritePlaces|length > 0 %}
+            <ul>
+                {% for place in favoritePlaces %}
+                    <li>
+                        <strong>{{ place.name }}</strong>
+                        <p>{{ place.description }}...</p>
+                        <a href="{{ path('app_place', { id: place.id }) }}">Voir le lieu</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Vous n'avez pas encore ajouté de lieux favoris.</p>
+        {% endif %}
     </div>
 
     <script>
