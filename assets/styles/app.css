@@ -5,23 +5,3 @@
 .leaflet-popup-content-wrapper {
     text-align: center;
 }
-
-.lieu-category {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
-    margin: 1em;
-}
-
-.lieu {
-    align-items: center;
-}
-
-.lieu-nom {
-    display: flex;
-}
-
-.lieu-note {
-    display: flex;
-}
