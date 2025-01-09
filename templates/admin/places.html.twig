@@ -1,0 +1,52 @@
+{% extends 'baseAdmin.html.twig' %}
+
+{% block title %}Lieux{% endblock %}
+
+{% set tdClass = 'border-y-2 border-zinc-100 py-4 px-3' %}
+{% set thClass = 'font-poppins py-3 px-3 bg-[#EDF3F9]' %}
+
+{% block body %}
+    <div class="flex flex-col bg-white p-6 border border-slate-500 rounded-lg flex-grow">
+        <div class="flex justify-between items-center">
+            <div><h1 class="text-2xl font-poppins">Liste des Utilisateurs</h1></div>
+            <button class="bg-green-500 text-white rounded-full p-3 mb-3"><span class="las la-plus"></span>Ajouter</button>
+        </div>
+        <table class="overflow-x-auto border-collapse w-full">
+            <thead>
+                <tr>
+                    <th class="{{ thClass }} text-left"><input type="checkbox"></th>
+                    <th class="{{ thClass }} text-left">Id</th>
+                    <th class="{{ thClass }} text-left">Nom</th>
+                    <th class="{{ thClass }} text-left">Description</th>
+                    <th class="{{ thClass }} text-right">Latitude</th>
+                    <th class="{{ thClass }} text-right">Longitude</th>
+                    <th class="{{ thClass }} text-center">Temps de visite moyen</th>
+                    <th class="{{ thClass }} text-left">Ville</th>
+                    <th class="{{ thClass }} text-left" colspan="3">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="">
+                {% for place in places %}
+                    {% set heures = place.visitTime|round %}
+                    {% set minutes = ((place.visitTime - heures) * 60)|round %}
+
+                    <tr class="">
+                        <td class="{{ tdClass }} text-left"><input type="checkbox"></td>
+                        <td class="{{ tdClass }} text-left">{{ place.id }}</td>
+                        <td class="{{ tdClass }}">{{ place.name }}</td>
+                        <td class="{{ tdClass }} whitespace-nowrap overflow-hidden overflow-ellipsis max-w-16">
+                            {{ place.description }}
+                        </td>
+                        <td class="{{ tdClass }} text-right">{{ place.latitude }}</td>
+                        <td class="{{ tdClass }} text-right">{{ place.longitude }}</td>
+                        <td class="{{ tdClass }} text-center">{{ '%02d'|format(heures) ~ 'h ' ~ '%02d'|format(minutes) ~ 'min' }}</td>
+                        <td class="{{ tdClass }} text-left">{{ place.city }}</td>
+                        <td class="{{ tdClass }} text-center"><span class="las la-eye text-blue-500 text-2xl"></span></td>
+                        <td class="{{ tdClass }} text-center"><span class="las la-edit text-green-600 text-2xl"></span></td>
+                        <td class="{{ tdClass }} text-center"><span class="las la-trash text-red-600 text-2xl"></span></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
