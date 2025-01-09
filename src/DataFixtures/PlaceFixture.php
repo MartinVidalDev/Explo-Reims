@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Factory\AccessibilityFactory;
 use App\Factory\CategoryFactory;
+use App\Factory\ImageFactory;
 use App\Factory\PlaceFactory;
 use App\Factory\TimeTableFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -26,6 +27,14 @@ class PlaceFixture extends Fixture
             for ($j = 0; $j < 5; ++$j) {
                 TimeTableFactory::createOne(['place' => $place]);
             }
+        }
+        // places with all
+        for ($i = 0; $i < 5; ++$i) {
+            $place = PlaceFactory::CreateOne(['accessibility' => AccessibilityFactory::randomRange(2, 5),'category' => CategoryFactory::random()]);
+            for ($j = 0; $j < 5; ++$j) {
+                TimeTableFactory::createOne(['place' => $place]);
+            }
+            ImageFactory::createMany(3, ['place' => $place]);
         }
     }
 

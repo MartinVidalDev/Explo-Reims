@@ -12,7 +12,7 @@ class NoteFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        NoteFactory::createMany(50, function () {
+        NoteFactory::createMany(100, function () {
             return [
                 'user' => UserFactory::random(),
                 'place' => PlaceFactory::random(),
