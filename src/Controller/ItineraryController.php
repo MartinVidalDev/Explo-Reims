@@ -4,16 +4,16 @@ namespace App\Controller;
 
 use App\Entity\Itinerary;
 use App\Form\ItineraryType;
-use App\Repository\CategoryRepository;
 use App\Repository\PathOrderRepository;
-use Doctrine\ORM\EntityManager;
+use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use http\Client\Request;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use App\Repository\ImageRepository;
 use App\Repository\PathRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 
 class ItineraryController extends AbstractController
@@ -144,9 +144,14 @@ class ItineraryController extends AbstractController
         ]);
     }
 
-    #[Route('/itinerary', name: 'app_itinerary')]
-    public function create(Request $request, EntityManagerInterface $entityManager): Response
-    {
+    #[Route('/itinerary/create', name: 'app_create_itinerary')]
+    public function create(
+        Request $request,
+        EntityManagerInterface $entityManager,
+        PlaceRepository $placeRepository,
+        #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = ''
+    ): Response {
+        //$this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         $itinerary = new Itinerary();
         $itinerary->setUser($this->getUser());
         $form = $this->createForm(ItineraryType::class, $itinerary);
@@ -162,9 +167,10 @@ class ItineraryController extends AbstractController
 
             return $this->redirectToRoute('app_itinerary_show', ['id' => $itinerary->getId()]);
         }
-
+        $places = $placeRepository->searchWithImageAndNote($search);
         return $this->render('itinerary/create.html.twig', [
             'form' => $form,
+            'places' =>$places,
         ]);
     }
 }
