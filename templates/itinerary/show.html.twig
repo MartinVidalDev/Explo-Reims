@@ -6,28 +6,32 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
-    <main class="px-2 pt-4 flex-col w-full">
-        <section class="flex-col">
-            <h1 class="text-4xl font-semibold font-montserrat text-dark_blue">{{ itinerary.name }}</h1>
-            <span class="font-montserrat"><i class='bx bx-time'></i> {{ time ? time : 'N/A'}} | <i class='bx bx-run'></i> {{ distance ? distance : 'N/A'}}</span>
-            <div class="flex-col font-montserrat">
-                <h2 class="text-xl font-semibold mb-2">Description : </h2>
-                <p class="font-medium">{{ itinerary.description }}</p>
-            </div>
-        </section>
-        <section class="pl-2">
-            {% for place in places %}
-                <div class="font-montserrat relative pb-6 border-l-2 border-black">
-                    <div class="absolute top-0 -left-1.5 w-2.5 h-2.5 bg-black rounded-full"></div>
-                    <h4 class="pl-4 font-semibold">{{ place.name }}</h4>
-                    <p class="pl-4 font-normal text-sm">{{ place.address }}</p>
+    <main class="px-2 py-4 flex flex-col md:flex-row h-custom-main-min-height w-full max-w-6xl mx-auto">
+        <div class="md:flex-grow md:pr-4 md:h-full flex flex-col flex-grow h-itinerary-description-height">
+            <section class="mb-8 flex-shrink-0">
+                <h1 class="text-4xl font-semibold font-montserrat text-dark_blue">{{ itinerary.name }}</h1>
+                <p class="font-montserrat mb-5"><i class='bx bx-time'></i> {{ time ? time : 'N/A'}} | <i class='bx bx-run'></i> {{ distance ? distance : 'N/A'}}</p>
+                <div class="font-montserrat">
+                    <h2 class="text-xl font-semibold mb-2">Description : </h2>
+                    <p class="font-normal text-sm tracking-tight leading-5">{{ itinerary.description }}</p>
                 </div>
-            {% endfor %}
-        </section>
+            </section>
+            <section class="pl-2 flex-grow overflow-x-hidden overflow-y-auto flex flex-col items-start scrollbar scrollbar-thumb-dark_gold scrollbar-track-transparent">
+                <div class="my-auto">
+                {% for place in places %}
+                    <div class="font-montserrat relative pb-6 border-l-2 border-dark_gold">
+                        <div class="absolute top-0 -left-1.5 w-2.5 h-2.5 bg-gold rounded-full"></div>
+                        <h4 class="pl-4 font-semibold md:text-lg text-dark_blue">{{ place.name }}</h4>
+                        <p class="pl-4 font-normal text-sm truncate">{{ place.address }}</p>
+                    </div>
+                {% endfor %}
+                </div>
+            </section>
+        </div>
         <div id="places" data-places="{{ places|json_encode|e('html_attr') }}"></div>
 
-        <div class="bg-pastel text-primary">
-            <div id="map" class="h-40"></div>
+        <div class="shadow-itinerary-map-shadow flex-shrink-0 rounded md:w-1/2">
+            <div id="map" class="h-40 md:h-full z-10"></div>
         </div>
 
         <script src="{{ asset('js/itinerary-map.js') }}"></script>

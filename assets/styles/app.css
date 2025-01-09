@@ -10,3 +10,7 @@
 .leaflet-popup-content-wrapper {
     text-align: center;
 }
+
+html {
+    min-height: 100vh;
+}
