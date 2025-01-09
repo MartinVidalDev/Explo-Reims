@@ -16,6 +16,16 @@ class PathOrderRepository extends ServiceEntityRepository
         parent::__construct($registry, PathOrder::class);
     }
 
+    public function findByItineraryId(int $itineraryId): array
+    {
+        return $this->createQueryBuilder('po')
+            ->where('po.itinerary = :itineraryId')
+            ->setParameter('itineraryId', $itineraryId)
+            ->orderBy('po.position', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return PathOrder[] Returns an array of PathOrder objects
     //     */

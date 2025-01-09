@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Parcours{% endblock %}
+
+{% block body %}
+    <main class="px-2 pt-4">
+        <section class="flex-col">
+            <h1 class="text-4xl font-semibold font-montserrat text-dark_blue">{{ itinerary.name }}</h1>
+            <span class="font-montserrat"><i class='bx bx-time'></i> {{ time ? time : 'N/A'}} | <i class='bx bx-run'></i> {{ distance ? distance : 'N/A'}}</span>
+            <div class="flex-col font-montserrat">
+                <h2 class="text-xl font-semibold mb-2">Description : </h2>
+                <p class="font-medium">{{ itinerary.description }}</p>
+            </div>
+        </section>
+        <section class="bg-emerald-100 pl-2">
+            {% for place in places %}
+                <div class="font-montserrat relative pb-2 border-l-2 border-black">
+                    <div class="absolute top-0 -left-1.5 w-2.5 h-2.5 bg-black rounded-full"></div>
+                    <h4 class="pl-4 font-semibold">{{ place.name }}</h4>
+                    <p class="pl-4 font-normal text-sm">{{ place.address }}</p>
+                </div>
+            {% endfor %}
+        </section>
+    </main>
+{% endblock %}
