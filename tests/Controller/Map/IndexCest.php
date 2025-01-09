@@ -2,7 +2,6 @@
 
 namespace App\Tests\Controller\Map;
 
-use App\Entity\Place;
 use App\Factory\CategoryFactory;
 use App\Factory\PlaceFactory;
 use App\Tests\Support\ControllerTester;
@@ -47,5 +46,10 @@ class IndexCest
         $I->waitForElementClickable('div.leaflet-popup-content a', 5);
         $I->click('div.leaflet-popup-content a');
         $I->seeCurrentUrlEquals('/place/1');
+        $category = CategoryFactory::createOne();
+        PlaceFactory::createMany(5, ['category' => $category]);
+
+        $I->amOnPage('/map');
+        $I->waitForElement('img.leaflet-marker-icon', 10);
     }
 }
