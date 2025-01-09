@@ -49,12 +49,20 @@ class ItineraryController extends AbstractController
             $distance = round($itineraryDistance / 1000, 1).' km'; // Convert to kilometers and round to 1 decimal place
         }
 
-
         $itineraryOrder = $pathOrderRepository->findByItineraryId($itinerary->getId());
         $itineraryPlaces = [];
 
         foreach ($itineraryOrder as $element) {
-            $itineraryPlaces[] = $element->getPlace();
+            // We will truncate the address of the place
+            $address = $element->getPlace()->getAddress();
+
+            $itineraryPlaces[] = [
+                'id' => $element->getPlace()->getId(),
+                'name' => $element->getPlace()->getName(),
+                'address' => strlen($address) > 30 ? substr($address, 0, 30).'...' : $address,
+                'latitude' => $element->getPlace()->getLatitude(),
+                'longitude' => $element->getPlace()->getLongitude(),
+            ];
         }
 
         return $this->render('itinerary/show.html.twig', [

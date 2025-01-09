@@ -1,9 +1,12 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Parcours{% endblock %}
+{% block title %}{{ itinerary.name }}{% endblock %}
 
 {% block body %}
-    <main class="px-2 pt-4">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <main class="px-2 pt-4 flex-col w-full">
         <section class="flex-col">
             <h1 class="text-4xl font-semibold font-montserrat text-dark_blue">{{ itinerary.name }}</h1>
             <span class="font-montserrat"><i class='bx bx-time'></i> {{ time ? time : 'N/A'}} | <i class='bx bx-run'></i> {{ distance ? distance : 'N/A'}}</span>
@@ -12,14 +15,21 @@
                 <p class="font-medium">{{ itinerary.description }}</p>
             </div>
         </section>
-        <section class="bg-emerald-100 pl-2">
+        <section class="pl-2">
             {% for place in places %}
-                <div class="font-montserrat relative pb-2 border-l-2 border-black">
+                <div class="font-montserrat relative pb-6 border-l-2 border-black">
                     <div class="absolute top-0 -left-1.5 w-2.5 h-2.5 bg-black rounded-full"></div>
                     <h4 class="pl-4 font-semibold">{{ place.name }}</h4>
                     <p class="pl-4 font-normal text-sm">{{ place.address }}</p>
                 </div>
             {% endfor %}
         </section>
+        <div id="places" data-places="{{ places|json_encode|e('html_attr') }}"></div>
+
+        <div class="bg-pastel text-primary">
+            <div id="map" class="h-40"></div>
+        </div>
+
+        <script src="{{ asset('js/itinerary-map.js') }}"></script>
     </main>
 {% endblock %}
