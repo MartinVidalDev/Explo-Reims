@@ -15,6 +15,10 @@ html {
     min-height: 100vh;
 }
 
+html {
+    min-height: 100vh;
+}
+
 .marker-pin {
     width: 30px;
     height: 30px;
