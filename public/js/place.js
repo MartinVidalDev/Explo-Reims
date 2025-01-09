@@ -1,5 +1,5 @@
 //fermer quand touche une autre partie de l'ecran
-export const fermerMenu = () => {
+const fermerMenu = () => {
     const input = document.getElementById('menu-cb')
     input.checked = false
     const fenetreNode = document.getElementById('menu-cote')
@@ -7,7 +7,7 @@ export const fermerMenu = () => {
     changerEtatMenu()
 }
 
-export const changerEtatMenu = () => {
+const changerEtatMenu = () => {
     // Récupérer la case à cocher
     const input = document.getElementById('menu-cb')
     // Récupérer l'état de la case
@@ -17,6 +17,7 @@ export const changerEtatMenu = () => {
     // Si le menu est affiché
     if (actif) {
         menu_nav.style.display = "flex";
+        menu_nav.style.transform = "translateX(0)";
         //element pour regarder le reste de la page
         const fenetreNode = document.createElement('div')
         fenetreNode.id = 'menu-cote'
@@ -29,11 +30,10 @@ export const changerEtatMenu = () => {
         document.body.appendChild(fenetreNode)
     } else {
         menu_nav.style.display = "none";
+        menu_nav.style.transform = "translateX(-100%)";
     }
 }
-export const truc = () => {
-    const input = document.getElementById('menu-cb')
-    document.getElementById('menu-nav').style.display = "none";
-    input.addEventListener('click', changerEtatMenu)
-}
-// Ecouter lorsque le visiteur clique sur le menu
+const input = document.getElementById('menu-cb')
+document.getElementById('menu-nav').style.display = "none";
+document.getElementById('menu-nav').style.transform = "translateX(-100%)";
+input.addEventListener('click', changerEtatMenu)

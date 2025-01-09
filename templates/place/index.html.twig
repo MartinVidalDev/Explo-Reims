@@ -17,10 +17,10 @@
     </div>
 {% endblock %}
 {% block body %}
-    <script src = "{{ asset('js/place') }}" async></script>
     <div class =" flex flex-rox flex-wrap sm:max-w-screen-sm lg:max-w-screen-lg m-auto bottom-20 justify-center">
         {% for place in places %}
             {{ include('_place.html.twig',{place:place}) }}
         {% endfor %}
     </div>
+    <script src ="{{ asset('js/place.js') }}"></script>
 {% endblock %}
