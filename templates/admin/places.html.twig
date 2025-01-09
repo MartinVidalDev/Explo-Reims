@@ -3,50 +3,88 @@
 {% block title %}Lieux{% endblock %}
 
 {% set tdClass = 'border-y-2 border-zinc-100 py-4 px-3' %}
-{% set thClass = 'font-poppins py-3 px-3 bg-[#EDF3F9]' %}
+{% set thClass = 'font-poppins py-3 px-2 bg-[#EDF3F9]' %}
 
 {% block body %}
-    <div class="flex flex-col bg-white p-6 border border-slate-500 rounded-lg flex-grow">
-        <div class="flex justify-between items-center">
-            <div><h1 class="text-2xl font-poppins">Liste des Utilisateurs</h1></div>
-            <button class="bg-green-500 text-white rounded-full p-3 mb-3"><span class="las la-plus"></span>Ajouter</button>
-        </div>
-        <table class="overflow-x-auto border-collapse w-full">
-            <thead>
-                <tr>
-                    <th class="{{ thClass }} text-left"><input type="checkbox"></th>
-                    <th class="{{ thClass }} text-left">Id</th>
-                    <th class="{{ thClass }} text-left">Nom</th>
-                    <th class="{{ thClass }} text-left">Description</th>
-                    <th class="{{ thClass }} text-right">Latitude</th>
-                    <th class="{{ thClass }} text-right">Longitude</th>
-                    <th class="{{ thClass }} text-center">Temps de visite moyen</th>
-                    <th class="{{ thClass }} text-left">Ville</th>
-                    <th class="{{ thClass }} text-left" colspan="3">Actions</th>
-                </tr>
-            </thead>
-            <tbody class="">
-                {% for place in places %}
-                    {% set heures = place.visitTime|round %}
-                    {% set minutes = ((place.visitTime - heures) * 60)|round %}
+    {% for place in places %}
+        <div class="z-50 grid place-items-center min-h-full">
+            <dialog class="dialog-{{ place.id }} w-full max-w-sm border border-white_smoke rounded-sm
+                           text-left p-2">
+                <h2 class="text-black p-2 font-bold">{{ place.name }}</h2>
+                <h3 class="mb-2 text-black pl-2 italic text-sm">{{ place.address }}</h3>
+                <p class="mb-6 text-slate-700 p-2 text-sm">{{ place.description }}</p>
+                <dl class="pl-2">
+                    <dt class="font-semibold">Latitude</dt>
+                    <dd class="ml-4">{{ place.latitude }}</dd>
 
-                    <tr class="">
-                        <td class="{{ tdClass }} text-left"><input type="checkbox"></td>
-                        <td class="{{ tdClass }} text-left">{{ place.id }}</td>
-                        <td class="{{ tdClass }}">{{ place.name }}</td>
-                        <td class="{{ tdClass }} whitespace-nowrap overflow-hidden overflow-ellipsis max-w-16">
-                            {{ place.description }}
-                        </td>
-                        <td class="{{ tdClass }} text-right">{{ place.latitude }}</td>
-                        <td class="{{ tdClass }} text-right">{{ place.longitude }}</td>
-                        <td class="{{ tdClass }} text-center">{{ '%02d'|format(heures) ~ 'h ' ~ '%02d'|format(minutes) ~ 'min' }}</td>
-                        <td class="{{ tdClass }} text-left">{{ place.city }}</td>
-                        <td class="{{ tdClass }} text-center"><span class="las la-eye text-blue-500 text-2xl"></span></td>
-                        <td class="{{ tdClass }} text-center"><span class="las la-edit text-green-600 text-2xl"></span></td>
-                        <td class="{{ tdClass }} text-center"><span class="las la-trash text-red-600 text-2xl"></span></td>
+                    <dt class="font-semibold">Longitude</dt>
+                    <dd class="ml-4">{{ place.longitude }}</dd>
+                </dl>
+
+                <div class="controls box-border flex justify-between items-center pl-0">
+                    <button class="close-btn bg-transparent p-2 hover:text-white
+                    hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
+                    outline-none text-red-600 text-xl cursor-pointer">Supprimer</button>
+                    <button class="close-btn bg-transparent p-2 hover:text-white
+                    hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
+                    outline-none text-orange-400 text-xl cursor-pointer">Éditer</button>
+                    <button class="md:hidden close-btn las la-times bg-transparent p-2 hover:text-white
+                    hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
+                    outline-none text-[#00acee] text-xl cursor-pointer"></button>
+                    <button class="hidden md:block close-btn bg-transparent p-2 hover:text-white
+                    hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
+                    outline-none text-[#00acee] text-xl cursor-pointer">Fermer</button>
+                </div>
+            </dialog>
+        </div>
+    {% endfor %}
+    <div class="flex flex-col bg-white px-2 py-3 border border-slate-500 rounded-lg flex-grow overflow-x-auto max-w-full">
+        <div class="flex justify-between items-center">
+            <div><h1 class="text-base mb-3 md:text-2xl font-poppins">Liste des lieux</h1></div>
+            <button class="md:hidden bg-red-500 text-white rounded-full py-1 px-3 mb-3 disabled:bg-red-400" disabled><span class="las la-trash"></span></button>
+            <button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3 disabled:bg-red-400" disabled><span class="las la-plus"></span>Supprimer</button>
+            <button class="md:hidden bg-green-500 text-white rounded-full py-1 px-3 mb-3"><span class="las la-plus"></span></button>
+            <button class="hidden md:block bg-green-500 text-white rounded-full p-3 mb-3"><span class="las la-plus"></span>Ajouter</button>
+        </div>
+            <table class="table-auto w-full whitespace-nowrap border-collapse">
+                <thead class="overflow-x-auto max-w-full">
+                    <tr>
+                        <th class="{{ thClass }} text-left" id="select-all"><input type="checkbox"></th>
+                        <th class="{{ thClass }} text-left">Id</th>
+                        <th class="{{ thClass }} text-left">Nom</th>
+                        <th class="{{ thClass }} text-left hidden">Description</th>
+                        <th class="{{ thClass }} text-right hidden">Latitude</th>
+                        <th class="{{ thClass }} text-right hidden">Longitude</th>
+                        <th class="{{ thClass }} text-center hidden">Temps de visite moyen</th>
+                        <th class="{{ thClass }} text-left hidden">Ville</th>
+                        <th class="{{ thClass }} text-left" colspan="3">Actions</th>
                     </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="">
+                    {% for place in places %}
+                        {% set heures = place.visitTime|round %}
+                        {% set minutes = ((place.visitTime - heures) * 60)|round %}
+
+                        <tr class="">
+                            <td class="{{ tdClass }} text-left"><input type="checkbox"></td>
+                            <td class="{{ tdClass }} text-left">{{ place.id }}</td>
+                            <td class="{{ tdClass }}">{{ place.name }}</td>
+                            <td class="{{ tdClass }} whitespace-nowrap overflow-hidden overflow-ellipsis max-w-16 hidden">
+                                {{ place.description }}
+                            </td>
+                            <td class="{{ tdClass }} text-right hidden">{{ place.latitude }}</td>
+                            <td class="{{ tdClass }} text-right hidden">{{ place.longitude }}</td>
+                            <td class="{{ tdClass }} text-center hidden">{{ '%02d'|format(heures) ~ 'h ' ~ '%02d'|format(minutes) ~ 'min' }}</td>
+                            <td class="{{ tdClass }} text-left hidden">{{ place.city }}</td>
+                            <td class="{{ tdClass }} text-center"><button id="open-popup" data-id="{{ place.id }}" class="las la-eye text-blue-500 text-2xl"></button></td>
+                            <td class="{{ tdClass }} text-center hidden"><span class="las la-edit text-green-600 text-2xl"></span></td>
+                            <td class="{{ tdClass }} text-center hidden"><span class="las la-trash text-red-600 text-2xl"></span></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
     </div>
+
+    <script src="{{ asset('js/popup-backoffice.js') }}"></script>
+    <script src="{{ asset('js/selected-data.js') }}"></script>
 {% endblock %}
