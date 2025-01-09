@@ -33,7 +33,11 @@
         <div class="flex flex-col">
                 {{ form_row(form.category, {'label': 'Catégorie', 'attr': {'class': 'input-field'}}) }}
         </div>
-        <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition">
+        <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition"
+                {% if confirm_message is defined and confirm_message %}
+                        onclick="return confirm('{{ confirm_message }}');"
+                {% endif %}
+        >
                 {{ submit_label }}
         </button>
         {{ form_end(form) }}
