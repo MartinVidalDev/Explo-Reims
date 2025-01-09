@@ -3,17 +3,19 @@
 namespace App\Controller;
 
 use App\Entity\Itinerary;
+use App\Entity\PathOrder;
 use App\Entity\Place;
 use App\Form\ItineraryType;
-use App\Repository\ImageRepository;
 use App\Repository\PathOrderRepository;
 use App\Repository\PathRepository;
 use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use App\Repository\ImageRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 
 class ItineraryController extends AbstractController
@@ -113,6 +115,7 @@ class ItineraryController extends AbstractController
         $itineraryPlaces = [];
 
         foreach ($itineraryOrder as $element) {
+
             $itineraryPlaces[] = [
                 'id' => $element->getPlace()->getId(),
                 'name' => $element->getPlace()->getName(),
@@ -154,7 +157,6 @@ class ItineraryController extends AbstractController
             return $this->redirectToRoute('app_itinerary_show', ['id' => $itinerary->getId()]);
         }
         $places = $placeRepository->searchWithImageAndNote('');
-
         return $this->render('itinerary/create.html.twig', [
             'form' => $form,
             'places' => $places,
