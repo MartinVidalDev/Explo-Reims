@@ -12,9 +12,22 @@
     -->
     <div id="places" data-places="{{ places|escape('html_attr') }}"></div>
 
-    <div class="bg-pastel text-primary">
-        <div id="map" class="z-10 w-full h-screen border border-gold rounded-lg shadow-lg"></div>
+    <div class="bg-pastel text-black lg:mt-4 lg:max-w-6xl lg:m-auto">
+
+        <div id="map" class="z-10 w-full h-screen border border-gold rounded-lg shadow-lg">
+            <form name="filter" method="get" action="{{ path('app_map') }}">
+                <label class="z-[999] absolute top-0 right-0 mt-3 mr-3 text-black font-montserrat font-bold text-sm md:text-lg">
+                    <select name="filter" onchange="this.form.submit()" class="p-2">
+                        <option value="">Toutes les catégories</option>
+                        {% for category in categories %}
+                            <option value="{{ category.name }}" {% if category.name == filter %} selected {% endif %}>{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </form>
+        </div>
+
     </div>
 
-    <script src="{{ asset('js/map.js') }}"></script>
+    <script type="module" src="{{ asset('js/map.js') }}"></script>
 {% endblock %}

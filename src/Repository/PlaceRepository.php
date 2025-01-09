@@ -17,17 +17,29 @@ class PlaceRepository extends ServiceEntityRepository
     }
 
     /**
-     * This query return the id, latitude, longitude and description attributes of PlaceEntity.
+     * Retrieves the id, name, latitude, longitude, description, and associated category name
+     * of places from the database. Optionally filters the results based on a specific category name.
+     *
+     * If the $filter parameter is provided, the query filters places to include only those
+     * belonging to the specified category. If $filter is empty, all places are returned.
+     *
+     * @param string $filter The name of the category to filter places by (optional).
+     *                       Pass an empty string to retrieve all places without filtering.
      *
      * @return Place[]
      */
-    public function findPlaceLocation(): array
+    public function findPlaceLocation(string $filter): array
     {
-        return $this->createQueryBuilder('p')
-            ->select('p.id, p.name, p.latitude, p.longitude, p.description')
-            ->getQuery()
-            ->getResult()
-        ;
+        $qb = $this->createQueryBuilder('p')
+            ->select('p.id, p.name, p.latitude, p.longitude, p.description, ca.name AS categoryName')
+            ->leftJoin('p.category', 'ca');
+        if (!empty($filter)) {
+            $qb
+                ->where('ca.name = :filter')
+                ->setParameter('filter', $filter);
+        }
+
+        return $qb->getQuery()->getResult();
     }
 
     public function findNearbyPlaces(float $latitude, float $longitude, float $radius = 5): array
