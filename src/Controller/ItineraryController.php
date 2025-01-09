@@ -53,13 +53,11 @@ class ItineraryController extends AbstractController
         $itineraryPlaces = [];
 
         foreach ($itineraryOrder as $element) {
-            // We will truncate the address of the place
-            $address = $element->getPlace()->getAddress();
 
             $itineraryPlaces[] = [
                 'id' => $element->getPlace()->getId(),
                 'name' => $element->getPlace()->getName(),
-                'address' => strlen($address) > 30 ? substr($address, 0, 30).'...' : $address,
+                'address' => $element->getPlace()->getAddress(),
                 'latitude' => $element->getPlace()->getLatitude(),
                 'longitude' => $element->getPlace()->getLongitude(),
             ];
