@@ -7,6 +7,7 @@ use App\Form\PlaceType;
 use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -65,6 +66,41 @@ class AdminController extends AbstractController
         }
 
         return $this->render('admin/update.html.twig', [
+            'place' => $place,
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/admin/places/{id}/delete', name: 'app_admin_delete_places', requirements: ['id' => '\d+'])]
+    public function deletePlace(Place $place, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, [
+                'label' => 'Supprimer',
+                'attr' => ['class' => 'z-50 bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700'],
+            ])
+            ->add('cancel', SubmitType::class, [
+                'label' => 'Annuler',
+                'attr' => ['class' => 'z-50 bg-gray-400 text-white py-2 px-4 rounded hover:bg-gray-500'],
+            ])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $entityManager->remove($place);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Le lieu a été supprimé avec succès.');
+
+                return $this->redirectToRoute('app_admin_places');
+            }
+
+            return $this->redirectToRoute('app_admin_places');
+        }
+
+        return $this->render('admin/delete_places.html.twig', [
             'place' => $place,
             'form' => $form->createView(),
         ]);
