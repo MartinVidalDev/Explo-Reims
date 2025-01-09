@@ -2,8 +2,23 @@
 
 {% block title %}Lieux{% endblock %}
 
+{% block research %}
+    <div class = "w-10 relative">
+        <label class="bx bx-search-alt text-3xl pr-2.5 absolute left-0 top-0"></label>
+        <input type="checkbox" id ="menu-cb" class="w-8 h-8 absolute appearance-none left-0 top-0 hover:cursor-pointer">
+        <nav id = "menu-nav" class="z-10 absolute top-10 right-10 origin-top-left">
+            <ul>
+                <form class="m-2 p-2 bg-white rounded-sm right-0 flex flex-col " action="{{ path('app_place') }}" method ="GET">
+                    <input class="rounded-sm mb-1" type="search" placeholder="recherche" name="search">
+                    <button class="bg-green-500 rounded-sm" type="submit">recherche</button>
+                </form>
+            </ul>
+        </nav>
+    </div>
+{% endblock %}
 {% block body %}
-    <div class ="relative flex flex-rox flex-wrap md:max-w-screen-md lg:max-w-screen-lg m-auto">
+    <script src = "{{ asset('js/place') }}" async></script>
+    <div class =" flex flex-rox flex-wrap sm:max-w-screen-sm lg:max-w-screen-lg m-auto bottom-20 justify-center">
         {% for place in places %}
             {{ include('_place.html.twig',{place:place}) }}
         {% endfor %}
