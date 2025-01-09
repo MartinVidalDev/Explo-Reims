@@ -28,8 +28,13 @@ class PlaceType extends AbstractType
             ->add('note')
             ->add('accessibility', EntityType::class, [
                 'class' => Accessibility::class,
-'choice_label' => 'id',
-'multiple' => true,
+                'choice_label' => 'name',
+                'multiple' => true,
+                'query_builder' => function (EntityRepository $entityRepository) {
+                    return $entityRepository->createQueryBuilder('a')
+                        ->orderBy('a.name', 'ASC');
+                },
+                'required' => false,
             ])
             ->add('category', EntityType::class, [
                 'class' => Category::class,
