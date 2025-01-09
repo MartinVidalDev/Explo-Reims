@@ -2,7 +2,7 @@
 
 {% block title %}Lieux{% endblock %}
 
-{% set tdClass = 'border-y-2 border-zinc-100 py-4 px-3' %}
+{% set tdClass = 'border-y-2 border-zinc-100 py-3 px-2' %}
 {% set thClass = 'font-poppins py-3 px-2 bg-[#EDF3F9]' %}
 
 {% block body %}
@@ -40,11 +40,15 @@
     {% endfor %}
     <div class="flex flex-col bg-white px-2 py-3 border border-slate-500 rounded-lg flex-grow overflow-x-auto max-w-full">
         <div class="flex justify-between items-center">
-            <div><h1 class="text-base mb-3 md:text-2xl font-poppins">Liste des lieux</h1></div>
-            <button class="md:hidden bg-red-500 text-white rounded-full py-1 px-3 mb-3 disabled:bg-red-400" disabled><span class="las la-trash"></span></button>
-            <button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3 disabled:bg-red-400" disabled><span class="las la-plus"></span>Supprimer</button>
-            <button class="md:hidden bg-green-500 text-white rounded-full py-1 px-3 mb-3"><span class="las la-plus"></span></button>
-            <button class="hidden md:block bg-green-500 text-white rounded-full p-3 mb-3"><span class="las la-plus"></span>Ajouter</button>
+            <div>
+                <h1 class="text-base mb-3 md:text-2xl font-poppins">Liste des lieux</h1>
+            </div>
+            <div class="flex">
+                <button class="md:hidden bg-red-500 text-white rounded-full py-1 px-3 mb-3 mr-1.5 disabled:bg-red-400" disabled><span class="las la-trash"></span></button>
+                <button class="hidden bg-red-500 text-white rounded-full py-1 px-3 mb-3 disabled:bg-red-400 md:inline-block mr-1.5" disabled><span class="las la-trash md:mr-1"></span>Supprimer</button>
+                <button class="md:hidden bg-green-500 text-white rounded-full py-1 px-3 mb-3"><span class="las la-plus"></span></button>
+                <button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3"><span class="las la-plus md:mr-1"></span>Ajouter</button>
+            </div>
         </div>
             <table class="table-auto w-full whitespace-nowrap border-collapse">
                 <thead class="overflow-x-auto max-w-full">
@@ -76,9 +80,9 @@
                             <td class="{{ tdClass }} text-right hidden">{{ place.longitude }}</td>
                             <td class="{{ tdClass }} text-center hidden">{{ '%02d'|format(heures) ~ 'h ' ~ '%02d'|format(minutes) ~ 'min' }}</td>
                             <td class="{{ tdClass }} text-left hidden">{{ place.city }}</td>
-                            <td class="{{ tdClass }} text-center"><button id="open-popup" data-id="{{ place.id }}" class="las la-eye text-blue-500 text-2xl"></button></td>
-                            <td class="{{ tdClass }} text-center hidden"><span class="las la-edit text-green-600 text-2xl"></span></td>
-                            <td class="{{ tdClass }} text-center hidden"><span class="las la-trash text-red-600 text-2xl"></span></td>
+                            <td class="{{ tdClass }} text-center md:text-left"><button id="open-popup" data-id="{{ place.id }}" class="las la-eye text-blue-500 text-2xl"></button></td>
+                            <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left"><span class="las la-edit text-green-600 text-2xl"></span></td>
+                            <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left"><span class="las la-trash text-red-600 text-2xl"></span></td>
                         </tr>
                     {% endfor %}
                 </tbody>
