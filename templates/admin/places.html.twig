@@ -25,9 +25,9 @@
                     <button class="close-btn bg-transparent p-2 hover:text-white
                     hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
                     outline-none text-red-600 text-xl cursor-pointer">Supprimer</button>
-                    <button class="close-btn bg-transparent p-2 hover:text-white
+                    <a href="{{ path('app_admin_update_places', {id:place.id}) }}"><button class="close-btn bg-transparent p-2 hover:text-white
                     hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
-                    outline-none text-orange-400 text-xl cursor-pointer">Éditer</button>
+                    outline-none text-orange-400 text-xl cursor-pointer">Éditer</button></a>
                     <button class="md:hidden close-btn las la-times bg-transparent p-2 hover:text-white
                     hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
                     outline-none text-[#00acee] text-xl cursor-pointer"></button>
@@ -81,7 +81,7 @@
                             <td class="{{ tdClass }} text-center hidden lg:table-cell">{{ '%02d'|format(heures) ~ 'h ' ~ '%02d'|format(minutes) ~ 'min' }}</td>
                             <td class="{{ tdClass }} text-left hidden lg:table-cell">{{ place.city }}</td>
                             <td class="{{ tdClass }} text-center md:text-left"><button id="open-popup" data-id="{{ place.id }}" class="las la-eye text-blue-500 text-2xl"></button></td>
-                            <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left"><span class="las la-edit text-green-600 text-2xl"></span></td>
+                            <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left"><a href="{{ path('app_admin_update_places', {id:place.id}) }}"><span class="las la-edit text-green-600 text-2xl"></span></td>
                             <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left"><span class="las la-trash text-red-600 text-2xl"></span></td>
                         </tr>
                     {% endfor %}
