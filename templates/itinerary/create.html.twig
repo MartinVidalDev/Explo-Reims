@@ -1,10 +1,69 @@
 {% extends 'base.html.twig' %}
-
-{% block body %}
-
-{% endblock %}
+{% form_theme form 'tailwind_2_layout.html.twig' %}
 
 {% block title %}
-
+    Création d'un itinéraire
 {% endblock %}
+
+{% block research %}
+    <div class = "w-10 relative">
+        <label class="bx bx-search-alt text-3xl pr-2.5 absolute left-0 top-0"></label>
+        <input type="checkbox" id ="menu-cb" class="w-8 h-8 absolute appearance-none left-0 top-0 hover:cursor-pointer">
+        <nav id = "menu-nav" class="z-10 absolute top-10 right-10 origin-top-left">
+            <ul>
+                <form class="m-2 p-2 bg-white rounded-sm right-0 flex flex-col " action="{{ path('app_create_itinerary') }}" method ="GET">
+                    <input class="rounded-sm mb-1" type="search" placeholder="recherche" name="search">
+                    <button class="bg-green-500 rounded-sm" type="submit">recherche</button>
+                </form>
+            </ul>
+        </nav>
+    </div>
+{% endblock %}
+
+{% block body %}
+    <style>
+        .root{
+            background-color: #ffb600;
+            width:300px;
+            margin:auto;
+            padding-top : 1em;
+        }
+        @media screen and (min-width: 640px){
+            .root{
+                width:640px;
+            }
+        }
+        @media screen and (min-width: 1024px){
+            .root{
+                width:1024px;
+            }
+        }
+        .item{
+            width:280px;
+            margin:auto;
+        }
+    </style>
+
+    {{ form_start(form) }}
+    <div class = "root rounded-3xl" >
+        <div class ="item">
+        {{ form_row(form.name, {label: 'Nom de l\'itinéraire', attr: {class:'rounded-lg shadow-md item', placeholder: 'Kayoux'}}) }}
+        </div>
+        <div class ="item">
+        {{ form_row(form.description, {label: 'Description', attr: {class:'rounded-lg shadow-md item', placeholder: 'Expliquez brièvement le trajet'}}) }}
+        </div>
+        <div class ="flex-col flex justify-center item">
+            <input type="submit" value="Crée" class="shadow-md m-2"/>
+        </div>
+    </div>
+    {{ form_end(form) }}
+    <div class="justify-around rounded"></div>
+    <div class ="flex flex-row flex-wrap sm:max-w-screen-sm lg:max-w-screen-lg m-auto bottom-20 justify-center">
+        {% for place in places %}
+            {{ include('_place.html.twig',{place:place}) }}
+        {% endfor %}
+    </div>
+    <script src ="{{ asset('js/place.js') }}"></script>
+{% endblock %}
+
 
