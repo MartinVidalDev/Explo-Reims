@@ -3,7 +3,7 @@
 {% block title %}Lieux{% endblock %}
 
 {% block body %}
-    <div class ="relative flex flex-rox flex-wrap">
+    <div class ="relative flex flex-rox flex-wrap md:max-w-screen-md lg:max-w-screen-lg m-auto">
         {% for place in places %}
             {{ include('_place.html.twig',{place:place}) }}
         {% endfor %}
