@@ -5,7 +5,7 @@
 {% block body %}
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: MedievalSharp, fantasy;
             margin: 0;
             padding: 0;
             overflow-x: hidden;
@@ -70,6 +70,7 @@
         }
 
         .profile-container {
+            flex-direction: row;
             margin-left: 20px;
             padding: 20px;
             margin-top: 20px;
@@ -84,27 +85,27 @@
 
         .profile-picture {
             display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
+            justify-content: end;
+            margin-right: 150px;
+            padding-top: 50px;
         }
 
         .profile-picture img {
-            width: 150px;
-            height: 150px;
+            width: 225px;
+            height: 225px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid #ddd;
         }
 
         .profile-info {
-            margin-top: 80px;
-            padding: 15px;
+            padding: 5px;
         }
 
         .profile-info .info {
             margin: 10px 0;
             padding: 5px;
-            font-size: 16px;
+            font-size: 20px;
         }
 
         .profile-info .info strong {
@@ -137,6 +138,9 @@
     <div class="profile-container" id="profile-container">
         <h1>Profile Utilisateur</h1>
 
+        <div class="profile-picture">
+                <img src="" alt="Default Profile Picture">
+        </div>
 
         <div class="profile-info">
             <div class="info"><strong>Prénom :</strong> {{ user.firstname }}</div>
