@@ -46,8 +46,8 @@
             <div class="flex">
                 <button class="md:hidden bg-red-500 text-white rounded-full py-1 px-3 mb-3 mr-1.5 disabled:bg-red-400" disabled><span class="las la-trash"></span></button>
                 <button class="hidden bg-red-500 text-white rounded-full py-1 px-3 mb-3 disabled:bg-red-400 md:inline-block lg:text-base mr-1.5 lg:mr-8" disabled><span class="las la-trash md:mr-1"></span>Supprimer</button>
-                <button class="md:hidden bg-green-500 text-white rounded-full py-1 px-3 mb-3"><span class="las la-plus"></span></button>
-                <button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3 lg:text-base lg:mr-8"><span class="las la-plus md:mr-1"></span>Ajouter</button>
+                <a href="{{ path('app_admin_create_places') }}"><button class="md:hidden bg-green-500 text-white rounded-full py-1 px-3 mb-3"><span class="las la-plus"></span></button></a>
+                <a href="{{ path('app_admin_create_places') }}"><button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3 lg:text-base lg:mr-8"><span class="las la-plus md:mr-1"></span>Ajouter</button></a>
             </div>
         </div>
             <table class="table-auto w-full whitespace-nowrap border-collapse">
