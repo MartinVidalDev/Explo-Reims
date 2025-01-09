@@ -9,6 +9,7 @@
     <div class="px-2 pb-2">
         <p class="text-dark_blue text-base">{{ place.0.name }}</p>
         {{ include('_note.html.twig',{place:place}) }}
+        <p class="text-dark_blue text-base">{{ place.0.category.name }}</p>
         <a href="{{ path('app_placeById',{id : place.0.id})  }}" class="w-fit text-dark_gold ml-auto hover:text-amber-400 transition-transform duration-300">En savoir plus</a>
     </div>
 </div>
