@@ -159,6 +159,7 @@ class ItineraryController extends AbstractController
 
         $distance = $itinerary->getdistance().' km';
 
+
         $itineraryOrder = $pathOrderRepository->findByItineraryId($itinerary->getId());
         $itineraryPlaces = [];
 
