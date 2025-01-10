@@ -97,20 +97,18 @@ class PlaceRepository extends ServiceEntityRepository
     public function searchWithoutItinerary(string $text, Int $id): array
     {
         $res = $this->createQueryBuilder('p')
-            ->Select('p', 'c as category', 'i.id as images', 'AVG(n.note) as note')
-            ->LeftJoin('p.images', 'i')
+            ->Select('p', 'c as category', 'AVG(n.note) as note')
             ->LeftJoin('p.notes', 'n')
             ->leftJoin('p.category', 'c')
             ->LeftJoin('p.pathOrder', 'po')
-            ->Where('po.itinerary != :id')
+            ->Where('po.itinerary <> :id OR po.itinerary IS NULL')
             ->setParameter('id', $id)
             ->GroupBy('p.id');
         if (!empty($text)) {
             $res->andWhere('(p.name LIKE :val)')
                 ->setParameter('val', '%'.$text.'%');
         }
-        return $res->orderBy('p.name', 'ASC')
-            ->getQuery()
+        return $res->getQuery()
             ->execute();
     }
 
