@@ -3,8 +3,11 @@
 namespace App\Controller;
 
 use App\Entity\Itinerary;
+use App\Entity\PathOrder;
+use App\Entity\Place;
 use App\Form\ItineraryType;
 use App\Repository\PathOrderRepository;
+use App\Repository\PathRepository;
 use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -148,8 +151,7 @@ class ItineraryController extends AbstractController
     public function create(
         Request $request,
         EntityManagerInterface $entityManager,
-        PlaceRepository $placeRepository,
-        #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = ''
+        PlaceRepository $placeRepository
     ): Response {
         //$this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         $itinerary = new Itinerary();
@@ -167,10 +169,11 @@ class ItineraryController extends AbstractController
 
             return $this->redirectToRoute('app_itinerary_show', ['id' => $itinerary->getId()]);
         }
-        $places = $placeRepository->searchWithImageAndNote($search);
+        $places = $placeRepository->searchWithImageAndNote('');
         return $this->render('itinerary/create.html.twig', [
             'form' => $form,
             'places' =>$places,
+            'Route' => 'create',
         ]);
     }
 }
