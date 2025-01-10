@@ -3,23 +3,23 @@
 {% block title %}Explo'Reims | Catégories{% endblock %}
 
 {% block body %}
-    <main>
+    <main class="w-full max-w-6xl mx-auto flex flex-col px-5">
+        <h1 class="font-montserrat text-dark_blue font-bold mt-10 text-4xl">Catégories</h1>
         {% for category in categories %}
-            <li>
+            <section class="flex flex-col mb-6">
                 <div class="flex items-center my-7">
                     <div class="flex-1 border-t-4 border-dark_gold"></div>
-                    <a href="category/{{ category.id }}"><h1 class="font-medieval font-semibold" style="font-size:40px">{{ category.name }}</h1></a>
+                    <h2 class="mx-2 text-2xl sm:text-4xl font-medieval font-semibold text-dark_blue text-center">{{ category.name }}</h2>
                     <div class="flex-1 border-t-4 border-dark_gold"></div>
                 </div>
-                <section class="flex flex-col px-5 mx-auto mb-6 w-full max-w-6xl">
+                {% if category.places|length == 0 %}
+                    <span class="font-montserrat text-dark_blue italic font-medium">Aucun lieu pour cette catégorie.</span>
+                {% else %}
                     {{ include('_places_list.html.twig', {places: category.places}) }}
-                </section>
-            </li>
+                {% endif %}
+            </section>
         {% endfor %}
     </main>
     {{ include('_map_button.html.twig') }}
     {{ include(('_footer.html.twig')) }}
-
-
-
 {% endblock %}
