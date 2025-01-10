@@ -51,6 +51,24 @@ class AdminController extends AbstractController
         return $this->render('admin/create.html.twig', ['form' => $form->createView()]);
     }
 
+    #[Route('/admin/places/delete', name: 'app_admin_delete_selected_places', methods: ['POST'])]
+    public function deletePlaces(Request $request, PlaceRepository $placeRepository, EntityManagerInterface $entityManager): Response
+    {
+        $ids = $request->request->all('ids');
+
+        if (!empty($ids)) {
+            $places = $placeRepository->findBy(['id' => $ids]);
+
+            foreach ($places as $place) {
+                $entityManager->remove($place);
+            }
+
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_admin_places');
+    }
+
     #[Route('/admin/places/{id}/update', name: 'app_admin_update_places', requirements: ['id' => '\d+'])]
     public function updatePlaces(Place $place, Request $request, EntityManagerInterface $entityManager): Response
     {
