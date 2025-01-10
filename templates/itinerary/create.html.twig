@@ -32,29 +32,39 @@
             margin:auto;
             padding-top : 1em;
         }
+        .name{
+            width:280px;
+            margin:auto;
+        }
+        .desc{
+            width:280px;
+            margin:auto;
+        }
         @media screen and (min-width: 640px){
             .root{
                 width:640px;
+            }
+            .desc{
+                width:480px;
             }
         }
         @media screen and (min-width: 1024px){
             .root{
                 width:1024px;
             }
-        }
-        .item{
-            width:280px;
-            margin:auto;
+            .desc{
+                width:800px;
+            }
         }
     </style>
 
     {{ form_start(form) }}
     <div class = "root rounded-3xl" >
-        <div class ="item">
-        {{ form_row(form.name, {label: 'Nom de l\'itinéraire', attr: {class:'rounded-lg shadow-md item', placeholder: 'Kayoux'}}) }}
+        <div class ="name">
+        {{ form_row(form.name, {label: 'Nom de l\'itinéraire', attr: {class:'rounded-lg shadow-md name', placeholder: 'Kayoux'}}) }}
         </div>
-        <div class ="item">
-        {{ form_row(form.description, {label: 'Description', attr: {class:'rounded-lg shadow-md item', placeholder: 'Expliquez brièvement le trajet'}}) }}
+        <div class ="desc">
+        {{ form_row(form.description, {label: 'Description', attr: {class:'rounded-lg shadow-md desc', placeholder: 'Expliquez brièvement le trajet'}}) }}
         </div>
         <div class ="flex-col flex justify-center item">
             <input type="submit" value="Crée" class="shadow-md m-2"/>
@@ -64,8 +74,16 @@
     {% if Route == "update" %}
         <div class="justify-around rounded"></div>
         <div class ="flex flex-row flex-wrap sm:max-w-screen-sm lg:max-w-screen-lg m-auto bottom-20 justify-center">
+            {% set pos = 0 %}
+            {% for pathOrder in itinerary.pathOrder %}
+                {% set place = pathOrder.place %}
+                {% set pos = pos + 1 %}
+                {% set ArrayPlace = {'0':place} %}
+                <!-- Besoin d'un array de place car traiter avec place en premiere position d'un array dans le template -->
+                {{ include('_place.html.twig',{action:'-',place:ArrayPlace}) }}<!-- Cela afin de l'utiliser pour la route place-->
+            {% endfor %}
             {% for place in places %}
-                {{ include('_place.html.twig',{place:place}) }}
+                {{ include('_place.html.twig',{action:'+',place:place}) }}
             {% endfor %}
         </div>
         <script src ="{{ asset('js/place.js') }}"></script>
