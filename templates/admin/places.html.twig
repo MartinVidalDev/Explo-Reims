@@ -23,10 +23,10 @@
 
                 <div class="controls box-border flex justify-between items-center pl-0">
                     <a href="{{ path('app_admin_delete_places', {id:place.id}) }}"><button class="close-btn bg-transparent p-2 hover:text-white
-                    hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
+                    hover:border hover:border-red-600 hover:bg-red-600 hover:rounded-lg
                     outline-none text-red-600 text-xl cursor-pointer">Supprimer</button></a>
-                    <a href="{{ path('app_admin_update_places', {id:place.id}) }}"><button class="close-btn bg-transparent p-2 hover:text-white
-                    hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
+                    <a href="{{ path('app_admin_update_places', {id:place.id}) }}"><button class="close-btn bg-transparent p-2
+                    hover:border hover:border-orange-400 hover:bg-orange-400 hover:rounded-lg hover:text-white
                     outline-none text-orange-400 text-xl cursor-pointer">Éditer</button></a>
                     <button class="md:hidden close-btn las la-times bg-transparent p-2 hover:text-white
                     hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
@@ -44,49 +44,52 @@
                 <h1 class="text-base mb-3 md:text-2xl lg:text-4xl font-poppins">Liste des lieux</h1>
             </div>
             <div class="flex">
-                <button class="md:hidden bg-red-500 text-white rounded-full py-1 px-3 mb-3 mr-1.5 disabled:bg-red-400" disabled><span class="las la-trash"></span></button>
-                <button class="hidden bg-red-500 text-white rounded-full py-1 px-3 mb-3 disabled:bg-red-400 md:inline-block lg:text-base mr-1.5 lg:mr-8" disabled><span class="las la-trash md:mr-1"></span>Supprimer</button>
-                <a href="{{ path('app_admin_create_places') }}"><button class="md:hidden bg-green-500 text-white rounded-full py-1 px-3 mb-3"><span class="las la-plus"></span></button></a>
+                <form id="delete-form" method="post" action="{{ path('app_admin_delete_selected_places') }}">
+                    <div id="ids-container"></div>
+                    <button type="submit" class="hidden bg-red-500 text-white rounded-full py-1 px-3 mb-3 disabled:bg-red-400 md:inline-block lg:text-base mr-1.5 lg:mr-8" disabled>
+                        <span class="las la-trash md:mr-1"></span>Supprimer
+                    </button>
+                </form>
                 <a href="{{ path('app_admin_create_places') }}"><button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3 lg:text-base lg:mr-8"><span class="las la-plus md:mr-1"></span>Ajouter</button></a>
             </div>
         </div>
-            <table class="table-auto w-full whitespace-nowrap border-collapse">
-                <thead class="overflow-x-auto max-w-full">
-                    <tr>
-                        <th class="{{ thClass }} text-left" id="select-all"><input type="checkbox"></th>
-                        <th class="{{ thClass }} text-left">Id</th>
-                        <th class="{{ thClass }} text-left">Nom</th>
-                        <th class="{{ thClass }} text-left hidden lg:table-cell">Description</th>
-                        <th class="{{ thClass }} text-right hidden lg:table-cell">Latitude</th>
-                        <th class="{{ thClass }} text-right hidden lg:table-cell">Longitude</th>
-                        <th class="{{ thClass }} text-center hidden lg:table-cell">Temps de visite moyen</th>
-                        <th class="{{ thClass }} text-left hidden lg:table-cell">Ville</th>
-                        <th class="{{ thClass }} text-left" colspan="3">Actions</th>
-                    </tr>
-                </thead>
-                <tbody class="">
-                    {% for place in places %}
-                        {% set heures = place.visitTime|round %}
-                        {% set minutes = ((place.visitTime - heures) * 60)|round %}
+        <table class="table-auto w-full whitespace-nowrap border-collapse">
+            <thead class="overflow-x-auto max-w-full">
+            <tr>
+                <th class="{{ thClass }} text-left" id="select-all"><input type="checkbox"></th>
+                <th class="{{ thClass }} text-left">Id</th>
+                <th class="{{ thClass }} text-left">Nom</th>
+                <th class="{{ thClass }} text-left hidden lg:table-cell">Description</th>
+                <th class="{{ thClass }} text-right hidden lg:table-cell">Latitude</th>
+                <th class="{{ thClass }} text-right hidden lg:table-cell">Longitude</th>
+                <th class="{{ thClass }} text-center hidden lg:table-cell">Temps de visite moyen</th>
+                <th class="{{ thClass }} text-left hidden lg:table-cell">Ville</th>
+                <th class="{{ thClass }} text-left" colspan="3">Actions</th>
+            </tr>
+            </thead>
+            <tbody class="">
+            {% for place in places %}
+                {% set heures = place.visitTime|round %}
+                {% set minutes = ((place.visitTime - heures) * 60)|round %}
 
-                        <tr class="">
-                            <td class="{{ tdClass }} text-left"><input type="checkbox"></td>
-                            <td class="{{ tdClass }} text-left">{{ place.id }}</td>
-                            <td class="{{ tdClass }}">{{ place.name }}</td>
-                            <td class="{{ tdClass }} whitespace-nowrap overflow-hidden overflow-ellipsis max-w-16 hidden lg:table-cell">
-                                {{ place.description }}
-                            </td>
-                            <td class="{{ tdClass }} text-right hidden lg:table-cell">{{ place.latitude }}</td>
-                            <td class="{{ tdClass }} text-right hidden lg:table-cell">{{ place.longitude }}</td>
-                            <td class="{{ tdClass }} text-center hidden lg:table-cell">{{ '%02d'|format(heures) ~ 'h ' ~ '%02d'|format(minutes) ~ 'min' }}</td>
-                            <td class="{{ tdClass }} text-left hidden lg:table-cell">{{ place.city }}</td>
-                            <td class="{{ tdClass }} text-center md:text-left"><button id="open-popup" data-id="{{ place.id }}" class="las la-eye text-blue-500 text-2xl"></button></td>
-                            <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left"><a href="{{ path('app_admin_update_places', {id:place.id}) }}"><span class="las la-edit text-green-600 text-2xl"></span></a></td>
-                            <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left"><a href="{{ path('app_admin_delete_places', {id:place.id}) }}"><span class="las la-trash text-red-600 text-2xl"></span></a></td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                <tr class="">
+                    <td class="{{ tdClass }} text-left"><input type="checkbox" name="place_ids[]" value="{{ place.id }}"></td>
+                    <td class="{{ tdClass }} text-left">{{ place.id }}</td>
+                    <td class="{{ tdClass }}">{{ place.name }}</td>
+                    <td class="{{ tdClass }} whitespace-nowrap overflow-hidden overflow-ellipsis max-w-16 hidden lg:table-cell">
+                        {{ place.description }}
+                    </td>
+                    <td class="{{ tdClass }} text-right hidden lg:table-cell">{{ place.latitude }}</td>
+                    <td class="{{ tdClass }} text-right hidden lg:table-cell">{{ place.longitude }}</td>
+                    <td class="{{ tdClass }} text-center hidden lg:table-cell">{{ '%02d'|format(heures) ~ 'h ' ~ '%02d'|format(minutes) ~ 'min' }}</td>
+                    <td class="{{ tdClass }} text-left hidden lg:table-cell">{{ place.city }}</td>
+                    <td class="{{ tdClass }} text-center md:text-left"><button id="open-popup" data-id="{{ place.id }}" class="las la-eye text-blue-500 text-2xl"></button></td>
+                    <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left"><a href="{{ path('app_admin_update_places', {id:place.id}) }}"><span class="las la-edit text-green-600 text-2xl"></span></a></td>
+                    <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left"><a href="{{ path('app_admin_delete_places', {id:place.id}) }}"><span class="las la-trash text-red-600 text-2xl"></span></a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
     </div>
 
     <script src="{{ asset('js/popup-backoffice.js') }}"></script>
