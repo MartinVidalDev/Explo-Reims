@@ -27,6 +27,7 @@ module.exports = {
       },
       boxShadow: {
         'map-button': '2px 4px 0px 0px rgba(0, 0, 0, 0.77)',
+        'itinerary-map-shadow': 'rgba(0, 0, 0, 0.16) 0px 1px 4px',
         'header_admin': '4px 4px 10px rgba(0, 0, 0, .1)',
       },
       screens: {
@@ -36,6 +37,8 @@ module.exports = {
       height: {
         'mobile-landing-page-height': 'calc(100vh - 8rem)',
         'md-landing-page-height': 'calc(100vh - 4rem)',
+        'custom-main-min-height': 'calc(100vh - 128px)',
+        'itinerary-description-height': 'calc(100vh - 320px)',
         '18': '70px',
       },
       width: {
