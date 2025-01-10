@@ -203,19 +203,22 @@ class ItineraryController extends AbstractController
         EntityManagerInterface $manager
     ): Response {
         $pathOrder = new PathOrder();
-        $pathOrder->setItinerary($itinerary)->setPlace($place)->setPosition($pos);
+        $pathOrder->setPlace($place);
+        $pathOrder->setPosition($pos);
         $itinerary->addPathOrder($pathOrder);
+        $manager->persist($pathOrder);
         $manager->flush();
         return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
     }
 
-    #[Route('/Itinerary/{idItinerary}/{idPlace}/remove', name: 'app_itinerary_remove')]
+    #[Route('/Itinerary/{idItinerary}/{idPathOrder}/remove', name: 'app_itinerary_remove')]
     public function remove(
         #[MapEntity(expr: 'repository.find(idItinerary)')] Itinerary $itinerary,
-        #[MapEntity(expr: 'repository.findByItineraryAndPlaceId(idItinerary,idPlace)')] PathOrder $pathOrder,
+        #[MapEntity(expr: 'repository.find(idPathOrder)')] PathOrder $pathOrder,
         EntityManagerInterface $manager
     ): Response {
         $itinerary->removePathOrder($pathOrder);
+        $manager->remove($pathOrder);
         $manager->flush();
         return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
     }
