@@ -169,13 +169,11 @@ class ItineraryController extends AbstractController
         #[MapEntity(expr: 'repository.findbyIdWithPlace(id)')] ?Itinerary $itinerary,
         Request $request,
         EntityManagerInterface $entityManager,
-        PathRepository $pathRepository,
         PlaceRepository $placeRepository,
         #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = ''
     ): Response {
         //$this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
-        dump($itinerary);
-
+        
         $form = $this->createForm(ItineraryType::class, $itinerary);
 
         $form->handleRequest($request);
@@ -211,4 +209,14 @@ class ItineraryController extends AbstractController
         return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
     }
 
+    #[Route('/Itinerary/{idItinerary}/{idPlace}/remove', name: 'app_itinerary_remove')]
+    public function remove(
+        #[MapEntity(expr: 'repository.find(idItinerary)')] Itinerary $itinerary,
+        #[MapEntity(expr: 'repository.findByItineraryAndPlaceId(idItinerary,idPlace)')] PathOrder $pathOrder,
+        EntityManagerInterface $manager
+    ): Response {
+        $itinerary->removePathOrder($pathOrder);
+        $manager->flush();
+        return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
+    }
 }
