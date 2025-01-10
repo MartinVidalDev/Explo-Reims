@@ -11,7 +11,7 @@
                     <p class="text-sm !important font-normal !important"><i class='bx bx-time'></i> {{ itinerary.time ? itinerary.time : 'Inconnue'}} | <i class='bx bx-run' ></i> {{ itinerary.distance ? itinerary.distance : 'Inconnue' }}</p>
                     {{ include('_rating_stars.html.twig', {entity: itinerary}) }}
                     {% set max_desc_length = 150 %}
-                    <span class="hidden sm:block font-medium text-sm !important">{{ itinerary.description|length > max_desc_length ? itinerary.description|slice(0, max_desc_length) ~ '...' : itinerary.description }}</span>
+                    <p class="hidden sm:block font-medium text-sm !important h-20 overflow-hidden">{{ itinerary.description|length > max_desc_length ? itinerary.description|slice(0, max_desc_length) ~ '...' : itinerary.description }}</p>
                     <p class="w-fit text-dark_gold ml-auto hover:text-amber-400 transition-transform duration-300 mt-6">En savoir plus</p>
                 </div>
             </div>
