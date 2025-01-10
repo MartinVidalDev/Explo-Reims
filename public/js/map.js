@@ -40,7 +40,7 @@ placesInformations.forEach(place => {
     });
 
     // Create a new Leaflet marker at the specified longitude and latitude
-    const marker = L.marker({lat: place.latitude, lng: place.longitude}, { title: place.name });
+    const marker = L.marker({lat: place.latitude, lng: place.longitude}, {icon: icon}, { title: place.name });
 
     // Bind a popup to the marker with the place's name, description, and a link to its details
     marker.bindPopup(`
