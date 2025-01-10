@@ -14,7 +14,7 @@ class ImageFixtures extends Fixture implements DependentFixtureInterface
     {
         ImageFactory::createMany(2);
         ImageFactory::createOne(function () {return ['place' => PlaceFactory::random()]; });
-        ImageFactory::createMany(7, ['place' => PlaceFactory::random()]);
+        ImageFactory::createMany(5, ['place' => PlaceFactory::random()]);
         ImageFactory::createMany(3, ['place' => PlaceFactory::random()]);
 
     }
