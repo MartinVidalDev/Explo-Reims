@@ -163,4 +163,38 @@ class ItineraryController extends AbstractController
             'Route' => 'create',
         ]);
     }
+
+    #[Route('/itinerary/update/{id}', name: 'app_update_itinerary')]
+    public function update(
+        Int $id,
+        Request $request,
+        EntityManagerInterface $entityManager,
+        PathRepository $pathRepository,
+        PlaceRepository $placeRepository,
+        #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = ''
+    ): Response {
+        //$this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $itinerary = $pathRepository->findbyIdWithPlace($id);
+        $itinerary = $itinerary[0];
+        $form = $this->createForm(ItineraryType::class, $itinerary['itinerary']);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            // $form->getData() holds the submitted values
+
+            $itinerary['itinerary'] = $form->getData();
+            $entityManager->flush();
+            // ... perform some action, such as saving the task to the database
+
+            return $this->redirectToRoute('app_itinerary_show', ['id' => $itinerary->getId()]);
+        }
+        $places = $placeRepository->searchWithoutItinerary($search);
+        return $this->render('itinerary/create.html.twig', [
+            'form' => $form,
+            'itinerary' => $itinerary,
+            'places' =>$places,
+            'Route' => 'update',
+        ]);
+    }
+
 }
