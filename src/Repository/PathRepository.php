@@ -20,9 +20,10 @@ class PathRepository extends ServiceEntityRepository
     public function findbyIdWithPlace(Int $id):?Itinerary
     {
         $req =$this->createQueryBuilder('i')
-            ->Select('i as itinerary,po as pathOrder,p as place')
+            ->Select('i as itinerary,po as pathOrder,p as place,c as category')
             ->leftJoin('i.pathOrder', 'po')
             ->leftJoin('po.place', 'p')
+            ->leftJoin('p.category', 'c')
             ->andWhere('i.id = :id')
             ->setParameter('id', $id)
             ->getQuery();
