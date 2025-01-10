@@ -126,7 +126,7 @@ class Itinerary
     }
 
     /**
-     * @return Collection<int, PathOrder>
+     * @return Collection<int, pathOrder>
      */
     public function getPathOrder(): Collection
     {
