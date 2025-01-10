@@ -17,6 +17,8 @@ class AdminController extends AbstractController
     #[Route('/admin', name: 'app_admin')]
     public function index(): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
         return $this->render('admin/index.html.twig', [
             'controller_name' => 'AdminController',
         ]);
@@ -25,6 +27,8 @@ class AdminController extends AbstractController
     #[Route('/admin/places', name: 'app_admin_places')]
     public function showPlaces(PlaceRepository $placeRepository): Response
     {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+
         $places = $placeRepository->findAll();
 
         return $this->render('admin/places.html.twig', [
@@ -35,6 +39,8 @@ class AdminController extends AbstractController
     #[Route('/admin/places/create', name: 'app_admin_create_places')]
     public function createPlaces(Request $request, EntityManagerInterface $entityManager): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
         $place = new Place();
 
         $form = $this->createForm(PlaceType::class, $place);
@@ -54,6 +60,8 @@ class AdminController extends AbstractController
     #[Route('/admin/places/delete', name: 'app_admin_delete_selected_places', methods: ['POST'])]
     public function deletePlaces(Request $request, PlaceRepository $placeRepository, EntityManagerInterface $entityManager): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
         $ids = $request->request->all('ids');
 
         if (!empty($ids)) {
@@ -72,6 +80,8 @@ class AdminController extends AbstractController
     #[Route('/admin/places/{id}/update', name: 'app_admin_update_places', requirements: ['id' => '\d+'])]
     public function updatePlaces(Place $place, Request $request, EntityManagerInterface $entityManager): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
         $form = $this->createForm(PlaceType::class, $place);
 
         $form->handleRequest($request);
@@ -92,6 +102,8 @@ class AdminController extends AbstractController
     #[Route('/admin/places/{id}/delete', name: 'app_admin_delete_places', requirements: ['id' => '\d+'])]
     public function deletePlace(Place $place, Request $request, EntityManagerInterface $entityManager): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
         $form = $this->createFormBuilder()
             ->add('delete', SubmitType::class, [
                 'label' => 'Supprimer',
