@@ -6,6 +6,14 @@
     {% else %}
         <img class="rounded-t-xl sm:rounded-t-2xl shadow-md mb-2 w-full h-26 sm:h-32 object-cover" src="{{ asset('/images/default.jpg')}}" alt="image">
     {% endif %}
+    {% if not Action??true %}
+        {% if Action == '-' %}
+            <a class = "" href ="{{ path('app_itinerary_remove', {idItinerary: itinerary.id, idLieux: place.id}) }}">-</a>
+        {% endif %}
+        {% if Action == '+' %}
+            <a class = "" href ="{{ path('app_itinerary_add', {idItinerary: itinerary.id, idLieu: place.id,pos : pos}) }}">+</a>
+        {% endif %}
+    {% endif %}
     <div class="px-2 pb-2">
         <p class="text-dark_blue text-base">{{ place.0.name }}</p>
         {{ include('_note.html.twig',{place:place}) }}
