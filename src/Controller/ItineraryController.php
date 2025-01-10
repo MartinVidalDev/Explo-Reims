@@ -57,6 +57,7 @@ class ItineraryController extends AbstractController
             $itineraryPlaces[] = [
                 'id' => $element->getPlace()->getId(),
                 'name' => $element->getPlace()->getName(),
+                'description' => $element->getPlace()->getDescription(),
                 'address' => $element->getPlace()->getAddress(),
                 'latitude' => $element->getPlace()->getLatitude(),
                 'longitude' => $element->getPlace()->getLongitude(),

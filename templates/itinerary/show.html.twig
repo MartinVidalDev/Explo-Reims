@@ -21,7 +21,9 @@
                 {% for place in places %}
                     <div class="font-montserrat relative pb-6 border-l-2 border-dark_gold">
                         <div class="absolute top-0 -left-1.5 w-2.5 h-2.5 bg-gold rounded-full"></div>
-                        <h4 class="pl-4 font-semibold md:text-lg text-dark_blue">{{ place.name }}</h4>
+                        <a href="/place/{{ place.id }}">
+                            <h4 class="pl-4 font-semibold md:text-lg text-dark_blue w-fit transition-transform duration-300 hover:-translate-y-0.5 hover:text-blue-100">{{ place.name }}</h4>
+                        </a>
                         <p class="pl-4 font-normal text-sm truncate">{{ place.address }}</p>
                     </div>
                 {% endfor %}
