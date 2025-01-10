@@ -17,17 +17,20 @@ class PathRepository extends ServiceEntityRepository
         parent::__construct($registry, Itinerary::class);
     }
 
-    public function findbyIdWithPlace(Int $id):?Itinerary
+    public function SearchPlaceForOneItinerary(Int $id, String $text):?Itinerary
     {
         $req =$this->createQueryBuilder('i')
-            ->Select('i as itinerary,po as pathOrder,p as place,c as category')
+            ->Select('i,po as pathOrder,p as place,c as category')
             ->leftJoin('i.pathOrder', 'po')
             ->leftJoin('po.place', 'p')
             ->leftJoin('p.category', 'c')
             ->andWhere('i.id = :id')
-            ->setParameter('id', $id)
-            ->getQuery();
-        return $req->getOneOrNullResult()['itinerary'];
+            ->setParameter('id', $id);
+        if (!empty($text)) {
+            $req->andWhere('(p.name LIKE :val)')
+                ->setParameter('val', '%' . $text . '%');
+        }
+        return $req->getQuery()->getOneOrNullResult();
     }
 
     //    /**
