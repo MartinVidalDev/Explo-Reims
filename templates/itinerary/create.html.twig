@@ -78,12 +78,13 @@
             {% for pathOrder in itinerary.pathOrder %}
                 {% set place = pathOrder.place %}
                 {% set pos = pos + 1 %}
-                {% set ArrayPlace = {'0':place} %}
-                <!-- Besoin d'un array de place car traiter avec place en premiere position d'un array dans le template -->
-                {{ include('_place.html.twig',{action:'-',place:ArrayPlace}) }}<!-- Cela afin de l'utiliser pour la route place-->
+                {% set ArrayPlace = {'0':place,'1':pathOrder} %}
+                <!-- Contrairement au autre cas dans ce cas si place est juste une entité de place et non un array avec place +image+note -->
+                {{ include('_place.html.twig',{action:'-',place:ArrayPlace,itinerary:itinerary,Route:Route}) }}
+                <!-- Cela afin de l'utiliser pour la route place-->
             {% endfor %}
             {% for place in places %}
-                {{ include('_place.html.twig',{action:'+',place:place}) }}
+                {{ include('_place.html.twig',{action:'+',place:place,itinerary:itinerary,Route:Route}) }}
             {% endfor %}
         </div>
         <script src ="{{ asset('js/place.js') }}"></script>
