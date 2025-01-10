@@ -65,6 +65,7 @@ class ItineraryController extends AbstractController
             }
 
             $recommendedItineraries[] = [
+                'id' => $itinerary->getId(),
                 'name' => $itinerary->getName(),
                 'description' => $itinerary->getDescription(),
                 'time' => $time,
