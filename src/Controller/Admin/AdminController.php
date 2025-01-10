@@ -1,0 +1,126 @@
+<?php
+
+namespace App\Controller\Admin;
+
+use App\Entity\Place;
+use App\Form\PlaceType;
+use App\Repository\PlaceRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+class AdminController extends AbstractController
+{
+    #[Route('/admin', name: 'app_admin')]
+    public function index(): Response
+    {
+        return $this->render('admin/index.html.twig', [
+            'controller_name' => 'AdminController',
+        ]);
+    }
+
+    #[Route('/admin/places', name: 'app_admin_places')]
+    public function showPlaces(PlaceRepository $placeRepository): Response
+    {
+        $places = $placeRepository->findAll();
+
+        return $this->render('admin/places.html.twig', [
+            'places' => $places,
+        ]);
+    }
+
+    #[Route('/admin/places/create', name: 'app_admin_create_places')]
+    public function createPlaces(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $place = new Place();
+
+        $form = $this->createForm(PlaceType::class, $place);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($place);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_places');
+        }
+
+        return $this->render('admin/create.html.twig', ['form' => $form->createView()]);
+    }
+
+    #[Route('/admin/places/delete', name: 'app_admin_delete_selected_places', methods: ['POST'])]
+    public function deletePlaces(Request $request, PlaceRepository $placeRepository, EntityManagerInterface $entityManager): Response
+    {
+        $ids = $request->request->all('ids');
+
+        if (!empty($ids)) {
+            $places = $placeRepository->findBy(['id' => $ids]);
+
+            foreach ($places as $place) {
+                $entityManager->remove($place);
+            }
+
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_admin_places');
+    }
+
+    #[Route('/admin/places/{id}/update', name: 'app_admin_update_places', requirements: ['id' => '\d+'])]
+    public function updatePlaces(Place $place, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(PlaceType::class, $place);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($place);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_places');
+        }
+
+        return $this->render('admin/update.html.twig', [
+            'place' => $place,
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/admin/places/{id}/delete', name: 'app_admin_delete_places', requirements: ['id' => '\d+'])]
+    public function deletePlace(Place $place, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, [
+                'label' => 'Supprimer',
+                'attr' => ['class' => 'z-50 bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700'],
+            ])
+            ->add('cancel', SubmitType::class, [
+                'label' => 'Annuler',
+                'attr' => ['class' => 'z-50 bg-gray-400 text-white py-2 px-4 rounded hover:bg-gray-500'],
+            ])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $entityManager->remove($place);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Le lieu a été supprimé avec succès.');
+
+                return $this->redirectToRoute('app_admin_places');
+            }
+
+            return $this->redirectToRoute('app_admin_places');
+        }
+
+        return $this->render('admin/delete_places.html.twig', [
+            'place' => $place,
+            'form' => $form->createView(),
+        ]);
+    }
+}
