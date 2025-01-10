@@ -166,7 +166,7 @@ class ItineraryController extends AbstractController
 
     #[Route('/itinerary/update/{id}', name: 'app_update_itinerary')]
     public function update(
-        Int $id,
+        #[MapEntity(expr: 'repository.findbyIdWithPlace(id)')] ?Itinerary $itinerary,
         Request $request,
         EntityManagerInterface $entityManager,
         PathRepository $pathRepository,
@@ -174,21 +174,21 @@ class ItineraryController extends AbstractController
         #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = ''
     ): Response {
         //$this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
-        $itinerary = $pathRepository->findbyIdWithPlace($id);
-        $itinerary = $itinerary[0];
-        $form = $this->createForm(ItineraryType::class, $itinerary['itinerary']);
+        dump($itinerary);
+
+        $form = $this->createForm(ItineraryType::class, $itinerary);
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             // $form->getData() holds the submitted values
 
-            $itinerary['itinerary'] = $form->getData();
+            $itinerary = $form->getData();
             $entityManager->flush();
             // ... perform some action, such as saving the task to the database
 
             return $this->redirectToRoute('app_itinerary_show', ['id' => $itinerary->getId()]);
         }
-        $places = $placeRepository->searchWithoutItinerary($search);
+        $places = $placeRepository->searchWithoutItinerary($search, $itinerary->getId());
         return $this->render('itinerary/create.html.twig', [
             'form' => $form,
             'itinerary' => $itinerary,
