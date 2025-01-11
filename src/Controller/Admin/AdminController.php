@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Place;
 use App\Form\PlaceType;
+use App\Repository\CategoryRepository;
 use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -123,6 +124,16 @@ class AdminController extends AbstractController
         return $this->render('admin/delete_places.html.twig', [
             'place' => $place,
             'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/admin/categories', name: 'app_admin_categories')]
+    public function showCategories(CategoryRepository $categoryRepository): Response
+    {
+        $categories = $categoryRepository->findAll();
+
+        return $this->render('admin/categories.html.twig', [
+            'categories' => $categories,
         ]);
     }
 }
