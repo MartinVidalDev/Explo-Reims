@@ -2,7 +2,9 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Category;
 use App\Entity\Place;
+use App\Form\CategoryType;
 use App\Form\PlaceType;
 use App\Repository\CategoryRepository;
 use App\Repository\PlaceRepository;
@@ -133,5 +135,24 @@ class AdminController extends AbstractController
         return $this->render('admin/categories.html.twig', [
             'categories' => $categories,
         ]);
+    }
+
+    #[Route('/admin/categories/create', name: 'app_admin_create_categories')]
+    public function createCategories(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $category = new Category();
+
+        $form = $this->createForm(CategoryType::class, $category);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($category);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_categories');
+        }
+
+        return $this->render('admin/create_category.html.twig', ['form' => $form->createView()]);
     }
 }
