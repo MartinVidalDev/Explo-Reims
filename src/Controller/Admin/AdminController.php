@@ -157,4 +157,24 @@ class AdminController extends AbstractController
 
         return $this->render('admin/create_category.html.twig', ['form' => $form->createView()]);
     }
+
+    #[Route('/admin/categories/{id}/update', name: 'app_admin_update_categories', requirements: ['id' => '\d+'])]
+    public function updateCategories(Category $category, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(CategoryType::class, $category);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($category);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_categories');
+        }
+
+        return $this->render('admin/update_category.html.twig', [
+            'category' => $category,
+            'form' => $form->createView(),
+        ]);
+    }
 }
