@@ -44,7 +44,7 @@
                 <h1 class="text-base mb-3 md:text-2xl lg:text-4xl font-poppins">Liste des Catégories</h1>
             </div>
             <div class="flex">
-                <a href=""><button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3 lg:text-base lg:mr-8"><span class="las la-plus md:mr-1"></span>Ajouter</button></a>
+                <a href="{{ path('app_admin_create_categories') }}"><button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3 lg:text-base lg:mr-8"><span class="las la-plus md:mr-1"></span>Ajouter</button></a>
             </div>
         </div>
         <table class="table-auto w-full whitespace-nowrap border-collapse">
@@ -68,10 +68,10 @@
 
 
                     <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left">
-                        <a href=""><span class="las la-edit text-green-600 text-2xl"></span></a>
+                        <a href="{{ path('app_admin_update_categories', {id: category.id}) }}"><span class="las la-edit text-green-600 text-2xl"></span></a>
                     </td>
                     <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left">
-                        <a href=""><span class="las la-trash text-red-600 text-2xl"></span></a>
+                        <a href="{{ path('app_admin_delete_categories', {id: category.id}) }}"><span class="las la-trash text-red-600 text-2xl"></span></a>
                     </td>
                 </tr>
             {% endfor %}
