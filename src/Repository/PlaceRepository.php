@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Place;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\Query\Expr;
 
 /**
  * @extends ServiceEntityRepository<Place>
@@ -94,16 +95,15 @@ class PlaceRepository extends ServiceEntityRepository
             ->execute();
     }
 
-    public function searchWithoutItinerary(string $text, Int $id): array
+    public function searchWithoutOneItinerary(string $text, Int $id): array
     {
         $res = $this->createQueryBuilder('p')
-            ->Select('p', 'c as category', 'AVG(n.note) as note')
-            ->LeftJoin('p.notes', 'n')
-            ->leftJoin('p.category', 'c')
-            ->LeftJoin('p.pathOrder', 'po')
-            ->Where('po.itinerary <> :id OR po.itinerary IS NULL')
+            ->addSelect('p', 'c as category')
+            ->Join('p.category', 'c')
+            ->leftJoin('p.pathOrder', 'po', EXPR\Join::WITH, ':id = po.itinerary')
             ->setParameter('id', $id)
-            ->GroupBy('p.id');
+            ->andWhere('po is null')
+        ;
         if (!empty($text)) {
             $res->andWhere('(p.name LIKE :val)')
                 ->setParameter('val', '%'.$text.'%');
