@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\Place;
 use App\Form\PlaceType;
 use App\Repository\PlaceRepository;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -121,6 +122,16 @@ class AdminController extends AbstractController
         return $this->render('admin/delete_places.html.twig', [
             'place' => $place,
             'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/admin/users', name: 'app_admin_users')]
+    public function showUsers(UserRepository $userRepository): Response
+    {
+        $users = $userRepository->findAll();
+
+        return $this->render('admin/users.html.twig', [
+            'users' => $users,
         ]);
     }
 }
