@@ -10,26 +10,28 @@ use PhpParser\Node\Expr\Array_;
 /**
  * @extends ServiceEntityRepository<Itinerary>
  */
-class PathRepository extends ServiceEntityRepository
+class ItineraryRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Itinerary::class);
     }
 
-    public function SearchPlaceForOneItinerary(Int $id, String $text):?Itinerary
+    /**
+     * @param Int $id
+     * @return Itinerary|null
+     *
+     * get
+     */
+    public function FindItineraryWithPlace(Int $id):?Itinerary
     {
         $req =$this->createQueryBuilder('i')
             ->Select('i,po as pathOrder,p as place,c as category')
             ->leftJoin('i.pathOrder', 'po')
             ->leftJoin('po.place', 'p')
-            ->leftJoin('p.category', 'c')
+            ->Join('p.category', 'c')
             ->andWhere('i.id = :id')
             ->setParameter('id', $id);
-        if (!empty($text)) {
-            $req->andWhere('(p.name LIKE :val)')
-                ->setParameter('val', '%' . $text . '%');
-        }
         return $req->getQuery()->getOneOrNullResult();
     }
 
