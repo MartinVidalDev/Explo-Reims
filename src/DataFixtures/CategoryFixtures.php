@@ -10,9 +10,6 @@ class CategoryFixtures extends Fixture
 {
     /**
      * Loads categories from DataFixtures/data/Category.json and persists then in the database.
-     *
-     * @param ObjectManager $manager
-     * @return void
      */
     public function load(ObjectManager $manager): void
     {

@@ -23,7 +23,7 @@ class ImageController extends AbstractController
         return new Response(
             stream_get_contents($image->getImage(), -1, 0),
             200,
-            ['Content-Type' => 'image/png', ]
+            ['Content-Type' => 'image/png']
         );
     }
 }

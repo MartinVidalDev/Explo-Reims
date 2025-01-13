@@ -89,7 +89,7 @@ class PlaceType extends AbstractType
         ;
     }
 
-public function configureOptions(OptionsResolver $resolver): void
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Place::class,
