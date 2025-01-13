@@ -184,4 +184,39 @@ class AdminController extends AbstractController
         ]);
     }
 
+    #[Route('/admin/users/{id}/delete', name: 'app_admin_delete_users', requirements: ['id' => '\d+'])]
+    public function deleteUser(User $user, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, [
+                'label' => 'Supprimer',
+                'attr' => ['class' => 'bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700'],
+            ])
+            ->add('cancel', SubmitType::class, [
+                'label' => 'Annuler',
+                'attr' => ['class' => 'z-50 bg-gray-500 text-gray-500 py-2 px-4 rounded hover:bg-gray-500'],
+            ])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $entityManager->remove($user);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Le lieu a été supprimé avec succès.');
+
+                return $this->redirectToRoute('app_admin_users');
+            }
+
+            return $this->redirectToRoute('app_admin_users');
+        }
+
+        return $this->render('admin/delete_users.html.twig', [
+            'user' => $user,
+            'form' => $form->createView(),
+        ]);
+    }
+
 }
