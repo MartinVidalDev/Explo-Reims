@@ -5,9 +5,12 @@ namespace App\Controller\Admin;
 use App\Entity\Category;
 use App\Entity\Place;
 use App\Form\CategoryType;
+use App\Entity\User;
 use App\Form\PlaceType;
 use App\Repository\CategoryRepository;
+use App\Form\UserType;
 use App\Repository\PlaceRepository;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -212,4 +215,97 @@ class AdminController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
+    #[Route('/admin/users', name: 'app_admin_users')]
+    public function showUsers(UserRepository $userRepository): Response
+    {
+        $users = $userRepository->findAll();
+
+        return $this->render('admin/users.html.twig', [
+            'users' => $users,
+        ]);
+    }
+
+    #[Route('/admin/users/create', name: 'app_admin_create_users')]
+    public function createUsers(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $user = new User();
+
+        $form = $this->createForm(UserType::class, $user);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_users');
+        }
+
+        return $this->render('admin/create_user.html.twig', ['form' => $form->createView()]);
+    }
+
+    #[Route('/admin/users/{id}/update', name: 'app_admin_update_users', requirements: ['id' => '\d+'])]
+    public function updateUsers(User $user, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(UserType::class, $user, [
+            'is_creation' => false,
+        ]);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $password = $form->get('password')->getData();
+
+            if (empty($password)) {
+                $user->setPassword($user->getPassword());
+            }
+
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_users');
+        }
+
+        return $this->render('admin/update_user.html.twig', [
+            'user' => $user,
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/admin/users/{id}/delete', name: 'app_admin_delete_users', requirements: ['id' => '\d+'])]
+    public function deleteUser(User $user, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, [
+                'label' => 'Supprimer',
+                'attr' => ['class' => 'bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700'],
+            ])
+            ->add('cancel', SubmitType::class, [
+                'label' => 'Annuler',
+                'attr' => ['class' => 'z-50 bg-gray-500 text-gray-500 py-2 px-4 rounded hover:bg-gray-500'],
+            ])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $entityManager->remove($user);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Le lieu a été supprimé avec succès.');
+
+                return $this->redirectToRoute('app_admin_users');
+            }
+
+            return $this->redirectToRoute('app_admin_users');
+        }
+
+        return $this->render('admin/delete_users.html.twig', [
+            'user' => $user,
+            'form' => $form->createView(),
+        ]);
+    }
+
 }

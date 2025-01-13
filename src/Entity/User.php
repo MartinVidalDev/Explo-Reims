@@ -27,7 +27,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $email = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $phone = null;
+    private ?string $phone = null;
 
     #[ORM\Column(length: 255)]
     private ?string $password = null;
@@ -111,12 +111,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getPhone(): ?int
+    public function getPhone(): ?string
     {
         return $this->phone;
     }
 
-    public function setPhone(?int $phone): static
+    public function setPhone(?string $phone): static
     {
         $this->phone = $phone;
 
@@ -238,23 +238,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @return Collection<int, Itinerary>
      */
-    public function getFavoritePath(): Collection
+    public function getFavoriteItinerary(): Collection
     {
         return $this->favoriteItinerary;
     }
 
-    public function addFavoriteItinerary(Itinerary $favoritePath): static
+    public function addFavoriteItinerary(Itinerary $favoriteItinerary): static
     {
-        if (!$this->favoriteItinerary->contains($favoritePath)) {
-            $this->favoriteItinerary->add($favoritePath);
+        if (!$this->favoriteItinerary->contains($favoriteItinerary)) {
+            $this->favoriteItinerary->add($favoriteItinerary);
         }
 
         return $this;
     }
 
-    public function removeFavoriteItinerary(Itinerary $favoritePath): static
+    public function removeFavoriteItinerary(Itinerary $favoriteItinerary): static
     {
-        $this->favoriteItinerary->removeElement($favoritePath);
+        $this->favoriteItinerary->removeElement($favoriteItinerary);
 
         return $this;
     }
