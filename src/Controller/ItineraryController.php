@@ -22,16 +22,16 @@ class ItineraryController extends AbstractController
 {
     #[Route('/itinerary', name: 'app_itinerary')]
     public function index(
-        PathRepository $pathRepository,
-        ImageRepository $imageRepository
-    ): Response {
+        ItineraryRepository $itineraryRepository,
+        ImageRepository $imageRepository): Response
+    {
         // TODO: get the user's itineraries
         $userItineraries = [];
 
         // A selection of itineraries we recommend
 
         // Get the itineraries with the ids 1, 2, 3, 4 and 5 from the database
-        $getRecommendedItineraries = $pathRepository->findBy(['id' => [1, 2, 3, 4, 5]]);
+        $getRecommendedItineraries = $itineraryRepository->findBy(['id' => [1, 2, 3, 4, 5]]);
         $recommendedItineraries = [];
 
         foreach ($getRecommendedItineraries as $itinerary) {
@@ -172,7 +172,7 @@ class ItineraryController extends AbstractController
         PlaceRepository $placeRepository,
         #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = ''
     ): Response {
-        //$this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         
         $form = $this->createForm(ItineraryType::class, $itinerary);
 
