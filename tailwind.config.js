@@ -15,6 +15,7 @@ module.exports = {
       colors: {
         primary: '#f6eccf',
         pastel: '#c4c4a5',
+        light_pastel: '#e8e8cb',
         gold: '#c7aa5f',
         almond_pastel: '#FEF0CB',
         dark_blue: '#0D234B',
