@@ -10,40 +10,33 @@
 {% block body %}
     {% for user in users %}
         <div class="z-50 grid place-items-center min-h-full">
-            <dialog class="dialog-{{ user.id }} w-full max-w-sm border border-white_smoke rounded-sm
-                           text-left p-4">
-                <div>
-                    <div>
-                        <h2 class="text-black font-bold">{{ user.firstname }} {{ user.lastname }}</h2>
+            <dialog class="dialog-{{ user.id }} w-full max-w-sm border border-white_smoke rounded-sm text-left p-4">
+                <div class="flex flex-col">
+                    <div class="flex justify-between items-center">
+                        <div class="flex flex-col">
+                        <h2 class="text-black font-bold">{{ user.firstname }} {{ user.lastname|upper }}</h2>
                         <section class="my-4">
                             <p>{{ user.phone }}</p>
                             <p>{{ user.email }}</p>
                         </section>
+                        </div>
+
+                        {% if user.image is not null %}
+                            <div class="">
+                                <img src="{{ path('app_imageById', {'id': user.image.id}) }}" alt="Image" class="w-full max-w-[64px] max-h-[64px] h-auto rounded-full">
+                            </div>
+                        {% endif %}
                     </div>
 
-                    <div>
-                        {{ user.image }}
-                    </div>
-
-                    <div class="controls box-border flex justify-between items-center pl-0">
-                        <a href="">
-                            <button class="close-btn bg-transparent p-2 hover:text-white
-                        hover:border hover:border-red-600 hover:bg-red-600 hover:rounded-lg
-                        outline-none text-red-600 text-xl cursor-pointer">Supprimer
-                            </button>
+                    <div class="controls box-border flex justify-between items-center pl-0 mt-4">
+                        <a href="{{ path('app_admin_delete_users', {id: user.id}) }}">
+                            <button class="close-btn bg-transparent p-2 hover:text-white hover:border hover:border-red-600 hover:bg-red-600 hover:rounded-lg outline-none text-red-600 text-xl cursor-pointer">Supprimer</button>
                         </a>
-                        <a href="">
-                            <button class="close-btn bg-transparent p-2
-                        hover:border hover:border-orange-400 hover:bg-orange-400 hover:rounded-lg hover:text-white
-                        outline-none text-orange-400 text-xl cursor-pointer">Éditer
-                            </button>
+                        <a href="{{ path('app_admin_update_users', {id: user.id}) }}">
+                            <button class="close-btn bg-transparent p-2 hover:border hover:border-orange-400 hover:bg-orange-400 hover:rounded-lg hover:text-white outline-none text-orange-400 text-xl cursor-pointer">Éditer</button>
                         </a>
-                        <button class="md:hidden close-btn las la-times bg-transparent p-2 hover:text-white
-                        hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
-                        outline-none text-[#00acee] text-xl cursor-pointer"></button>
-                        <button class="hidden md:block close-btn bg-transparent p-2 hover:text-white
-                        hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg
-                        outline-none text-[#00acee] text-xl cursor-pointer">Fermer</button>
+                        <button class="md:hidden close-btn las la-times bg-transparent p-2 hover:text-white hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg outline-none text-[#00acee] text-xl cursor-pointer"></button>
+                        <button class="hidden md:block close-btn bg-transparent p-2 hover:text-white hover:border hover:border-[#00acee] hover:bg-[#00acee] hover:rounded-lg outline-none text-[#00acee] text-xl cursor-pointer">Fermer</button>
                     </div>
                 </div>
             </dialog>
@@ -56,7 +49,8 @@
                 <h1 class="text-base mb-3 md:text-2xl lg:text-4xl font-poppins">Liste des Utilisateurs</h1>
             </div>
             <div class="flex">
-                <a href=""><button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3 lg:text-base lg:mr-8"><span class="las la-plus md:mr-1"></span>Ajouter</button></a>
+                <a href="{{ path('app_admin_create_users') }}"><button class="md:hidden bg-green-500 text-white rounded-full py-1 px-3 mb-3"><span class="las la-plus"></span></button></a>
+                <a href="{{ path('app_admin_create_users') }}"><button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3 lg:text-base lg:mr-8"><span class="las la-plus md:mr-1"></span>Ajouter</button></a>
             </div>
         </div>
         <table class="table-auto w-full whitespace-nowrap border-collapse">
@@ -93,10 +87,10 @@
                         <button id="open-popup" data-id="{{ user.id }}" class="las la-eye text-blue-500 text-2xl"></button>
                     </td>
                     <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left">
-                        <a href=""><span class="las la-edit text-green-600 text-2xl"></span></a>
+                        <a href="{{ path('app_admin_update_users', {id: user.id}) }}"><span class="las la-edit text-green-600 text-2xl"></span></a>
                     </td>
                     <td class="{{ tdClass }} text-center hidden md:table-cell md:text-left">
-                        <a href=""><span class="las la-trash text-red-600 text-2xl"></span></a>
+                        <a href="{{ path('app_admin_delete_users', {id: user.id}) }}"><span class="las la-trash text-red-600 text-2xl"></span></a>
                     </td>
                 </tr>
             {% endfor %}
@@ -105,4 +99,5 @@
     </div>
 
     <script src="{{ asset('js/popup-backoffice.js') }}"></script>
+    <script src="{{ asset('js/selected-data.js') }}" ></script>
 {% endblock %}
