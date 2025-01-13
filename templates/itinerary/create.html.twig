@@ -2,7 +2,11 @@
 {% form_theme form 'tailwind_2_layout.html.twig' %}
 
 {% block title %}
-    Création d'un itinéraire
+    {% if Route == "update" %}
+        Mis a jour d'un itinéraire
+    {% else %}
+        Création d'un itinéraire
+    {% endif %}
 {% endblock %}
 
 {% block research %}
@@ -78,13 +82,10 @@
             {% for pathOrder in itinerary.pathOrder %}
                 {% set place = pathOrder.place %}
                 {% set pos = pos + 1 %}
-                {% set ArrayPlace = {'0':place,'1':pathOrder} %}
-                <!-- Contrairement au autre cas dans ce cas si place est juste une entité de place et non un array avec place +image+note -->
-                {{ include('_place.html.twig',{action:'-',place:ArrayPlace,itinerary:itinerary,Route:Route}) }}
-                <!-- Cela afin de l'utiliser pour la route place-->
+                {{ include('_place.html.twig',{action:'-',place:place,pathOrder:pathOrder,itinerary:itinerary,Route:Route}) }}
             {% endfor %}
             {% for place in places %}
-                {{ include('_place.html.twig',{action:'+',place:place,itinerary:itinerary,Route:Route}) }}
+                {{ include('_place.html.twig',{action:'+',place:place,itinerary:itinerary,Route:Route,pos:pos}) }}
             {% endfor %}
         </div>
         <script src ="{{ asset('js/place.js') }}"></script>
