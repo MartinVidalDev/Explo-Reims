@@ -93,7 +93,7 @@ class Carousel{
         this.#items.forEach((item)=> {
             item.style.width = ((100 / this.getSlidesVisible()) / ratio) + "%"
         });
-        console.log(this.#items.length);
+        // console.log(this.#items.length);
         if(this.#items.length < this.getSlidesVisible()){
             this.#items.forEach((item)=> {
                 item.style.position = "relative";
