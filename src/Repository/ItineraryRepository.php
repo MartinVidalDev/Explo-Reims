@@ -23,7 +23,7 @@ class ItineraryRepository extends ServiceEntityRepository
      *
      * get
      */
-    public function FindItineraryWithPlace(Int $id):?Itinerary
+    public function findWithPlace(Int $id):?Itinerary
     {
         $req =$this->createQueryBuilder('i')
             ->Select('i,po as pathOrder,p as place,c as category')

@@ -166,7 +166,7 @@ class ItineraryController extends AbstractController
 
     #[Route('/itinerary/update/{id}', name: 'app_update_itinerary')]
     public function update(
-        #[MapEntity(expr: 'repository.findbyIdWithPlace(id)')] ?Itinerary $itinerary,
+        #[MapEntity(expr: 'repository.findWithPlace(id)')] ?Itinerary $itinerary,
         Request $request,
         EntityManagerInterface $entityManager,
         PlaceRepository $placeRepository,
