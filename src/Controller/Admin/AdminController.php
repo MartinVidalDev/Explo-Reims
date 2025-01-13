@@ -3,7 +3,9 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Place;
+use App\Entity\User;
 use App\Form\PlaceType;
+use App\Form\UserType;
 use App\Repository\PlaceRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -133,5 +135,24 @@ class AdminController extends AbstractController
         return $this->render('admin/users.html.twig', [
             'users' => $users,
         ]);
+    }
+
+    #[Route('/admin/users/create', name: 'app_admin_create_users')]
+    public function createUsers(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $user = new User();
+
+        $form = $this->createForm(UserType::class, $user);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_users');
+        }
+
+        return $this->render('admin/create_user.html.twig', ['form' => $form->createView()]);
     }
 }
