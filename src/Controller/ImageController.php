@@ -37,9 +37,9 @@ class ImageController extends AbstractController
     public function imageByPlaceId(#[MapEntity(expr:'repository.getOneImageByPlaceId(id)')]?Image $image): Response
     {
         if ($image == null) {
-            $rendu = readfile("https://127.0.0.1:8000/images/default.jpg", true);
+            $rendu = readfile("https://127.0.0.1:8000/images/default.jpg", true); // read the default image
         } else {
-            $rendu = stream_get_contents($image->getImage(), -1, 0);
+            $rendu = stream_get_contents($image->getImage(), -1, 0);// read the DB image
         }
         return new Response(
             $rendu,
