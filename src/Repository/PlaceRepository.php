@@ -55,6 +55,7 @@ class PlaceRepository extends ServiceEntityRepository
             ->getQuery()
             ->getOneOrNullResult();
     }
+
     public function findNearbyPlaces(float $latitude, float $longitude, float $radius = 5): array
     {
         return $this->createQueryBuilder('p')
@@ -87,6 +88,7 @@ class PlaceRepository extends ServiceEntityRepository
             $res->andWhere('(p.name LIKE :val)')
                 ->setParameter('val', '%'.$text.'%');
         }
+
         return $res->orderBy('p.name', 'ASC')
             ->getQuery()
             ->execute();

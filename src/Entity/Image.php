@@ -15,7 +15,7 @@ class Image
     private ?int $id = null;
 
     #[ORM\Column(type: Types::BLOB)]
-    private $image = null;
+    private $image;
 
     #[ORM\ManyToOne(inversedBy: 'images')]
     private ?Place $place = null;

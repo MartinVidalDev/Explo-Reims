@@ -134,6 +134,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
     /**
      * A visual identifier that represents this user.
      *
@@ -288,5 +289,4 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         // If you store any temporary, sensitive data on the user, clear it here
         // TODO: Implement eraseCredentials() method.
     }
-
 }

@@ -59,7 +59,7 @@ class CategoryController extends AbstractController
         return $this->render('category/index.html.twig', [
             'categories' => $categories,
             'images' => $images,
-            'rates_counts' => $ratesCounts
+            'rates_counts' => $ratesCounts,
         ]);
     }
 }

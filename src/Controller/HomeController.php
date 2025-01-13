@@ -59,7 +59,6 @@ class HomeController extends AbstractController
                 // If the place has no image, we will use the default image
                 $images[$place->getId()] = '/images/default.jpg';
             }
-
         }
 
         // TODO:  Places "Autour de vous"

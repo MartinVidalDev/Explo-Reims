@@ -4,11 +4,11 @@ namespace App\Controller\Admin;
 
 use App\Entity\Category;
 use App\Entity\Place;
-use App\Form\CategoryType;
 use App\Entity\User;
+use App\Form\CategoryType;
 use App\Form\PlaceType;
-use App\Repository\CategoryRepository;
 use App\Form\UserType;
+use App\Repository\CategoryRepository;
 use App\Repository\PlaceRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -307,5 +307,4 @@ class AdminController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
-
 }

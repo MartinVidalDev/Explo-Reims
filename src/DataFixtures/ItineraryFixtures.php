@@ -3,7 +3,6 @@
 namespace App\DataFixtures;
 
 use App\Factory\ItineraryFactory;
-use App\Factory\UserFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;

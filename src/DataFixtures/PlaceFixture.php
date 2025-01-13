@@ -30,7 +30,7 @@ class PlaceFixture extends Fixture
         }
         // places with all
         for ($i = 0; $i < 5; ++$i) {
-            $place = PlaceFactory::CreateOne(['accessibility' => AccessibilityFactory::randomRange(2, 5),'category' => CategoryFactory::random()]);
+            $place = PlaceFactory::CreateOne(['accessibility' => AccessibilityFactory::randomRange(2, 5), 'category' => CategoryFactory::random()]);
             for ($j = 0; $j < 5; ++$j) {
                 TimeTableFactory::createOne(['place' => $place]);
             }

@@ -3,11 +3,16 @@
 namespace App\Controller;
 
 use App\Entity\Itinerary;
-use App\Repository\PathOrderRepository;
-use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use App\Entity\Place;
+use App\Form\ItineraryType;
 use App\Repository\ImageRepository;
+use App\Repository\PathOrderRepository;
 use App\Repository\PathRepository;
+use App\Repository\PlaceRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -89,8 +94,8 @@ class ItineraryController extends AbstractController
     #[Route('/itinerary/{id}', name: 'app_itinerary_show', requirements: ['id' => '\d+'])]
     public function show(
         #[MapEntity(expr: 'repository.find(id)')] ?Itinerary $itinerary = null,
-        PathOrderRepository $pathOrderRepository): Response
-    {
+        PathOrderRepository $pathOrderRepository,
+    ): Response {
         if (!$itinerary) {
             return $this->redirectToRoute('app_itinerary');
         }
@@ -120,7 +125,6 @@ class ItineraryController extends AbstractController
         $itineraryPlaces = [];
 
         foreach ($itineraryOrder as $element) {
-
             $itineraryPlaces[] = [
                 'id' => $element->getPlace()->getId(),
                 'name' => $element->getPlace()->getName(),
@@ -136,6 +140,37 @@ class ItineraryController extends AbstractController
             'time' => $time,
             'distance' => $distance,
             'places' => $itineraryPlaces,
+        ]);
+    }
+
+    #[Route('/itinerary/create', name: 'app_create_itinerary')]
+    public function create(
+        Request $request,
+        EntityManagerInterface $entityManager,
+        PlaceRepository $placeRepository,
+    ): Response {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $itinerary = new Itinerary();
+        $itinerary->setUser($this->getUser());
+        $form = $this->createForm(ItineraryType::class, $itinerary);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            // $form->getData() holds the submitted values
+
+            $itinerary = $form->getData();
+            $entityManager->persist($itinerary);
+            $entityManager->flush();
+            // ... perform some action, such as saving the task to the database
+
+            return $this->redirectToRoute('app_itinerary_show', ['id' => $itinerary->getId()]);
+        }
+        $places = $placeRepository->searchWithImageAndNote('');
+
+        return $this->render('itinerary/create.html.twig', [
+            'form' => $form,
+            'places' => $places,
+            'Route' => 'create',
         ]);
     }
 }
