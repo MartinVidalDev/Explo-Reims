@@ -8,7 +8,7 @@
                 <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 sm:h-40 object-cover" src="{{ asset(itinerary.image) }}" alt="placeholder"/>
                 <div class="px-2 pb-2 flex-col">
                     <p class="text-dark_blue text-lg">{{ itinerary.name }}</p>
-                    <p class="text-sm !important font-normal !important"><i class='bx bx-time'></i> {{ itinerary.time ? itinerary.time : 'Inconnue'}} | <i class='bx bx-run' ></i> {{ itinerary.distance ? itinerary.distance : 'Inconnue' }}</p>
+                    <p class="text-sm !important font-normal !important"><i class='bx bx-time'></i> {{ itinerary.time ? itinerary.time : 'Inconnue' }} | <i class='bx bx-run' ></i> {{ itinerary.distance ? itinerary.distance : 'Inconnue' }}</p>
                     {{ include('_rating_stars.html.twig', {entity: itinerary}) }}
                     {% set max_desc_length = 150 %}
                     <p class="hidden sm:block font-medium text-sm !important h-20 overflow-hidden">{{ itinerary.description|length > max_desc_length ? itinerary.description|slice(0, max_desc_length) ~ '...' : itinerary.description }}</p>
