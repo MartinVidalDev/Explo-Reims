@@ -248,11 +248,18 @@ class AdminController extends AbstractController
     #[Route('/admin/users/{id}/update', name: 'app_admin_update_users', requirements: ['id' => '\d+'])]
     public function updateUsers(User $user, Request $request, EntityManagerInterface $entityManager): Response
     {
-        $form = $this->createForm(UserType::class, $user);
+        $form = $this->createForm(UserType::class, $user, [
+            'is_creation' => false,
+        ]);
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $password = $form->get('password')->getData();
+
+            if (empty($password)) {
+                $user->setPassword($user->getPassword());
+            }
 
             $entityManager->persist($user);
             $entityManager->flush();
