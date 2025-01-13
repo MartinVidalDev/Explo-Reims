@@ -26,7 +26,6 @@ class PathOrderRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-
     //    /**
     //     * @return PathOrder[] Returns an array of PathOrder objects
     //     */

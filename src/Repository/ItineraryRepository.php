@@ -5,7 +5,6 @@ namespace App\Repository;
 use App\Entity\Itinerary;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
-use PhpParser\Node\Expr\Array_;
 
 /**
  * @extends ServiceEntityRepository<Itinerary>
@@ -18,20 +17,20 @@ class ItineraryRepository extends ServiceEntityRepository
     }
 
     /**
-     * @param Int $id
      * @return Itinerary|null
      *
      * get
      */
-    public function findWithPlace(Int $id):?Itinerary
+    public function findWithPlace(int $id): ?Itinerary
     {
-        $req =$this->createQueryBuilder('i')
+        $req = $this->createQueryBuilder('i')
             ->Select('i,po as pathOrder,p as place,c as category')
             ->leftJoin('i.pathOrder', 'po')
             ->leftJoin('po.place', 'p')
             ->Join('p.category', 'c')
             ->andWhere('i.id = :id')
             ->setParameter('id', $id);
+
         return $req->getQuery()->getOneOrNullResult();
     }
 

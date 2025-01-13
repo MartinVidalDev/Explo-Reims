@@ -4,7 +4,6 @@ namespace App\Controller;
 
 use App\Entity\Place;
 use App\Repository\PlaceRepository;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,9 +15,10 @@ class PlaceController extends AbstractController
     #[Route('/place', name: 'app_place')]
     public function index(
         PlaceRepository $p,
-        #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = ''
+        #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = '',
     ): Response {
         $places = $p->searchPlaceWithCatg($search);
+
         return $this->render('place/index.html.twig', [
             'places' => $places,
         ]);

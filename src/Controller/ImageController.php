@@ -21,26 +21,28 @@ class ImageController extends AbstractController
     #[Route('/image/{id}', name: 'app_imageById', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function imageById(?Image $image): Response
     {
-        if ($image == null) {
-            $rendu = readfile("https://127.0.0.1:8000/images/default.jpg", true);
+        if (null == $image) {
+            $rendu = readfile('https://127.0.0.1:8000/images/default.jpg', true);
         } else {
             $rendu = stream_get_contents($image->getImage(), -1, 0);
         }
+
         return new Response(
             $rendu,
             200,
-            ['Content-Type' => 'image/png', ]
+            ['Content-Type' => 'image/png']
         );
     }
 
     #[Route('/image/place/{id}', name: 'app_imageByPlaceId', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function imageByPlaceId(#[MapEntity(expr:'repository.getOneImageByPlaceId(id)')]?Image $image): Response
+    public function imageByPlaceId(#[MapEntity(expr: 'repository.getOneImageByPlaceId(id)')] ?Image $image): Response
     {
-        if ($image == null) {
-            $rendu = readfile("https://127.0.0.1:8000/images/default.jpg", true); // read the default image
+        if (null == $image) {
+            $rendu = readfile('https://127.0.0.1:8000/images/default.jpg', true); // read the default image
         } else {
-            $rendu = stream_get_contents($image->getImage(), -1, 0);// read the DB image
+            $rendu = stream_get_contents($image->getImage(), -1, 0); // read the DB image
         }
+
         return new Response(
             $rendu,
             200,

@@ -6,12 +6,12 @@ use App\Entity\Itinerary;
 use App\Entity\PathOrder;
 use App\Entity\Place;
 use App\Form\ItineraryType;
-use App\Repository\PathOrderRepository;
+use App\Repository\ImageRepository;
 use App\Repository\ItineraryRepository;
+use App\Repository\PathOrderRepository;
 use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
-use App\Repository\ImageRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -115,7 +115,6 @@ class ItineraryController extends AbstractController
         $itineraryPlaces = [];
 
         foreach ($itineraryOrder as $element) {
-
             $itineraryPlaces[] = [
                 'id' => $element->getPlace()->getId(),
                 'name' => $element->getPlace()->getName(),
@@ -157,6 +156,7 @@ class ItineraryController extends AbstractController
             return $this->redirectToRoute('app_itinerary_show', ['id' => $itinerary->getId()]);
         }
         $places = $placeRepository->searchWithImageAndNote('');
+
         return $this->render('itinerary/create.html.twig', [
             'form' => $form,
             'places' => $places,
@@ -170,10 +170,10 @@ class ItineraryController extends AbstractController
         Request $request,
         EntityManagerInterface $entityManager,
         PlaceRepository $placeRepository,
-        #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = ''
+        #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = '',
     ): Response {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
-        
+
         $form = $this->createForm(ItineraryType::class, $itinerary);
 
         $form->handleRequest($request);
@@ -187,10 +187,11 @@ class ItineraryController extends AbstractController
             return $this->redirectToRoute('app_itinerary_show', ['id' => $itinerary->getId()]);
         }
         $places = $placeRepository->searchWithoutOneItinerary($search, $itinerary->getId());
+
         return $this->render('itinerary/create.html.twig', [
             'form' => $form,
             'itinerary' => $itinerary,
-            'places' =>$places,
+            'places' => $places,
             'Route' => 'update',
         ]);
     }
@@ -199,8 +200,8 @@ class ItineraryController extends AbstractController
     public function add(
         #[MapEntity(expr: 'repository.find(idItinerary)')] Itinerary $itinerary,
         #[MapEntity(expr: 'repository.find(idPlace)')] Place $place,
-        Int $pos,
-        EntityManagerInterface $manager
+        int $pos,
+        EntityManagerInterface $manager,
     ): Response {
         $pathOrder = new PathOrder();
         $pathOrder->setPlace($place);
@@ -208,6 +209,7 @@ class ItineraryController extends AbstractController
         $itinerary->addPathOrder($pathOrder);
         $manager->persist($pathOrder);
         $manager->flush();
+
         return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
     }
 
@@ -215,11 +217,12 @@ class ItineraryController extends AbstractController
     public function remove(
         #[MapEntity(expr: 'repository.find(idItinerary)')] Itinerary $itinerary,
         #[MapEntity(expr: 'repository.find(idPathOrder)')] PathOrder $pathOrder,
-        EntityManagerInterface $manager
+        EntityManagerInterface $manager,
     ): Response {
         $itinerary->removePathOrder($pathOrder);
         $manager->remove($pathOrder);
         $manager->flush();
+
         return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
     }
 }

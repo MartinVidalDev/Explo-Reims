@@ -4,8 +4,8 @@ namespace App\Repository;
 
 use App\Entity\Place;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\Query\Expr;
+use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * @extends ServiceEntityRepository<Place>
@@ -92,12 +92,12 @@ class PlaceRepository extends ServiceEntityRepository
             ->execute();
     }
 
-    public function searchWithoutOneItinerary(string $text, Int $id): array
+    public function searchWithoutOneItinerary(string $text, int $id): array
     {
         $res = $this->createQueryBuilder('p')
             ->addSelect('p', 'c as category')
             ->Join('p.category', 'c')
-            ->leftJoin('p.pathOrder', 'po', EXPR\Join::WITH, ':id = po.itinerary')
+            ->leftJoin('p.pathOrder', 'po', Expr\Join::WITH, ':id = po.itinerary')
             ->setParameter('id', $id)
             ->andWhere('po is null')
         ;
@@ -105,6 +105,7 @@ class PlaceRepository extends ServiceEntityRepository
             $res->andWhere('(p.name LIKE :val)')
                 ->setParameter('val', '%'.$text.'%');
         }
+
         return $res->getQuery()
             ->execute();
     }
