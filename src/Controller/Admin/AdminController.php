@@ -2,8 +2,11 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Category;
 use App\Entity\Place;
+use App\Form\CategoryType;
 use App\Form\PlaceType;
+use App\Repository\CategoryRepository;
 use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -101,7 +104,7 @@ class AdminController extends AbstractController
             ])
             ->add('cancel', SubmitType::class, [
                 'label' => 'Annuler',
-                'attr' => ['class' => 'z-50 bg-gray-400 text-white py-2 px-4 rounded hover:bg-gray-500'],
+                'attr' => ['class' => 'z-50 bg-gray-500 text-black py-2 px-4 rounded hover:bg-gray-500'],
             ])
             ->getForm();
 
@@ -122,6 +125,90 @@ class AdminController extends AbstractController
 
         return $this->render('admin/delete_places.html.twig', [
             'place' => $place,
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/admin/categories', name: 'app_admin_categories')]
+    public function showCategories(CategoryRepository $categoryRepository): Response
+    {
+        $categories = $categoryRepository->findAll();
+
+        return $this->render('admin/categories.html.twig', [
+            'categories' => $categories,
+        ]);
+    }
+
+    #[Route('/admin/categories/create', name: 'app_admin_create_categories')]
+    public function createCategories(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $category = new Category();
+
+        $form = $this->createForm(CategoryType::class, $category);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($category);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_categories');
+        }
+
+        return $this->render('admin/create_category.html.twig', ['form' => $form->createView()]);
+    }
+
+    #[Route('/admin/categories/{id}/update', name: 'app_admin_update_categories', requirements: ['id' => '\d+'])]
+    public function updateCategories(Category $category, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(CategoryType::class, $category);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($category);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_categories');
+        }
+
+        return $this->render('admin/update_category.html.twig', [
+            'category' => $category,
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/admin/categories/{id}/delete', name: 'app_admin_delete_categories', requirements: ['id' => '\d+'])]
+    public function deleteCategory(Category $category, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, [
+                'label' => 'Supprimer',
+                'attr' => ['class' => 'z-50 bg-red-600 text-white border py-2 px-4 rounded hover:bg-red-700'],
+            ])
+            ->add('cancel', SubmitType::class, [
+                'label' => 'Annuler',
+                'attr' => ['class' => 'z-50 bg-gray-400 text-black py-2 px-4 rounded hover:bg-gray-500'],
+            ])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $entityManager->remove($category);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Le lieu a été supprimé avec succès.');
+
+                return $this->redirectToRoute('app_admin_categories');
+            }
+
+            return $this->redirectToRoute('app_admin_categories');
+        }
+
+        return $this->render('admin/delete_categories.html.twig', [
+            'category' => $category,
             'form' => $form->createView(),
         ]);
     }
