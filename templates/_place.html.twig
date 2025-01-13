@@ -8,8 +8,12 @@
     " href ="{{ path('app_itinerary_remove', {idItinerary: itinerary.id, idPathOrder: pathOrder.id}) }}">-</a>
         {% endif %}
         {% if action == '+' %}
-            <a class = "p-1 absolute top-0 right-0 m-1 text-white cursor-pointer rounded-md text-base bg-green-500 z-10
-    " href ="{{ path('app_itinerary_add', {idItinerary: itinerary.id, idPlace: place.id, pos: pos}) }}">+</a>
+        <nav class="z-10 absolute top-0 right-0 origin-top-right ">
+            <form class="m-2 bg-white rounded-md right-1 " action="{{ path('app_itinerary_add', {idItinerary: itinerary.id, idPlace: place.id}) }}" method ="GET">
+                <input style="width: 30px" class="rounded-md ml-1 border-none " name="pos" value = "{{ pos+1 }}">
+                <button class="p-1 absolute top-0 right-0 m-1 text-white rounded-md text-base bg-green-500 z-20" type="submit">+</button>
+            </form>
+        </nav>
         {% endif %}
     {% endif %}
     <div class="px-2 pb-2">
