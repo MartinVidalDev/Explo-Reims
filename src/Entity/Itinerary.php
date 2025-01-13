@@ -2,12 +2,12 @@
 
 namespace App\Entity;
 
-use App\Repository\PathRepository;
+use App\Repository\ItineraryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: PathRepository::class)]
+#[ORM\Entity(repositoryClass: ItineraryRepository::class)]
 class Itinerary
 {
     #[ORM\Id]
