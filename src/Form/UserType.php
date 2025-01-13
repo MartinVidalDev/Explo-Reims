@@ -39,7 +39,8 @@ class UserType extends AbstractType
             ])
             ->add('password', PasswordType::class, [
                 'label' => 'Mot de passe',
-                'required' => true,
+                'required' => $options['is_creation'],
+                'empty_data' => '',
             ])
             ->add('roles', ChoiceType::class, [
                 'label' => 'Rôles',
@@ -76,6 +77,7 @@ class UserType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => User::class,
+            'is_creation' => true,
         ]);
     }
 }
