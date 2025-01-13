@@ -155,4 +155,26 @@ class AdminController extends AbstractController
 
         return $this->render('admin/create_user.html.twig', ['form' => $form->createView()]);
     }
+
+    #[Route('/admin/users/{id}/update', name: 'app_admin_update_users', requirements: ['id' => '\d+'])]
+    public function updateUsers(User $user, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(UserType::class, $user);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_users');
+        }
+
+        return $this->render('admin/update_user.html.twig', [
+            'user' => $user,
+            'form' => $form->createView(),
+        ]);
+    }
+
 }
