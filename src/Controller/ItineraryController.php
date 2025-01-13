@@ -153,7 +153,7 @@ class ItineraryController extends AbstractController
             $entityManager->flush();
             // ... perform some action, such as saving the task to the database
 
-            return $this->redirectToRoute('app_itinerary_show', ['id' => $itinerary->getId()]);
+            return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
         }
         $places = $placeRepository->searchWithImageAndNote('');
 
