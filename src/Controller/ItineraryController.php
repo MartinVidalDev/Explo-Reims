@@ -153,7 +153,7 @@ class ItineraryController extends AbstractController
         EntityManagerInterface $entityManager,
         PlaceRepository $placeRepository
     ): Response {
-        //$this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         $itinerary = new Itinerary();
         $itinerary->setUser($this->getUser());
         $form = $this->createForm(ItineraryType::class, $itinerary);
