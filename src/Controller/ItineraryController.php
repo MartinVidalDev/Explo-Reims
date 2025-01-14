@@ -222,16 +222,18 @@ class ItineraryController extends AbstractController
         return $this->json(['message' => 'Lieu ajouté à l\'itinéraire!'], Response::HTTP_OK);
     }
 
-    #[Route('/Itinerary/{idItinerary}/{idPathOrder}/remove', name: 'app_itinerary_remove')]
-    public function remove(
-        #[MapEntity(expr: 'repository.find(idItinerary)')] Itinerary $itinerary,
-        #[MapEntity(expr: 'repository.find(idPathOrder)')] PathOrder $pathOrder,
-        EntityManagerInterface $manager,
-    ): Response {
-        $itinerary->removePathOrder($pathOrder);
-        $manager->remove($pathOrder);
-        $manager->flush();
+    #[Route('/itinerary/remove', name: 'app_itinerary_remove', methods: ['POST'])]
+    public function removePlace(Request $request, EntityManagerInterface $entityManager, PathOrderRepository $pathOrderRepository): Response
+    {
+        $pathOrder = $pathOrderRepository->find($request->request->get('path_order_id'));
 
-        return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
+        if ($pathOrder) {
+            $entityManager->remove($pathOrder);
+            $entityManager->flush();
+
+            return $this->json(['message' => 'Lieu retiré de l\'itinéraire.'], Response::HTTP_OK);
+        }
+
+        return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
     }
 }
