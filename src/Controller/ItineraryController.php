@@ -196,11 +196,11 @@ class ItineraryController extends AbstractController
         ]);
     }
 
-    #[Route('/Itinerary/{idItinerary}/{idPlace}/{pos}/add', name: 'app_itinerary_add')]
+    #[Route('/Itinerary/{idItinerary}/{idPlace}/add', name: 'app_itinerary_add')]
     public function add(
         #[MapEntity(expr: 'repository.find(idItinerary)')] Itinerary $itinerary,
         #[MapEntity(expr: 'repository.find(idPlace)')] Place $place,
-        int $pos,
+        #[MapQueryParameter(options: ['regexp' => '[0-9]+'])] int $pos,
         EntityManagerInterface $manager,
     ): Response {
         $pathOrder = new PathOrder();
