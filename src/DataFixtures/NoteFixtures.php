@@ -18,6 +18,17 @@ class NoteFixtures extends Fixture
                 'place' => PlaceFactory::random(),
             ];
         });
+        $manager->flush();
+        $places = $manager->getRepository(Place::class)->findAll();
+        foreach ($places as $place) {
+            $total = 0;
+            $nbNote = 0;
+            foreach ($place->getNotes() as $note) {
+                ++$nbNote;
+                $total += $note->getNote();
+            }
+            $place->setNote($total / $nbNote);
+        }
     }
 
     public function getDependencies(): array
