@@ -27,7 +27,7 @@ class ItineraryRepository extends ServiceEntityRepository
             ->Select('i,po as pathOrder,p as place,c as category')
             ->leftJoin('i.pathOrder', 'po')
             ->leftJoin('po.place', 'p')
-            ->Join('p.category', 'c')
+            ->leftJoin('p.category', 'c')
             ->andWhere('i.id = :id')
             ->setParameter('id', $id)
             ->OrderBy('po.position', 'ASC');
