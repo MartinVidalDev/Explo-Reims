@@ -4,20 +4,7 @@
     <img class="rounded-t-xl sm:rounded-t-2xl shadow-md mb-2 w-full h-26 sm:h-32 object-cover"
          src="{{ path('app_imageByPlaceId', {id: place.id}) }}" alt="image"/>
     {% if Route ?? false and Route == 'update' %}
-        {% if action == '-' %}
-            <button class="p-1 absolute top-0 right-0 m-1 text-white rounded-md text-base bg-red-500 z-20 remove-button"
-                    data-id="{{ pathOrder.id }}" data-place ="{{ place.id }}" data-itinerary="{{ itinerary.id }}">-</button>
-            <input style="width: 30px; top:8px" id="pos-input-{{ place.id }}" class="absolute right-2 pl-1 rounded-md bg-red-500 text-base"
-                   value="{{ pathOrder.position }}">
-        {% endif %}
-        {% if action == '+' %}
-        <nav class="z-10 absolute top-0 right-0 origin-top-right ">
-            <button class="p-1 absolute top-0 right-0 m-1 text-white rounded-md text-base bg-green-500 z-20 add-button"
-                    type="button" data-id="{{ place.id }}" data-itinerary="{{ itinerary.id }}">+</button>
-            <input style="width: 30px; top:8px" id="pos-input-{{ place.id }}" class="absolute right-2 pl-1 rounded-md bg-white text-base"
-                   value="{{ pos + 1 }}">
-        </nav>
-        {% endif %}
+        {{ include('place/_update.html.twig') }}
     {% endif %}
     <div class="px-2 pb-2">
         <p class="text-dark_blue text-base">{{ place.name }}</p>
