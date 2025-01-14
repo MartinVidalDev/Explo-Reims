@@ -25,8 +25,20 @@ class AdminController extends AbstractController
     #[Route('/admin', name: 'app_admin')]
     public function index(): Response
     {
-        return $this->render('admin/index.html.twig', [
-            'controller_name' => 'AdminController',
+        return $this->redirectToRoute('app_admin_analytics');
+    }
+
+    #[Route('/admin/analytics', name: 'app_admin_analytics')]
+    public function showAnalytics(UserRepository $userRepository, PlaceRepository $placeRepository): Response
+    {
+        $totalUsers = $userRepository->getTotalUsers();
+        $bestPlace = $placeRepository->getPlaceWithHighestAverageNote();
+
+        dump($bestPlace);
+
+        return $this->render('admin/analytics.html.twig', [
+            'totalUsers' => $totalUsers,
+            'bestPlace' => $bestPlace,
         ]);
     }
 
