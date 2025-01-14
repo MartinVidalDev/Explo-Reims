@@ -30,22 +30,22 @@ class Itinerary
     #[ORM\Column(nullable: true)]
     private ?float $note = null;
 
-    #[ORM\ManyToOne(inversedBy: 'parcour')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?User $user = null;
-
     #[ORM\OneToOne(cascade: ['persist', 'remove'])]
     private ?Image $image = null;
 
     /**
      * @var Collection<int, PathOrder>
      */
-    #[ORM\OneToMany(targetEntity: PathOrder::class, mappedBy: 'itinerary')]
-    private Collection $PathOrder;
+    #[ORM\OneToMany(targetEntity: PathOrder::class, mappedBy: 'itinerary', orphanRemoval: true)]
+    private Collection $pathOrder;
+
+    #[ORM\ManyToOne(inversedBy: 'itineraries')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $user = null;
 
     public function __construct()
     {
-        $this->PathOrder = new ArrayCollection();
+        $this->pathOrder = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -113,18 +113,6 @@ class Itinerary
         return $this;
     }
 
-    public function getUser(): ?User
-    {
-        return $this->user;
-    }
-
-    public function setUser(?User $user): static
-    {
-        $this->user = $user;
-
-        return $this;
-    }
-
     public function getImage(): ?Image
     {
         return $this->image;
@@ -142,14 +130,14 @@ class Itinerary
      */
     public function getPathOrder(): Collection
     {
-        return $this->PathOrder;
+        return $this->pathOrder;
     }
 
     public function addPathOrder(PathOrder $pathOrder): static
     {
-        if (!$this->PathOrder->contains($pathOrder)) {
-            $this->PathOrder->add($pathOrder);
-            $pathOrder->setPath($this);
+        if (!$this->pathOrder->contains($pathOrder)) {
+            $this->pathOrder->add($pathOrder);
+            $pathOrder->setItinerary($this);
         }
 
         return $this;
@@ -157,12 +145,24 @@ class Itinerary
 
     public function removePathOrder(PathOrder $pathOrder): static
     {
-        if ($this->PathOrder->removeElement($pathOrder)) {
+        if ($this->pathOrder->removeElement($pathOrder)) {
             // set the owning side to null (unless already changed)
-            if ($pathOrder->getPath() === $this) {
-                $pathOrder->setPath(null);
+            if ($pathOrder->getItinerary() === $this) {
+                $pathOrder->setItinerary(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): static
+    {
+        $this->user = $user;
 
         return $this;
     }
