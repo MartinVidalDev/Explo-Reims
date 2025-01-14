@@ -23,8 +23,8 @@ class ItineraryController extends AbstractController
     #[Route('/itinerary', name: 'app_itinerary')]
     public function index(
         ItineraryRepository $itineraryRepository,
-        ImageRepository $imageRepository): Response
-    {
+        ImageRepository $imageRepository
+    ): Response {
         // TODO: get the user's itineraries
         $userItineraries = [];
 
@@ -196,21 +196,30 @@ class ItineraryController extends AbstractController
         ]);
     }
 
-    #[Route('/Itinerary/{idItinerary}/{idPlace}/add', name: 'app_itinerary_add')]
-    public function add(
-        #[MapEntity(expr: 'repository.find(idItinerary)')] Itinerary $itinerary,
-        #[MapEntity(expr: 'repository.find(idPlace)')] Place $place,
-        #[MapQueryParameter(options: ['regexp' => '[0-9]+'])] int $pos,
-        EntityManagerInterface $manager,
-    ): Response {
+    #[Route('/itinerary/add', name: 'app_itinerary_add', methods: ['POST'])]
+    public function addPlace(Request $request, PlaceRepository $placeRepository, ItineraryRepository $itineraryRepository, EntityManagerInterface $entityManager): Response
+    {
+        $pos = (int) $request->request->get('position');
+
+        $itinerary = $itineraryRepository->find($request->request->get('itinerary_id'));
+        $place = $placeRepository->find($request->request->get('place_id'));
+        if (!$itinerary || !$place) {
+            return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
+        }
+        foreach ($itinerary->getPathOrder() as $path) {
+            if ($path->getPlace()->getId() === $place->getId()) {
+                return $this->json(['message' => 'Lieu déja dedans'], Response::HTTP_CONFLICT);
+            }
+        }
         $pathOrder = new PathOrder();
+        $pathOrder->setItinerary($itinerary);
         $pathOrder->setPlace($place);
         $pathOrder->setPosition($pos);
-        $itinerary->addPathOrder($pathOrder);
-        $manager->persist($pathOrder);
-        $manager->flush();
 
-        return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
+        $entityManager->persist($pathOrder);
+        $entityManager->flush();
+
+        return $this->json(['message' => 'Lieu ajouté à l\'itinéraire!'], Response::HTTP_OK);
     }
 
     #[Route('/Itinerary/{idItinerary}/{idPathOrder}/remove', name: 'app_itinerary_remove')]
