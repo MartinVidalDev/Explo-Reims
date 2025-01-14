@@ -59,7 +59,6 @@
             }
         }
     </style>
-
     {{ form_start(form) }}
     <div class = "root rounded-3xl" >
         <div class ="name">
@@ -69,23 +68,32 @@
         {{ form_row(form.description, {label: 'Description', attr: {class: 'rounded-lg shadow-md desc', placeholder: 'Expliquez brièvement le trajet'}}) }}
         </div>
         <div class ="flex-col flex justify-center item">
-            <input type="submit" value="Crée" class="shadow-md m-2"/>
+            {% if Route == 'update' %}
+                <input type="submit" value="Mettre à jour" class="shadow-md m-2"/>
+            {% else %}
+                <input type="submit" value="Crée" class="shadow-md m-2"/>
+            {% endif %}
         </div>
     </div>
     {{ form_end(form) }}
     {% if Route == 'update' %}
+        <input type="hidden" id="itinerary-id" value="{{ itinerary.id }}">
         <div class="justify-around rounded"></div>
-        <div class ="flex flex-row flex-wrap sm:max-w-screen-sm lg:max-w-screen-lg m-auto bottom-20 justify-center">
-            {% set pos = 0 %}
-            {% for pathOrder in itinerary.pathOrder %}
-                {% set place = pathOrder.place %}
-                {% set pos = pos + 1 %}
-                {{ include('_place.html.twig', {action: '-', place: place, pathOrder: pathOrder, itinerary: itinerary, Route: Route}) }}
-            {% endfor %}
-            {% for place in places %}
-                {{ include('_place.html.twig', {action: '+', place: place, itinerary: itinerary, Route: Route, pos: pos}) }}
-            {% endfor %}
+        <div class ="flex flex-col flex-wrap sm:max-w-screen-sm lg:max-w-screen-lg m-auto bottom-20 align-center">
+            <h2 class="text-4xl text-dark_blue font-bold m-3">Ajouter / Supprimer un Lieu</h2>
+            <div id = "places-list" class ="flex flex-row flex-wrap justify-center">
+                {% set pos = 0 %}
+                    {% for pathOrder in itinerary.pathOrder %}
+                        {% set place = pathOrder.place %}
+                        {% set pos = pos + 1 %}
+                        {{ include('_place.html.twig', {action: '-', place: place, pathOrder: pathOrder, itinerary: itinerary, Route: Route}) }}
+                    {% endfor %}
+                    {% for place in places %}
+                        {{ include('_place.html.twig', {action: '+', place: place, itinerary: itinerary, Route: Route, pos: pos}) }}
+                    {% endfor %}
+            </div>
         </div>
-        <script src ="{{ asset('js/place.js') }}"></script>
+        <script src="{{ asset('js/place.js') }}"></script>
+        <script src="{{ asset('js/update_itinerary.js') }}"></script>
     {% endif %}
 {% endblock %}
