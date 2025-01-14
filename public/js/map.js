@@ -1,7 +1,19 @@
 import {LeafIcon} from "./objetcs/Icon.js";
 import {categoryIcons} from "./categoryIcons.js";
 
-let map = L.map('map').setView([49.25, 4.0333], 13);
+// Get coordinates from the HTML element that we will use to center the map
+const coordinatesElement = document.querySelector("#coordinates");
+let latitude = parseFloat(coordinatesElement.dataset.latitude);
+let longitude = parseFloat(coordinatesElement.dataset.longitude);
+let zoom = 16;
+
+if (isNaN(latitude) && isNaN(longitude)) {
+    latitude = 49.25;
+    longitude = 4.0333;
+    zoom = 13;
+}
+
+let map = L.map('map').setView([latitude, longitude], zoom);
 
 let Jawg_Streets = L.tileLayer('https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token={accessToken}', {
     attribution: '<a href="https://jawg.io" title="Tiles Courtesy of Jawg Maps" target="_blank">&copy; <b>Jawg</b>Maps</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',

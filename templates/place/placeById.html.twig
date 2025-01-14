@@ -1,19 +1,6 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <style>
-        @media screen and (max-width: 1024px) {
-            .description{
-                background-color: #e8e8cb;
-            }
-        }
-
-        @media screen and (min-width: 1024px) {
-            .main {
-                background-color: rgb(198, 198, 147);
-            }
-        }
-    </style>
     <link href="{{ asset('styles/caroussel.css') }}" rel = "stylesheet"/>
     <script src="{{ asset('js/carrousel.js') }}" async></script>
     <script async>
@@ -40,6 +27,8 @@
             }
         })
     </script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <main class="font-montserrat lg:mx-auto lg:max-w-screen-lg flex-col flex lg:p-4 lg:mt-2">
         <section class="flex flex-col lg:flex-row-reverse">
             <div class="boite lg:flex-row-reverse lg:flex"></div>
@@ -60,51 +49,58 @@
                 <p class="text-xs md:text-lg leading-5">{{ place.description }}</p>
             </div>
         </section>
-            <div class="information px-4 sm:flex sm:flex-row sm:gap-14 block lg:flex-col w-full">
-                <div class="border-t border-b border-black gap-4 mx-auto mb-4 flex-1 px-3 py-8 w-full max-w-72 sm:w-1/2 h-fit">
-                    <h3 class="font-bold text-xl mb-3 md:text-2xl">Horaires</h3>
-                    <div class ="grid grid-cols-2 gap-4">
-                    {% for timetable in place.timetable %}
-                            <p class="font-semibold text-sm">{{ timetable.day }}</p>
-                            <p class="font-semibold text-sm">
-                                {{ '%02d'|format(timetable.opening|round(0, 'floor'))}}h{{ '%02d'|format(((timetable.opening-timetable.opening|round(0, 'floor'))/100*6000)|round(0,'floor')) }}-{{ '%02d'|format(timetable.closing|round(0, 'floor'))}}h{{ '%02d'|format(((timetable.closing-timetable.closing|round(0, 'floor'))/100*6000)|round(0,'floor')) }}
-                    {% endfor %}
-                    </div>
-                    {% if place.timetable is empty %}
-                        <p class="font-semibold text-xs">Horaires non disponibles</p>
-                    {% endif %}
+        <section class="px-4 sm:flex sm:flex-row sm:gap-14 block lg:flex-col w-full h-fit">
+            <div class="border-t border-b border-black gap-4 mx-auto mb-4 flex-1 px-3 py-8 w-full max-w-72 sm:w-1/2 h-fit">
+                <h3 class="font-bold text-xl mb-3 md:text-2xl">Horaires</h3>
+                <div class ="grid grid-cols-2 gap-4">
+                {% for timetable in place.timetable %}
+                        <p class="font-semibold text-sm">{{ timetable.day }}</p>
+                        <p class="font-semibold text-sm">
+                            {{ '%02d'|format(timetable.opening|round(0, 'floor'))}}h{{ '%02d'|format(((timetable.opening-timetable.opening|round(0, 'floor'))/100*6000)|round(0,'floor')) }}-{{ '%02d'|format(timetable.closing|round(0, 'floor'))}}h{{ '%02d'|format(((timetable.closing-timetable.closing|round(0, 'floor'))/100*6000)|round(0,'floor')) }}
+                {% endfor %}
                 </div>
-                <div class="flex flex-col mb-20 md:mb-0 md:text-lg flex-1 w-fit">
-                    <div class="mb-2">
-                        <div class="flex items-center gap-2"><i class='bx bx-money text-2xl'></i><p class="font-semibold text-sm">Prix :</p></div>
-                    {% if place.priceMax == 0 %}
-                        <p class="font-medium text-sm ml-3">Gratuit</p>
-                    {% else %}
-                        <p class="font-medium text-sm ml-3">entre {{ place.priceMin }} et {{ place.priceMax }} € / pers.</p>
-                    {% endif %}
-                    </div>
-                    <div class="mb-2">
-                        <div class="flex items-center gap-2"><i class='bx bx-home-alt text-2xl'></i><p class="font-semibold text-sm">Catégorie :</p></div>
-                        <p class="font-medium text-sm ml-3">{{ place.category.name }}</p>
-                    </div>
-                    <div class="mb-2">
-                        <div class="flex items-center gap-2"><i class='bx bxs-time text-2xl' ></i><p class="font-semibold text-sm">Durée :</p></div>
-                        <p class="font-medium text-sm ml-3">{{ '%02d'|format(place.visitTime|round(0, 'floor')) }}h{{ '%02d'|format(((place.visitTime-place.visitTime|round(0, 'floor'))/100*6000)|round(0,'floor')) }}</p>
-                    </div>
-                    <div class="mb-2">
-                        <div class="flex items-center gap-2"><i class='bx bxs-map-pin text-2xl' ></i><p class="font-semibold text-sm">Adresse :</p></div>
-                        <p class="font-medium text-sm ml-3 break-all">{{ place.address }}</p>
-                    </div>
-                    {% if place.accessibility is not empty %}
-                    <div class="mb-2">
-                        <div class="flex items-center gap-2"><i class='bx bx-accessibility text-2xl' ></i><p class="font-semibold text-sm">Accessibilité :</p></div>
-                        {% for acc in place.accessibility %}
-                            <p class="font-medium text-sm ml-3">{{ acc.name }}</p>
-                        {% endfor %}
-                    {% endif %}
-                    </div>
+                {% if place.timetable is empty %}
+                    <p class="font-semibold text-xs">Horaires non disponibles</p>
+                {% endif %}
+            </div>
+            <div class="flex flex-col mb-4 md:mb-0 md:text-lg flex-1 w-fit">
+                <div class="mb-2">
+                    <div class="flex items-center gap-2"><i class='bx bx-money text-2xl'></i><p class="font-semibold text-sm">Prix :</p></div>
+                {% if place.priceMax == 0 %}
+                    <p class="font-medium text-sm ml-3">Gratuit</p>
+                {% else %}
+                    <p class="font-medium text-sm ml-3">entre {{ place.priceMin }} et {{ place.priceMax }} € / pers.</p>
+                {% endif %}
+                </div>
+                <div class="mb-2">
+                    <div class="flex items-center gap-2"><i class='bx bx-home-alt text-2xl'></i><p class="font-semibold text-sm">Catégorie :</p></div>
+                    <p class="font-medium text-sm ml-3">{{ place.category.name }}</p>
+                </div>
+                <div class="mb-2">
+                    <div class="flex items-center gap-2"><i class='bx bxs-time text-2xl' ></i><p class="font-semibold text-sm">Durée :</p></div>
+                    <p class="font-medium text-sm ml-3">{{ '%02d'|format(place.visitTime|round(0, 'floor')) }}h{{ '%02d'|format(((place.visitTime-place.visitTime|round(0, 'floor'))/100*6000)|round(0,'floor')) }}</p>
+                </div>
+                <div class="mb-2">
+                    <div class="flex items-center gap-2"><i class='bx bxs-map-pin text-2xl' ></i><p class="font-semibold text-sm">Adresse :</p></div>
+                    <p class="font-medium text-sm ml-3 break-all">{{ place.address }}</p>
+                </div>
+                {% if place.accessibility is not empty %}
+                <div class="mb-2">
+                    <div class="flex items-center gap-2"><i class='bx bx-accessibility text-2xl' ></i><p class="font-semibold text-sm">Accessibilité :</p></div>
+                    {% for acc in place.accessibility %}
+                        <p class="font-medium text-sm ml-3">{{ acc.name }}</p>
+                    {% endfor %}
+                {% endif %}
                 </div>
             </div>
+        </section>
+        <div id="place-coords" data-latitude="{{ place.latitude }}" data-longitude="{{ place.longitude }}" data-category="{{ place.category.name }}"></div>
+        <a href="{{ path('app_map', { 'latitude': place.latitude, 'longitude': place.longitude }) }}">
+            <div class="shadow-itinerary-map-shadow rounded mx-2 md:w-1/2">
+                <div id="map" class="h-40 md:h-full z-10"></div>
+            </div>
+        </a>
     </main>
+    <script src="{{ asset('js/place-map.js') }}"></script>
     {{ include('_footer.html.twig') }}
 {% endblock %}

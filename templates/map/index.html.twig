@@ -11,6 +11,11 @@
         and then make it accessible to JavaScript with data-* attribute.
     -->
     <div id="places" data-places="{{ places|escape('html_attr') }}"></div>
+    <!--
+        This div element is used to pass coordinates from the Symfony controller to the Twig view,
+        and then make it accessible to JavaScript with data-* attribute.
+    -->
+    <div id="coordinates" data-latitude="{{ latitude }}" data-longitude="{{ longitude }}"></div>
 
     <div class="bg-pastel text-black lg:mt-4 lg:max-w-6xl lg:m-auto">
 
