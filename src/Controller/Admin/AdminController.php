@@ -33,12 +33,14 @@ class AdminController extends AbstractController
     {
         $totalUsers = $userRepository->getTotalUsers();
         $bestPlace = $placeRepository->getPlaceWithHighestAverageNote();
+        $lastUsers = $userRepository->findLatestLoggedInUsers();
 
         dump($bestPlace);
 
         return $this->render('admin/analytics.html.twig', [
             'totalUsers' => $totalUsers,
             'bestPlace' => $bestPlace,
+            'lastUsers' => $lastUsers,
         ]);
     }
 
