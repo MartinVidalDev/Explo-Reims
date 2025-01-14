@@ -236,4 +236,21 @@ class ItineraryController extends AbstractController
 
         return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
     }
+
+    #[Route('/itinerary/getPathOrder', name: 'app_itinerary_getPathOrder', methods: ['POST'])]
+    public function getPathOrder(
+        Request $request,
+        ItineraryRepository $itineraryRepository,
+        PlaceRepository $placeRepository,
+        PathOrderRepository $pathOrderRepository
+    ): Response {
+        $itinerary = $itineraryRepository->findOneBy(['id'=>$request->request->get('itinerary_id')]);
+        $place = $placeRepository->findOneBy(['id'=>$request->request->get('place_id')]);
+
+        $pathOrder = $pathOrderRepository->findOneBy(['itinerary'=> $itinerary->getId(), 'place'=> $place->getId()]);
+        if ($pathOrder) {
+            return $this->json($pathOrder->getId(), Response::HTTP_OK);
+        }
+        return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
+    }
 }
