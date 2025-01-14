@@ -5,7 +5,22 @@ const latitude = parseFloat(placeElement.dataset.latitude);
 const longitude = parseFloat(placeElement.dataset.longitude);
 
 // Map initialization
-const map = L.map('map').setView([latitude, longitude], 13); // Initial position of the map
+const map = L.map('map', {
+    center: [latitude, longitude],
+    zoom: 13,
+    dragging: false,
+    zoomControl: false,
+    scrollWheelZoom: false,
+    doubleClickZoom: false,
+    boxZoom: false,
+    keyboard: false,
+    touchZoom: false
+});
+
+// S'assurer que le DOM est prêt avant d'initialiser la carte
+document.addEventListener('DOMContentLoaded', () => {
+    map.invalidateSize(); // Met à jour les dimensions de la carte
+});
 
 let Jawg_Streets = L.tileLayer('https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token={accessToken}', {
     attribution: '<a href="https://jawg.io" title="Tiles Courtesy of Jawg Maps" target="_blank">&copy; <b>Jawg</b>Maps</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',

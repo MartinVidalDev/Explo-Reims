@@ -30,6 +30,7 @@ module.exports = {
         'map-button': '2px 4px 0px 0px rgba(0, 0, 0, 0.77)',
         'itinerary-map-shadow': 'rgba(0, 0, 0, 0.16) 0px 1px 4px',
         'header_admin': '4px 4px 10px rgba(0, 0, 0, .1)',
+        'carousel-shadow': 'rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px',
       },
       screens: {
         'max-h700': { 'raw': '(max-height: 700px)' },

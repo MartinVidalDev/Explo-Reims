@@ -1,4 +1,4 @@
-{% set rate = place.note??0 %}
+{% set rate = place.note ? place.note|round(1) : 0 %}
         {% set nb_full_stars = rate|round(0, 'floor') %}
         {% set nb_empty_stars = 5 - nb_full_stars %}
 <div class="flex flex-row mt-1 text-burgundy_red items-center">
@@ -17,5 +17,5 @@
             <i class="bx bx-star"></i>
         {% endfor %}
     {% endif %}
-    <span class="font-semibold text-base text-burgundy_red mt-1 ml-1">{{ place.note??0 }}</span>
+    <span class="font-semibold text-base text-burgundy_red mt-1 ml-1">{{ rate }}</span>
 </div>
