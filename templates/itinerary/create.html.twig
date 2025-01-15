@@ -35,9 +35,9 @@
                 {{ form_row(form.description, {label: 'Description', attr: {class: 'rounded-lg shadow-md w-full', placeholder: 'Expliquez brièvement le trajet'}}) }}
             </div>
             {% if Route == 'update' %}
-                <input type="submit" value="Mettre à jour" class="shadow-md m-2 rounded-md bg-green-600 w-72"/>
+                <input type="submit" value="Mettre à jour" class="shadow-md m-2 rounded-md bg-green-600 w-72 cursor-pointer"/>
             {% else %}
-                <input type="submit" value="Crée" class="shadow-md m-2 rounded-md bg-green-600 w-72"/>
+                <input type="submit" value="Crée" class="shadow-md m-2 rounded-md bg-green-600 w-72 cursor-pointer"/>
             {% endif %}
         </div>
         {{ form_end(form) }}
