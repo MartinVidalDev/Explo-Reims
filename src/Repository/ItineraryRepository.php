@@ -35,6 +35,19 @@ class ItineraryRepository extends ServiceEntityRepository
         return $req->getQuery()->getOneOrNullResult();
     }
 
+    public function countPlaceForOne(int $id): int
+    {
+        $req = $this->createQueryBuilder('i')
+            ->Select('Count(p)')
+            ->leftJoin('i.pathOrder', 'po')
+            ->leftJoin('po.place', 'p')
+            ->GroupBy('i.id')
+            ->andWhere('i.id = :id')
+            ->setParameter('id', $id)
+            ->OrderBy('po.position', 'ASC');
+
+        return $req->getQuery()->getOneOrNullResult()[1];
+    }
     //    /**
     //     * @return Itinerary[] Returns an array of Itinerary objects
     //     */
@@ -59,4 +72,5 @@ class ItineraryRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
 }

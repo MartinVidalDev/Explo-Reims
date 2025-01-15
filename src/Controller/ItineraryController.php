@@ -153,6 +153,7 @@ class ItineraryController extends AbstractController
         Request $request,
         EntityManagerInterface $entityManager,
         PlaceRepository $placeRepository,
+        ItineraryRepository $itineraryRepository,
         #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = '',
     ): Response {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
@@ -162,7 +163,10 @@ class ItineraryController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             // $form->getData() holds the submitted values
-
+            if ($itineraryRepository->countPlaceForOne($itinerary->getId())< 2) {
+                $entityManager->remove($itinerary);
+                return $this->redirectToRoute('app_itinerary');
+            }
             $itinerary = $form->getData();
             $entityManager->flush();
             // ... perform some action, such as saving the task to the database
@@ -206,7 +210,7 @@ class ItineraryController extends AbstractController
         $entityManager->persist($pathOrder);
         $entityManager->flush();
 
-        return $this->json(['message' => 'Lieu ajouté à l\'itin\351raire!'], Response::HTTP_OK);
+        return $this->json(['message' => 'Lieu ajouté à l\'itineraire!'], Response::HTTP_OK);
     }
 
     #[Route('/itinerary/remove', name: 'app_itinerary_remove', methods: ['POST'])]
