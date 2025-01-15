@@ -19,7 +19,7 @@ class CategoryController extends AbstractController
         NoteRepository $noteRepository,
         EntityManagerInterface $entityManager): Response
     {
-        $categories = $categoryRepository->findAll();
+        $categories = $categoryRepository->findBy([],['name' => 'ASC']);
         $images = [];
         $ratesCounts = [];
 
