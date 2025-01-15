@@ -35,12 +35,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private array $roles = [];
 
-    /**
-     * @var Collection<int, Itinerary>
-     */
-    #[ORM\OneToMany(targetEntity: Itinerary::class, mappedBy: 'user')]
-    private Collection $Itinerary;
-
     #[ORM\OneToOne(cascade: ['persist', 'remove'])]
     private ?Image $image = null;
 
@@ -62,12 +56,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\ManyToMany(targetEntity: Place::class)]
     private Collection $favoritePlace;
 
+    /**
+     * @var Collection<int, Itinerary>
+     */
+    #[ORM\OneToMany(targetEntity: Itinerary::class, mappedBy: 'user', orphanRemoval: true)]
+    private Collection $itineraries;
+
     public function __construct()
     {
-        $this->Itinerary = new ArrayCollection();
         $this->notes = new ArrayCollection();
         $this->favoriteItinerary = new ArrayCollection();
         $this->favoritePlace = new ArrayCollection();
+        $this->itineraries = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -160,36 +160,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setRoles(array $roles): static
     {
         $this->roles = $roles;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Itinerary>
-     */
-    public function getItinerary(): Collection
-    {
-        return $this->Itinerary;
-    }
-
-    public function addItinerary(Itinerary $Itinerary): static
-    {
-        if (!$this->Itinerary->contains($Itinerary)) {
-            $this->Itinerary->add($Itinerary);
-            $Itinerary->setUser($this);
-        }
-
-        return $this;
-    }
-
-    public function removeItinerary(Itinerary $itinerary): static
-    {
-        if ($this->Itinerary->removeElement($itinerary)) {
-            // set the owning side to null (unless already changed)
-            if ($itinerary->getUser() === $this) {
-                $itinerary->setUser(null);
-            }
-        }
 
         return $this;
     }
@@ -288,5 +258,35 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         // If you store any temporary, sensitive data on the user, clear it here
         // TODO: Implement eraseCredentials() method.
+    }
+
+    /**
+     * @return Collection<int, Itinerary>
+     */
+    public function getItineraries(): Collection
+    {
+        return $this->itineraries;
+    }
+
+    public function addItinerary(Itinerary $itinerary): static
+    {
+        if (!$this->itineraries->contains($itinerary)) {
+            $this->itineraries->add($itinerary);
+            $itinerary->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeItinerary(Itinerary $itinerary): static
+    {
+        if ($this->itineraries->removeElement($itinerary)) {
+            // set the owning side to null (unless already changed)
+            if ($itinerary->getUser() === $this) {
+                $itinerary->setUser(null);
+            }
+        }
+
+        return $this;
     }
 }

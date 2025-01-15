@@ -21,8 +21,8 @@ class ItineraryController extends AbstractController
     #[Route('/itinerary', name: 'app_itinerary')]
     public function index(
         PathRepository $pathRepository,
-        ImageRepository $imageRepository): Response
-    {
+        ImageRepository $imageRepository
+    ): Response {
         // TODO: get the user's itineraries
         $userItineraries = [];
 
@@ -39,21 +39,15 @@ class ItineraryController extends AbstractController
             $time = '';
 
             if ($itineraryTime) {
-                $roundedTime = round($itineraryTime / 15) * 15; // Rounds to the nearest 15-minute interval
-                $hours = floor($roundedTime / 60);
-                $minutes = $roundedTime % 60;
+                $hours = round($itineraryTime);
+                $minutes = $itineraryTime-$hours/100*60;
+                $nbQuinzaine = round($minutes/4);
 
-                // Format the time as HH:MM (str_pad is used to add a leading zero if necessary)
-                $time = $hours.'h'.str_pad($minutes, 2, '0', STR_PAD_LEFT);
+                // Format the time as HH:MM
+                $time = $hours.'h'.(15*$nbQuinzaine);
             }
 
-            // Distance is stored in meters, so we will convert it to kilometers before sending it to the view
-            $itineraryDistance = $itinerary->getDistance();
-            $distance = '';
-
-            if ($itineraryDistance) {
-                $distance = round($itineraryDistance / 1000, 1).' km'; // Convert to kilometers and round to 1 decimal place
-            }
+            $distance = $itinerary->getdistance().' km';
 
             // We will use a default image if the itinerary has no image
             $itineraryImage = $itinerary->getImage();
@@ -93,8 +87,8 @@ class ItineraryController extends AbstractController
 
     #[Route('/itinerary/{id}', name: 'app_itinerary_show', requirements: ['id' => '\d+'])]
     public function show(
-        #[MapEntity(expr: 'repository.find(id)')] ?Itinerary $itinerary = null,
         PathOrderRepository $pathOrderRepository,
+        #[MapEntity(expr: 'repository.find(id)')] ?Itinerary $itinerary = null
     ): Response {
         if (!$itinerary) {
             return $this->redirectToRoute('app_itinerary');
@@ -105,21 +99,15 @@ class ItineraryController extends AbstractController
         $time = '';
 
         if ($itineraryTime) {
-            $roundedTime = round($itineraryTime / 15) * 15; // Rounds to the nearest 15-minute interval
-            $hours = floor($roundedTime / 60);
-            $minutes = $roundedTime % 60;
+            $hours = round($itineraryTime);
+            $minutes = $itineraryTime-$hours/100*60;
+            $nbQuinzaine = round($minutes/4);
 
-            // Format the time as HH:MM (str_pad is used to add a leading zero if necessary)
-            $time = $hours.'h'.str_pad($minutes, 2, '0', STR_PAD_LEFT);
+            // Format the time as HH:MM
+            $time = $hours.'h'.(15*$nbQuinzaine);
         }
 
-        // Distance is stored in meters, so we will convert it to kilometers before sending it to the view
-        $itineraryDistance = $itinerary->getDistance();
-        $distance = '';
-
-        if ($itineraryDistance) {
-            $distance = round($itineraryDistance / 1000, 1).' km'; // Convert to kilometers and round to 1 decimal place
-        }
+        $distance = $itinerary->getdistance().' km';
 
         $itineraryOrder = $pathOrderRepository->findByItineraryId($itinerary->getId());
         $itineraryPlaces = [];

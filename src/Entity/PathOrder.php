@@ -20,7 +20,7 @@ class PathOrder
     #[ORM\JoinColumn(nullable: false)]
     private ?Place $place = null;
 
-    #[ORM\ManyToOne(inversedBy: 'PathOrder')]
+    #[ORM\ManyToOne(inversedBy: 'pathOrder')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Itinerary $itinerary = null;
 
