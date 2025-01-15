@@ -78,7 +78,9 @@
             flex-direction: row;
             margin-left: 20px;
             padding: 20px;
-            transition: margin-left 0.3s ease;
+            transition: margin-left 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+            filter: blur(0);
+            opacity: 1;
         }
 
         .title {
@@ -142,9 +144,8 @@
 
         .profile-container.menu-open {
             margin-left: 250px;
-            transition: margin-left 0.3s ease;
-            display: flex;
-            flex-wrap: wrap;
+            filter: blur(2px);
+            opacity: 0.8;
         }
 
     </style>
