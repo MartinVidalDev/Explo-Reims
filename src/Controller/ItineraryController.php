@@ -21,8 +21,8 @@ class ItineraryController extends AbstractController
     #[Route('/itinerary', name: 'app_itinerary')]
     public function index(
         PathRepository $pathRepository,
-        ImageRepository $imageRepository): Response
-    {
+        ImageRepository $imageRepository
+    ): Response {
         // TODO: get the user's itineraries
         $userItineraries = [];
 
@@ -39,20 +39,12 @@ class ItineraryController extends AbstractController
             $time = '';
 
             if ($itineraryTime) {
-                $roundedTime = round($itineraryTime / 15) * 15; // Rounds to the nearest 15-minute interval
-                $hours = floor($roundedTime / 60);
-                $minutes = $roundedTime % 60;
+                $hours = round($itineraryTime);
+                $minutes = $itineraryTime-$hours/100*60;
+                $nbQuinzaine = round($minutes/4);
 
                 // Format the time as HH:MM (str_pad is used to add a leading zero if necessary)
-                $time = $hours.'h'.str_pad($minutes, 2, '0', STR_PAD_LEFT);
-            }
-
-            // Distance is stored in meters, so we will convert it to kilometers before sending it to the view
-            $itineraryDistance = $itinerary->getDistance();
-            $distance = '';
-
-            if ($itineraryDistance) {
-                $distance = round($itineraryDistance / 1000, 1).' km'; // Convert to kilometers and round to 1 decimal place
+                $time = $hours.'h'.(15*$nbQuinzaine);
             }
 
             // We will use a default image if the itinerary has no image
@@ -77,7 +69,7 @@ class ItineraryController extends AbstractController
                 'name' => $itinerary->getName(),
                 'description' => $itinerary->getDescription(),
                 'time' => $time,
-                'distance' => $distance,
+                'distance' => $itinerary->getDistance(),
                 'note' => $itinerary->getNote(),
                 'image' => $url,
             ];
@@ -93,8 +85,8 @@ class ItineraryController extends AbstractController
 
     #[Route('/itinerary/{id}', name: 'app_itinerary_show', requirements: ['id' => '\d+'])]
     public function show(
-        #[MapEntity(expr: 'repository.find(id)')] ?Itinerary $itinerary = null,
         PathOrderRepository $pathOrderRepository,
+        #[MapEntity(expr: 'repository.find(id)')] ?Itinerary $itinerary = null
     ): Response {
         if (!$itinerary) {
             return $this->redirectToRoute('app_itinerary');
@@ -106,20 +98,13 @@ class ItineraryController extends AbstractController
 
         if ($itineraryTime) {
             $roundedTime = round($itineraryTime / 15) * 15; // Rounds to the nearest 15-minute interval
-            $hours = floor($roundedTime / 60);
-            $minutes = $roundedTime % 60;
+            $hours = round($itineraryTime);
+            $minutes = $itineraryTime-$hours/100*60;
 
             // Format the time as HH:MM (str_pad is used to add a leading zero if necessary)
             $time = $hours.'h'.str_pad($minutes, 2, '0', STR_PAD_LEFT);
         }
 
-        // Distance is stored in meters, so we will convert it to kilometers before sending it to the view
-        $itineraryDistance = $itinerary->getDistance();
-        $distance = '';
-
-        if ($itineraryDistance) {
-            $distance = round($itineraryDistance / 1000, 1).' km'; // Convert to kilometers and round to 1 decimal place
-        }
 
         $itineraryOrder = $pathOrderRepository->findByItineraryId($itinerary->getId());
         $itineraryPlaces = [];
@@ -138,7 +123,7 @@ class ItineraryController extends AbstractController
         return $this->render('itinerary/show.html.twig', [
             'itinerary' => $itinerary,
             'time' => $time,
-            'distance' => $distance,
+            'distance' => $itinerary->getDistance(),
             'places' => $itineraryPlaces,
         ]);
     }
