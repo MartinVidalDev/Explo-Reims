@@ -2,28 +2,26 @@
 {% form_theme form 'tailwind_2_layout.html.twig' %}
 
 {% block title %}
-    {% if Route == 'update' %}
-        Mis a jour d'un itinéraire
-    {% else %}
+    {% if app.flashes('Route') == 'create' %}
         Création d'un itinéraire
+    {% else %}
+        Mis a jour d'un itinéraire
     {% endif %}
 {% endblock %}
 
 {% block research %}
-    {% if Route == 'update' %}
-        <div class = "w-10 relative">
-            <label class="bx bx-search-alt text-3xl pr-2.5 absolute left-0 top-0"></label>
-            <input type="checkbox" id ="menu-cb" class="w-8 h-8 absolute appearance-none left-0 top-0 hover:cursor-pointer">
-            <nav id = "menu-nav" class="z-10 absolute top-10 right-10 origin-top-left">
-                <ul>
-                    <form class="m-2 p-2 bg-white rounded-sm right-0 flex flex-col " action="{{ path('app_update_itinerary', {id: itinerary.id}) }}" method ="GET">
-                        <input class="rounded-sm mb-1" type="search" placeholder="recherche" name="search">
-                        <button class="bg-green-500 rounded-sm" type="submit">recherche</button>
-                    </form>
-                </ul>
-            </nav>
-        </div>
-    {% endif %}
+    <div class = "w-10 relative">
+        <label class="bx bx-search-alt text-3xl pr-2.5 absolute left-0 top-0"></label>
+        <input type="checkbox" id ="menu-cb" class="w-8 h-8 absolute appearance-none left-0 top-0 hover:cursor-pointer">
+        <nav id = "menu-nav" class="z-10 absolute top-10 right-10 origin-top-left">
+            <ul>
+                <form class="m-2 p-2 bg-white rounded-sm right-0 flex flex-col " action="{{ path('app_update_itinerary', {id: itinerary.id}) }}" method ="GET">
+                    <input class="rounded-sm mb-1" type="search" placeholder="recherche" name="search">
+                    <button class="bg-green-500 rounded-sm" type="submit">recherche</button>
+                </form>
+            </ul>
+        </nav>
+    </div>
 {% endblock %}
 
 {% block body %}
@@ -34,32 +32,30 @@
             <div class="w-80 lg:max-w-screen-sm lg:w-full xl:max-w-screen-md">
                 {{ form_row(form.description, {label: 'Description', attr: {class: 'rounded-lg shadow-md w-full', placeholder: 'Expliquez brièvement le trajet'}}) }}
             </div>
-            {% if Route == 'update' %}
-                <input type="submit" value="Mettre à jour" class="shadow-md m-2 rounded-md bg-green-600 w-72 cursor-pointer"/>
-            {% else %}
+            {% if app.flashes('Route') =='create' %}
                 <input type="submit" value="Crée" class="shadow-md m-2 rounded-md bg-green-600 w-72 cursor-pointer"/>
+            {% else %}
+                <input type="submit" value="Mettre à jour" class="shadow-md m-2 rounded-md bg-green-600 w-72 cursor-pointer"/>
             {% endif %}
         </div>
         {{ form_end(form) }}
-        {% if Route == 'update' %}
-            <input type="hidden" id="itinerary-id" value="{{ itinerary.id }}">
-            <div class="justify-around rounded"></div>
-            <div class ="flex flex-col  flex-wrap align-center">
-                <h2 class="text-4xl text-dark_blue font-bold m-3">Ajouter / Supprimer un Lieu</h2>
-                <div id = "places-list" class ="flex flex-row flex-wrap justify-center">
-                    {% set pos = 0 %}
-                        {% for pathOrder in itinerary.pathOrder %}
-                            {% set place = pathOrder.place %}
-                            {% set pos = pos + 1 %}
-                            {{ include('_place.html.twig', {action: '-', place: place, pathOrder: pathOrder, itinerary: itinerary, Route: Route}) }}
-                        {% endfor %}
-                        {% for place in places %}
-                            {{ include('_place.html.twig', {action: '+', place: place, itinerary: itinerary, Route: Route, pos: pos}) }}
-                        {% endfor %}
-                </div>
+        <input type="hidden" id="itinerary-id" value="{{ itinerary.id }}">
+        <div class="justify-around rounded"></div>
+        <div class ="flex flex-col  flex-wrap align-center">
+            <h2 class="text-4xl text-dark_blue font-bold m-3">Ajouter / Supprimer un Lieu</h2>
+            <div id = "places-list" class ="flex flex-row flex-wrap justify-center">
+                {% set pos = 0 %}
+                    {% for pathOrder in itinerary.pathOrder %}
+                        {% set place = pathOrder.place %}
+                        {% set pos = pos + 1 %}
+                        {{ include('_place.html.twig', {action: '-', place: place, pathOrder: pathOrder, itinerary: itinerary, Route: Route}) }}
+                    {% endfor %}
+                    {% for place in places %}
+                        {{ include('_place.html.twig', {action: '+', place: place, itinerary: itinerary, Route: Route, pos: pos}) }}
+                    {% endfor %}
             </div>
-            <script src="{{ asset('js/place.js') }}"></script>
-            <script src="{{ asset('js/update_itinerary.js') }}"></script>
-        {% endif %}
+        </div>
+        <script src="{{ asset('js/place.js') }}"></script>
+        <script src="{{ asset('js/update_itinerary.js') }}"></script>
     </div>
 {% endblock %}

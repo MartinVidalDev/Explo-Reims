@@ -135,31 +135,16 @@ class ItineraryController extends AbstractController
 
     #[Route('/itinerary/create', name: 'app_create_itinerary')]
     public function create(
-        Request $request,
         EntityManagerInterface $entityManager,
-        PlaceRepository $placeRepository,
     ): Response {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         $itinerary = new Itinerary();
         $itinerary->setUser($this->getUser());
-        $form = $this->createForm(ItineraryType::class, $itinerary);
-
-        $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid()) {
-            // $form->getData() holds the submitted values
-
-            $itinerary = $form->getData();
-            $entityManager->persist($itinerary);
-            $entityManager->flush();
-            // ... perform some action, such as saving the task to the database
-
-            return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
-        }
-
-        return $this->render('itinerary/create.html.twig', [
-            'form' => $form,
-            'Route' => 'create',
-        ]);
+        $itinerary->setName('Nouveau itinéraire');
+        $entityManager->persist($itinerary);
+        $entityManager->flush();
+        $this->addFlash('route', 'create');
+        return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
     }
 
     #[Route('/itinerary/update/{id}', name: 'app_update_itinerary')]
