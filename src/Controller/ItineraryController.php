@@ -155,11 +155,9 @@ class ItineraryController extends AbstractController
 
             return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
         }
-        $places = $placeRepository->searchWithImageAndNote('');
 
         return $this->render('itinerary/create.html.twig', [
             'form' => $form,
-            'places' => $places,
             'Route' => 'create',
         ]);
     }
@@ -206,9 +204,13 @@ class ItineraryController extends AbstractController
         if (!$itinerary || !$place) {
             return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
         }
+
         foreach ($itinerary->getPathOrder() as $path) {
             if ($path->getPlace()->getId() === $place->getId()) {
-                return $this->json(['message' => 'Lieu déja dedans'], Response::HTTP_CONFLICT);
+                return $this->json(['message' => 'Lieu déjà dedans'], Response::HTTP_BAD_REQUEST);
+            }
+            if ($path->getPosition() == $pos) {
+                return $this->json(['message' => 'indice déjà utilisée'], Response::HTTP_BAD_REQUEST);
             }
         }
         $pathOrder = new PathOrder();
