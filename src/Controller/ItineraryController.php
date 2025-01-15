@@ -208,9 +208,8 @@ class ItineraryController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             // $form->getData() holds the submitted values
             if ($itineraryRepository->countPlaceForOne($itinerary->getId()) < 2) {
-                $entityManager->remove($itinerary);
-
-                return $this->redirectToRoute('app_itinerary');
+                $this->addFlash('warning', 'Il faut au minimum 2 lieux dans un itinéraire');
+                return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
             }
             $itinerary = $form->getData();
             $distance = 0;
