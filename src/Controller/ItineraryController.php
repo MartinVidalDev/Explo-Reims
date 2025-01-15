@@ -341,4 +341,17 @@ class ItineraryController extends AbstractController
 
         return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
     }
+
+    #[Route('/itinerary/delete', name: 'app_itinerary_delete', methods: ['POST'])]
+    public function deleleteItinerary(Request $request, EntityManagerInterface $entityManager, ItineraryRepository $itineraryRepository): Response
+    {
+        $itinerary = $itineraryRepository->find($request->request->get('itinerary'));
+
+        if ($itinerary) {
+            $entityManager->remove($itinerary);
+            $entityManager->flush();
+            return $this->json(['message' => 'Lieu retiré de l\'itineraire.'], Response::HTTP_OK);
+        }
+        return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
+    }
 }
