@@ -23,8 +23,8 @@
     background-color: rgba(25,25,25,0.5);
     content : "";
     border-radius: 50%;
-    top : 50%;
-    right:  20px;
+    top : 45%;
+    right: 20px;
     cursor : pointer;
     transition : transform 0.5s;
     text-align: center;
