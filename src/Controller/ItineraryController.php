@@ -43,9 +43,11 @@ class ItineraryController extends AbstractController
                 $minutes = $itineraryTime-$hours/100*60;
                 $nbQuinzaine = round($minutes/4);
 
-                // Format the time as HH:MM (str_pad is used to add a leading zero if necessary)
+                // Format the time as HH:MM
                 $time = $hours.'h'.(15*$nbQuinzaine);
             }
+
+            $distance = $itinerary->getdistance().' km';
 
             // We will use a default image if the itinerary has no image
             $itineraryImage = $itinerary->getImage();
@@ -69,7 +71,7 @@ class ItineraryController extends AbstractController
                 'name' => $itinerary->getName(),
                 'description' => $itinerary->getDescription(),
                 'time' => $time,
-                'distance' => $itinerary->getDistance(),
+                'distance' => $distance,
                 'note' => $itinerary->getNote(),
                 'image' => $url,
             ];
@@ -97,14 +99,15 @@ class ItineraryController extends AbstractController
         $time = '';
 
         if ($itineraryTime) {
-            $roundedTime = round($itineraryTime / 15) * 15; // Rounds to the nearest 15-minute interval
             $hours = round($itineraryTime);
             $minutes = $itineraryTime-$hours/100*60;
+            $nbQuinzaine = round($minutes/4);
 
-            // Format the time as HH:MM (str_pad is used to add a leading zero if necessary)
-            $time = $hours.'h'.str_pad($minutes, 2, '0', STR_PAD_LEFT);
+            // Format the time as HH:MM
+            $time = $hours.'h'.(15*$nbQuinzaine);
         }
 
+        $distance = $itinerary->getdistance().' km';
 
         $itineraryOrder = $pathOrderRepository->findByItineraryId($itinerary->getId());
         $itineraryPlaces = [];
@@ -123,7 +126,7 @@ class ItineraryController extends AbstractController
         return $this->render('itinerary/show.html.twig', [
             'itinerary' => $itinerary,
             'time' => $time,
-            'distance' => $itinerary->getDistance(),
+            'distance' => $distance,
             'places' => $itineraryPlaces,
         ]);
     }

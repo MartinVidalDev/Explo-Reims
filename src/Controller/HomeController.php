@@ -122,8 +122,8 @@ class HomeController extends AbstractController
                     $pi80 = M_PI / 180;
                     $lat1 = $latPre * $pi80;
                     $lng1 = $lngPre * $pi80;
-                    $lat2 = $place->getLatitude()* $pi80;
-                    $lng2 = $place->getLongitude()* $pi80;
+                    $lat2 = $place->getLatitude() * $pi80;
+                    $lng2 = $place->getLongitude() * $pi80;
 
                     $r = 6372.797; // rayon moyen de la Terre en km
                     $dlat = $lat2 - $lat1;
@@ -133,18 +133,18 @@ class HomeController extends AbstractController
                     $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
                     $km = $r * $c;
 
-                    $distance += round($km, 2) * 1.2;
+                    $distance += $km * 1.2;
                 }
                 $latPre = $place->getLatitude();
                 $lngPre = $place->getLongitude();
             }
             if ($nbNote > 0) {
-                $itinerary->setNote(round($total / $nbNote, 1));
+                $itinerary->setNote(round($total / $nbNote, 2));
             } else {
                 $itinerary->setNote(0);
             }
             $itinerary->setTime($time);
-            $itinerary->setDistance($distance);
+            $itinerary->setDistance(round($distance, 2));
             $manager->flush();
         }
         $manager->flush();
