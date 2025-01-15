@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Entity\Itinerary;
+use App\Entity\Place;
 use App\Repository\ImageRepository;
 use App\Repository\NoteRepository;
 use App\Repository\PlaceRepository;
@@ -15,12 +17,13 @@ use Symfony\Component\Routing\Attribute\Route;
 class HomeController extends AbstractController
 {
     #[Route('/home', name: 'app_home')]
-    public function index(PlaceRepository $placeRepository,
+    public function index(
+        PlaceRepository $placeRepository,
         NoteRepository $noteRepository,
         ImageRepository $imageRepository,
         EntityManagerInterface $entityManager,
-        Request $request): Response
-    {
+        Request $request
+    ): Response {
         // Because it is only our selection, I decided to choose the first 3 places, but the choice isn't important
         $selectionPlaces = $placeRepository->findBy(['id' => [1, 2, 3]]);
         // This array will contain the number of ratings for each place
@@ -84,6 +87,67 @@ class HomeController extends AbstractController
     #[Route('/', name: 'app_redirect_home')]
     public function redirectToHome(): RedirectResponse
     {
+        return $this->redirectToRoute('app_home');
+    }
+
+    #[Route('/calculer', name: 'app_calculer')]
+    public function calculate(EntityManagerInterface $manager): Response
+    {
+        $places = $manager->getRepository(Place::class)->findAll();
+        foreach ($places as $place) {
+            $total = 0;
+            $nbNote = 0;
+            foreach ($place->getNotes() as $note) {
+                ++$nbNote;
+                $total += $note->getNote();
+            }
+            $place->setNote($total / $nbNote);
+            $manager->flush();
+        }
+
+        $itinerarys = $manager->getRepository(Itinerary::class)->findAll();
+        foreach ($itinerarys as $itinerary) {
+            $distance = 0;
+            $latPre = 0;//lgntude du lieux d'avant
+            $lngPre = 0;//lattitude du lieux d'avant
+            $time = 0;
+            $total = 0;
+            $nbNote = 0;
+            foreach ($itinerary->getPathOrder() as $pathOrder) {
+                $place = $pathOrder->getPlace();
+                $time += $place->getVisitTime();
+                $nbNote += 1;
+                $total += $place->getNote();
+                if ($latPre != 0 && $lngPre != 0) {
+                    $pi80 = M_PI / 180;
+                    $lat1 = $latPre * $pi80;
+                    $lng1 = $lngPre * $pi80;
+                    $lat2 = $place->getLatitude()* $pi80;
+                    $lng2 = $place->getLongitude()* $pi80;
+
+                    $r = 6372.797; // rayon moyen de la Terre en km
+                    $dlat = $lat2 - $lat1;
+                    $dlng = $lng2 - $lng1;
+                    $a = sin($dlat / 2) * sin($dlat / 2) + cos($lat1) * cos($lat2)
+                        * sin($dlng / 2) * sin($dlng / 2);
+                    $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+                    $km = $r * $c;
+
+                    $distance += round($km, 2) * 1.2;
+                }
+                $latPre = $place->getLatitude();
+                $lngPre = $place->getLongitude();
+            }
+            if ($nbNote > 0) {
+                $itinerary->setNote(round($total / $nbNote, 1));
+            } else {
+                $itinerary->setNote(0);
+            }
+            $itinerary->setTime($time);
+            $itinerary->setDistance($distance);
+            $manager->flush();
+        }
+        $manager->flush();
         return $this->redirectToRoute('app_home');
     }
 }
