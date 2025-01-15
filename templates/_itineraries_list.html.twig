@@ -1,10 +1,11 @@
 <div class="flex gap-6 lg:gap-10 pb-2 pt-2 w-full overflow-x-auto scrollbar scrollbar-thumb-dark_gold scrollbar-track-transparent">
     {% for itinerary in itineraries %}
-        <a href="itinerary/{{ itinerary.id }}">
+        <a href="itinerary/{{ itinerary.id }} relative">
             <div class="flex flex-col font-montserrat font-semibold w-48 sm:w-96 shrink-0 tracking-tight
                     bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]
                     transition-transform transform hover:translate-y-[-5px] duration-300
                     ease-in-out hover:shadow-[0px_6px_10px_rgba(0,0,0,0.3)]">
+
                 <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 sm:h-40 object-cover" src="{{ asset(itinerary.image) }}" alt="placeholder"/>
                 <div class="px-2 pb-2 flex-col">
                     <p class="text-dark_blue text-lg">{{ itinerary.name }}</p>
@@ -15,6 +16,9 @@
                     <p class="w-fit text-dark_gold ml-auto hover:text-amber-400 transition-transform duration-300 mt-6">En savoir plus</p>
                 </div>
             </div>
+            {% if user??false and user == 'user' %}
+                <a class="absolute right-0 top-0 p-3 bg-green-500 bx bx-edit-alt"></a>
+            {% endif %}
         </a>
     {% endfor %}
 </div>
