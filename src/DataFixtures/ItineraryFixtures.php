@@ -13,7 +13,7 @@ class ItineraryFixtures extends Fixture implements DependentFixtureInterface
     public function load(ObjectManager $manager): void
     {
         ItineraryFactory::createMany(10, function () {
-            return ['user'=> UserFactory::random()];
+            return ['user' => UserFactory::random()];
         });
     }
 

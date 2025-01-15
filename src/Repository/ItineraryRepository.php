@@ -72,5 +72,4 @@ class ItineraryRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
-
 }

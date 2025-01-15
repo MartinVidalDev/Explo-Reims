@@ -2,7 +2,6 @@
 
 namespace App\DataFixtures;
 
-use App\Entity\Place;
 use App\Factory\NoteFactory;
 use App\Factory\PlaceFactory;
 use App\Factory\UserFactory;

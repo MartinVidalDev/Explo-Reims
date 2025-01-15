@@ -4,7 +4,7 @@
                 bg-almond_pastel rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)]
                 transition-transform transform hover:translate-y-[-5px] duration-300
                 ease-in-out hover:shadow-[0px_6px_10px_rgba(0,0,0,0.3)]">
-                <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="{{ path('app_imageById', {'id': place[0].id}) }}" alt="placeholder"/>
+                <img class="rounded-t-2xl shadow-md mb-2 w-full h-32 object-cover" src="{{ path('app_imageById', {id: place[0].id}) }}" alt="placeholder"/>
                 <div class="px-2 pb-2">
                     <p class="text-dark_blue text-base">{{ place[0].name }}</p>
                     {% set rate = place[0].note %}
@@ -28,7 +28,7 @@
                                 {% endfor %}
                             {% endif %}
                         {% endif %}
-{#                        <span class="ml-1 block">{{ place[0].note }} ({{ rates_counts[place[0].id] }})</span>#}
+{# <span class="ml-1 block">{{ place[0].note }} ({{ rates_counts[place[0].id] }})</span> #}
                     </div>
                     <p class="w-fit text-dark_gold ml-auto hover:text-amber-400 transition-transform duration-300">En savoir plus</p>
                 </div>
