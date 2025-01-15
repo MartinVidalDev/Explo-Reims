@@ -2,10 +2,15 @@
 
 namespace App\Controller;
 
+use App\Form\ChangePasswordType;
 use App\Repository\UserRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 class UserController extends AbstractController
 {
@@ -16,9 +21,49 @@ class UserController extends AbstractController
         if (!$user) {
             throw $this->createNotFoundException('Utilisateur introuvable.');
         }
+
         return $this->render('user/index.html.twig', [
             'user' => $user,
             'favoritePlaces' => $user->getFavoritePlace(),
+        ]);
+    }
+
+    #[Route('/user/change-password', name: 'app_user_change_password')]
+    public function changePassword(
+        Request $request,
+        UserPasswordHasherInterface $passwordHasher,
+        EntityManagerInterface $entityManager,
+    ): Response {
+        $user = $this->getUser();
+
+        if (!$user) {
+            throw new AccessDeniedException('Vous devez être connecté pour accéder à cette page.');
+        }
+
+        $form = $this->createForm(ChangePasswordType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $oldPassword = $form->get('oldPassword')->getData();
+            if (!$passwordHasher->isPasswordValid($user, $oldPassword)) {
+                $this->addFlash('error', 'Votre ancien mot de passe est incorrect.');
+
+                return $this->redirectToRoute('user_change_password');
+            }
+
+            $newPassword = $form->get('newPassword')->getData();
+            $hashedPassword = $passwordHasher->hashPassword($user, $newPassword);
+            $user->setPassword($hashedPassword);
+
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Votre mot de passe a été modifié avec succès.');
+
+            return $this->redirectToRoute('user_profile');
+        }
+
+        return $this->render('user/change_password.html.twig', [
+            'form' => $form->createView(),
         ]);
     }
 }
