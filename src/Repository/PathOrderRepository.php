@@ -26,18 +26,6 @@ class PathOrderRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function findByItineraryAndPlaceId(int $itineraryId, int $placeId): ?PathOrder
-    {
-        return $this->createQueryBuilder('po')
-            ->where('po.itinerary = :itineraryId')
-            ->andWhere('po.place = :placeId')
-            ->setParameter('itineraryId', $itineraryId)
-            ->setParameter('placeId', $placeId)
-            ->orderBy('po.position', 'ASC')
-            ->getQuery()
-            ->getOneOrNullResult();
-    }
-
     //    /**
     //     * @return PathOrder[] Returns an array of PathOrder objects
     //     */

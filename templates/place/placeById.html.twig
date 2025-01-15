@@ -35,10 +35,10 @@
             <div id="caroussel" class="bg-gray-800 lg:bg-transparent lg:w-1/2 lg:m-2 lg-h-fit lg:shadow-carousel-shadow">
                 {% if place.images is not empty %}
                         {% for image in place.images %}
-                            <img src="{{ path('app_imageById',{id: image.id}) }}" alt="image">
+                            <img src="{{ path('app_imageById', {id: image.id}) }}" alt="image">
                         {% endfor %}
                 {% else %}
-                    <img src="{{ asset('/images/default.jpg')}}" alt="image">
+                    <img src="{{ asset('/images/default.jpg') }}" alt="image">
                 {% endif %}
             </div>
             <div class="bg-light_pastel lg:bg-transparent p-4 mb-8 lg:mb-0 lg:h-full flex flex-col shadow-header_admin lg:shadow-none lg:w-1/2">
@@ -57,7 +57,7 @@
                     {% for timetable in place.timetable %}
                             <p class="font-semibold text-sm">{{ timetable.day }}</p>
                             <p class="font-semibold text-sm">
-                                {{ '%02d'|format(timetable.opening|round(0, 'floor'))}}h{{ '%02d'|format(((timetable.opening-timetable.opening|round(0, 'floor'))/100*6000)|round(0,'floor')) }}-{{ '%02d'|format(timetable.closing|round(0, 'floor'))}}h{{ '%02d'|format(((timetable.closing-timetable.closing|round(0, 'floor'))/100*6000)|round(0,'floor')) }}
+                                {{ '%02d'|format(timetable.opening|round(0, 'floor')) }}h{{ '%02d'|format(((timetable.opening - timetable.opening|round(0, 'floor')) / 100 * 6000)|round(0, 'floor')) }}-{{ '%02d'|format(timetable.closing|round(0, 'floor')) }}h{{ '%02d'|format(((timetable.closing - timetable.closing|round(0, 'floor')) / 100 * 6000)|round(0, 'floor')) }}
                     {% endfor %}
                     </div>
                     {% if place.timetable is empty %}
@@ -79,7 +79,7 @@
                     </div>
                     <div class="mb-2 w-fit">
                         <div class="flex items-center gap-2"><i class='bx bxs-time text-2xl' ></i><p class="font-semibold text-sm">Durée :</p></div>
-                        <p class="font-medium text-sm ml-3 w-fit">{{ '%02d'|format(place.visitTime|round(0, 'floor')) }}h{{ '%02d'|format(((place.visitTime-place.visitTime|round(0, 'floor'))/100*6000)|round(0,'floor')) }}</p>
+                        <p class="font-medium text-sm ml-3 w-fit">{{ '%02d'|format(place.visitTime|round(0, 'floor')) }}h{{ '%02d'|format(((place.visitTime - place.visitTime|round(0, 'floor')) / 100 * 6000)|round(0, 'floor')) }}</p>
                     </div>
                     <div class="mb-2 w-fit">
                         <div class="flex items-center gap-2"><i class='bx bxs-map-pin text-2xl' ></i><p class="font-semibold text-sm">Adresse :</p></div>
@@ -97,7 +97,7 @@
             </section>
             <div id="place-coords" data-latitude="{{ place.latitude }}" data-longitude="{{ place.longitude }}" data-category="{{ place.category.name }}"></div>
             <div class="place-map-container shadow-itinerary-map-shadow rounded mx-4 max-w-screen-lg h-40 md:h-64 lg:h-96 lg:flex-1 lg:flex-shrink-0">
-                <a href="{{ path('app_map', { 'latitude': place.latitude, 'longitude': place.longitude }) }}">
+                <a href="{{ path('app_map', {latitude: place.latitude, longitude: place.longitude}) }}">
                     <div id="map" class="h-40 md:h-64 z-10 map-hover lg:h-96"></div>
                 </a>
             </div>

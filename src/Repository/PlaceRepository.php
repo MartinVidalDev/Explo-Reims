@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Place;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query\Expr;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -76,14 +77,11 @@ class PlaceRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function searchWithImageAndNote(string $text): array
+    public function searchPlaceWithCatg(string $text): array
     {
         $res = $this->createQueryBuilder('p')
-            ->Select('p', 'c as category', 'i.id as images', 'AVG(n.note) as note')
-            ->LeftJoin('p.images', 'i')
-            ->LeftJoin('p.notes', 'n')
-            ->leftJoin('p.category', 'c')
-            ->GroupBy('p.id');
+            ->Select('p', 'c as category')
+            ->Join('p.category', 'c');
         if (!empty($text)) {
             $res->andWhere('(p.name LIKE :val)')
                 ->setParameter('val', '%'.$text.'%');
@@ -91,6 +89,25 @@ class PlaceRepository extends ServiceEntityRepository
 
         return $res->orderBy('p.name', 'ASC')
             ->getQuery()
+            ->execute();
+    }
+
+    public function searchWithoutOneItinerary(string $text, int $id, int $nbResult = 10): array
+    {
+        $res = $this->createQueryBuilder('p')
+            ->addSelect('p', 'c as category')
+            ->Join('p.category', 'c')
+            ->leftJoin('p.pathOrder', 'po', Expr\Join::WITH, ':id = po.itinerary')
+            ->setParameter('id', $id)
+            ->andWhere('po is null')
+            ->setMaxResults($nbResult)
+        ;
+        if (!empty($text)) {
+            $res->andWhere('(p.name LIKE :val)')
+                ->setParameter('val', '%'.$text.'%');
+        }
+
+        return $res->getQuery()
             ->execute();
     }
 

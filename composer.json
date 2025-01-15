@@ -107,10 +107,10 @@
             "php-cs-fixer fix --dry-run"
         ],
         "fix:twigcs" : [
-            "twig-cs-fixer lint"
+            "twig-cs-fixer lint --fix"
         ],
         "test:twigcs" : [
-            "twig-cs-fixer lint --fix"
+            "twig-cs-fixer lint"
         ],
         "test:codeception" : [
             "php vendor/bin/codecept clean",

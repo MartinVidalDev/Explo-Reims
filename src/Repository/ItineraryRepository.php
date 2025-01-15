@@ -9,13 +9,45 @@ use Doctrine\Persistence\ManagerRegistry;
 /**
  * @extends ServiceEntityRepository<Itinerary>
  */
-class PathRepository extends ServiceEntityRepository
+class ItineraryRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Itinerary::class);
     }
 
+    /**
+     * @return Itinerary|null
+     *
+     * get
+     */
+    public function findWithPlace(int $id): ?Itinerary
+    {
+        $req = $this->createQueryBuilder('i')
+            ->Select('i,po as pathOrder,p as place,c as category')
+            ->leftJoin('i.pathOrder', 'po')
+            ->leftJoin('po.place', 'p')
+            ->leftJoin('p.category', 'c')
+            ->andWhere('i.id = :id')
+            ->setParameter('id', $id)
+            ->OrderBy('po.position', 'ASC');
+
+        return $req->getQuery()->getOneOrNullResult();
+    }
+
+    public function countPlaceForOne(int $id): int
+    {
+        $req = $this->createQueryBuilder('i')
+            ->Select('Count(p)')
+            ->leftJoin('i.pathOrder', 'po')
+            ->leftJoin('po.place', 'p')
+            ->GroupBy('i.id')
+            ->andWhere('i.id = :id')
+            ->setParameter('id', $id)
+            ->OrderBy('po.position', 'ASC');
+
+        return $req->getQuery()->getOneOrNullResult()[1];
+    }
     //    /**
     //     * @return Itinerary[] Returns an array of Itinerary objects
     //     */

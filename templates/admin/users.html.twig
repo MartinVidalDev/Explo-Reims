@@ -23,7 +23,7 @@
 
                         {% if user.image is not null %}
                             <div class="">
-                                <img src="{{ path('app_imageById', {'id': user.image.id}) }}" alt="Image" class="w-full max-w-[64px] max-h-[64px] h-auto rounded-full">
+                                <img src="{{ path('app_imageById', {id: user.image.id}) }}" alt="Image" class="w-full max-w-[64px] max-h-[64px] h-auto rounded-full">
                             </div>
                         {% endif %}
                     </div>

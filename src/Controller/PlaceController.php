@@ -17,7 +17,7 @@ class PlaceController extends AbstractController
         PlaceRepository $p,
         #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = '',
     ): Response {
-        $places = $p->searchWithImageAndNote($search);
+        $places = $p->searchPlaceWithCatg($search);
 
         return $this->render('place/index.html.twig', [
             'places' => $places,

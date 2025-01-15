@@ -2,7 +2,6 @@
 
 namespace App\DataFixtures;
 
-use App\Entity\Itinerary;
 use App\Factory\ItineraryFactory;
 use App\Factory\PathOrderFactory;
 use App\Factory\PlaceFactory;

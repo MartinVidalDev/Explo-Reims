@@ -12,9 +12,11 @@
                 <div class="flex-1 border-t-4 border-dark_gold"></div>
             </div>
             {% if user_itineraries %}
-                <span class="font-montserrat text-dark_blue italic font-medium">Des parcours.</span>
-            {% else %}
+                {{ include('_itineraries_list.html.twig', {itineraries: user_itineraries, user: 'user'}) }}
+            {% elseif logon %}
                 <span class="font-montserrat text-dark_blue italic font-medium">Vous n'avez pas de parcours.</span>
+            {% else %}
+                <span class="font-montserrat text-dark_blue italic font-medium">Vous n'êtes pas connecter.</span>
             {% endif %}
         </section>
         <section class="flex flex-col">
