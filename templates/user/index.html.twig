@@ -9,7 +9,12 @@
             margin: 0;
             padding: 0;
             overflow-x: hidden;
+            background-image: url('{{ asset('images/landing_page_bg.png') }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
+
 
         .burger-menu {
             position: fixed;
@@ -76,7 +81,8 @@
             transition: margin-left 0.3s ease;
         }
 
-        h1 {
+        .title {
+            color: white;
             text-align: center;
             font-weight: bold;
             font-size: 32px;
@@ -148,11 +154,11 @@
         <a href="{{ path('app_home') }}">Accueil</a>
         <a href="{{ path('app_place') }}">Lieux</a>
         <a href="{{ path('app_itinerary') }}">Parcours</a>
-        <a href="#">Se déconnecter</a>
+        <a href="{{ path('app_logout') }}">Se déconnecter</a>
     </div>
 
     <div class="profile-container" id="profile-container">
-        <h1>Profile Utilisateur</h1>
+        <h1 class="title">Profile Utilisateur</h1>
 
         <div class="profile-picture">
             <img src="{{ asset('images/default.jpg') }}" alt="Profile Picture">
