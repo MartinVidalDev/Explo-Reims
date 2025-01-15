@@ -183,7 +183,7 @@ class ItineraryController extends AbstractController
         $itinerary->setName('Nouveau itinéraire');
         $entityManager->persist($itinerary);
         $entityManager->flush();
-        $this->addFlash('route', 'create');
+        $this->addFlash('notice', 'create');
 
         return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
     }
@@ -230,7 +230,6 @@ class ItineraryController extends AbstractController
                     $lng1 = $lngPre * $pi80;
                     $lat2 = $place->getLatitude() * $pi80;
                     $lng2 = $place->getLongitude() * $pi80;
-
                     $dlat = $lat2 - $lat1;
                     $dlng = $lng2 - $lng1;
                     $a = sin($dlat / 2) * sin($dlat / 2) + cos($lat1) * cos($lat2)

@@ -2,7 +2,10 @@
 {% form_theme form 'tailwind_2_layout.html.twig' %}
 
 {% block title %}
-    {% if app.flashes('Route') == 'create' %}
+    {% for warning in app.session.flashbag.peek('notice') %}
+        {% set Route = warning %}
+    {% endfor %}
+    {% if Route == 'create' %}
         Création d'un itinéraire
     {% else %}
         Mis a jour d'un itinéraire
@@ -26,13 +29,16 @@
 
 {% block body %}
     <div class ="sm:max-w-screen-sm lg:max-w-screen-lg m-auto bottom-20">
+        {% for warning in app.flashes('notice') %}
+            {% set Route = warning %}
+        {% endfor %}
         {{ form_start(form) }}
         <div class = "flex flex-col items-center justify-center">
             {{ form_row(form.name, {label: 'Nom de l\'itinéraire', attr: {class: 'rounded-lg shadow-md', placeholder: 'Kayoux'}}) }}
             <div class="w-80 lg:max-w-screen-sm lg:w-full xl:max-w-screen-md">
                 {{ form_row(form.description, {label: 'Description', attr: {class: 'rounded-lg shadow-md w-full', placeholder: 'Expliquez brièvement le trajet'}}) }}
             </div>
-            {% if app.flashes('Route') == 'create' %}
+            {% if Route == 'create' %}
                 <input type="submit" value="Crée" class="shadow-md m-2 rounded-md bg-green-600 w-72 cursor-pointer"/>
             {% else %}
                 <input type="submit" value="Mettre à jour" class="shadow-md m-2 rounded-md bg-green-600 w-72 cursor-pointer"/>
