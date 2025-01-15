@@ -92,7 +92,7 @@ class PlaceRepository extends ServiceEntityRepository
             ->execute();
     }
 
-    public function searchWithoutOneItinerary(string $text, int $id): array
+    public function searchWithoutOneItinerary(string $text, int $id, int $nbResult = 10): array
     {
         $res = $this->createQueryBuilder('p')
             ->addSelect('p', 'c as category')
@@ -100,6 +100,7 @@ class PlaceRepository extends ServiceEntityRepository
             ->leftJoin('p.pathOrder', 'po', Expr\Join::WITH, ':id = po.itinerary')
             ->setParameter('id', $id)
             ->andWhere('po is null')
+            ->setMaxResults($nbResult)
         ;
         if (!empty($text)) {
             $res->andWhere('(p.name LIKE :val)')
