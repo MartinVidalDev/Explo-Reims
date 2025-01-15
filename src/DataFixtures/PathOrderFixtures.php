@@ -15,7 +15,7 @@ class PathOrderFixtures extends Fixture implements DependentFixtureInterface
     public function load(ObjectManager $manager): void
     {
         // Parcours 1 avec 5 lieux
-        for ($i = 1; $i < 3; ++$i) {
+        for ($i = 1; $i < 4; ++$i) {
             $itinerary = ItineraryFactory::findOrCreate(['id' => $i]);
             for ($j = 1; $j <= 5; ++$j) {
                 $place = PlaceFactory::findOrCreate(['id' => $j]);
@@ -28,7 +28,7 @@ class PathOrderFixtures extends Fixture implements DependentFixtureInterface
         }
 
         // Parcours 2 avec 3 lieux
-        for ($i = 3; $i < 6; ++$i) {
+        for ($i = 4; $i < 8; ++$i) {
             $itinerary = ItineraryFactory::findOrCreate(['id' => $i]);
             for ($j = 6; $j < 9; ++$j) {
                 $place = PlaceFactory::findOrCreate(['id' => $j]);
@@ -39,19 +39,6 @@ class PathOrderFixtures extends Fixture implements DependentFixtureInterface
                 ]);
             }
         }
-
-        // Parcours 3 avec 1 lieu
-        for ($i = 6; $i < 9; ++$i) {
-            $itinerary = ItineraryFactory::findOrCreate(['id' => $i]);
-
-            $place = PlaceFactory::findOrCreate(['id' => $i]);
-            PathOrderFactory::createOne([
-                'itinerary' => $itinerary,
-                'place' => $place,
-                'position' => 1,
-            ]);
-        }
-
     }
 
     public function getDependencies(): array
