@@ -25,11 +25,8 @@ class ItineraryController extends AbstractController
         ItineraryRepository $itineraryRepository,
         ImageRepository $imageRepository
     ): Response {
-        // TODO: get the user's itineraries
-        $userItineraries = [];
-
+        $userItineraries= $itineraryRepository->findBy(['user' => $this->getUser()]);
         // A selection of itineraries we recommend
-
         // Get the itineraries with the ids 1, 2, 3, 4 and 5 from the database
         $getRecommendedItineraries = $itineraryRepository->findBy(['id' => [1, 2, 3, 4, 5]]);
         $recommendedItineraries = [];
@@ -168,6 +165,43 @@ class ItineraryController extends AbstractController
                 return $this->redirectToRoute('app_itinerary');
             }
             $itinerary = $form->getData();
+            $distance = 0;
+            $latPre = 0;//lgntude du lieux d'avant
+            $lngPre = 0;//lattitude du lieux d'avant
+            $time = 0;
+            $total = 0;
+            $nbNote = 0;
+            foreach ($itinerary->getPathOrder() as $pathOrder) {
+                $place = $pathOrder->getPlace();
+                $time += $place->getVisitTime();
+                $nbNote += 1;
+                $total += $place->getNote();
+                if ($latPre != 0 && $lngPre != 0) {
+                    $pi80 = M_PI / 180;
+                    $lat1 = $latPre * $pi80;
+                    $lng1 = $lngPre * $pi80;
+                    $lat2 = $place->getLatitude() * $pi80;
+                    $lng2 = $place->getLongitude() * $pi80;
+
+                    $dlat = $lat2 - $lat1;
+                    $dlng = $lng2 - $lng1;
+                    $a = sin($dlat / 2) * sin($dlat / 2) + cos($lat1) * cos($lat2)
+                        * sin($dlng / 2) * sin($dlng / 2);
+                    $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+                    $km = 6372.797 * $c;// rayon moyen de la Terre en km
+
+                    $distance += $km * 1.2;
+                }
+                $latPre = $place->getLatitude();
+                $lngPre = $place->getLongitude();
+            }
+            if ($nbNote > 0) {
+                $itinerary->setNote(round($total / $nbNote, 2));
+            } else {
+                $itinerary->setNote(0);
+            }
+            $itinerary->setTime($time);
+            $itinerary->setDistance(round($distance, 2));
             $entityManager->flush();
             // ... perform some action, such as saving the task to the database
 
