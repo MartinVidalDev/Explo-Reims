@@ -63,6 +63,7 @@ class UserType extends AbstractType
                 'multiple' => true,
                 'expanded' => false,
                 'label' => 'Itinéraires favoris',
+                'required' => false,
             ])
             ->add('favoritePlace', EntityType::class, [
                 'class' => Place::class,
@@ -70,6 +71,7 @@ class UserType extends AbstractType
                 'multiple' => true,
                 'expanded' => false,
                 'label' => 'Lieux favoris',
+                'required' => false,
             ]);
     }
 
