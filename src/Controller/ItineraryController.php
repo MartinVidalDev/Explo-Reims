@@ -21,52 +21,58 @@ class ItineraryController extends AbstractController
     #[Route('/itinerary', name: 'app_itinerary')]
     public function index(
         ItineraryRepository $itineraryRepository,
+        EntityManagerInterface $entityManager,
     ): Response {
         $getuserItineraries = $itineraryRepository->findBy(['user' => $this->getUser()]);
         $userItineraries = [];
         foreach ($getuserItineraries as $itinerary) {
             // The duration of an itinerary is stored in minutes, so we will convert it to HH:MM format
             // before sending it to the view
-            $itineraryTime = $itinerary->getTime();
-            $time = '';
+            if ($itineraryRepository->countPlaceForOne($itinerary->getId()) < 2) {
+                $entityManager->remove($itinerary);
+                $entityManager->flush();
+            } else {
+                $itineraryTime = $itinerary->getTime();
+                $time = '';
 
-            if ($itineraryTime) {
-                $hours = round($itineraryTime);
-                $minutes = $itineraryTime - $hours / 100 * 60;
-                $nbQuinzaine = round($minutes / 4);
+                if ($itineraryTime) {
+                    $hours = round($itineraryTime);
+                    $minutes = $itineraryTime - $hours / 100 * 60;
+                    $nbQuinzaine = round($minutes / 4);
 
-                // Format the time as HH:MM
-                $time = $hours.'h'.(15 * $nbQuinzaine);
-            }
-
-            $distance = $itinerary->getdistance().' km';
-
-            // We will use a default image if the itinerary has no image
-            $itineraryImage = $itinerary->getImage();
-            $url = '/images/default.jpg';
-
-            if (!empty($itineraryImage)) {
-                // Get the BLOB field of the image
-                $imageData = $itineraryImage->getImage();
-
-                // If this is a stream, we have to read the content
-                if (is_resource($imageData)) {
-                    $imageData = stream_get_contents($imageData);
+                    // Format the time as HH:MM
+                    $time = $hours.'h'.(15 * $nbQuinzaine);
                 }
 
-                // Then we convert the string in base64 and save the source in the array that will be sent to the view
-                $url = 'data:image/jpeg;base64,'.base64_encode($imageData);
-            }
+                $distance = $itinerary->getdistance().' km';
 
-            $userItineraries[] = [
-                'id' => $itinerary->getId(),
-                'name' => $itinerary->getName(),
-                'description' => $itinerary->getDescription(),
-                'time' => $time,
-                'distance' => $distance,
-                'note' => $itinerary->getNote(),
-                'image' => $url,
-            ];
+                // We will use a default image if the itinerary has no image
+                $itineraryImage = $itinerary->getImage();
+                $url = '/images/default.jpg';
+
+                if (!empty($itineraryImage)) {
+                    // Get the BLOB field of the image
+                    $imageData = $itineraryImage->getImage();
+
+                    // If this is a stream, we have to read the content
+                    if (is_resource($imageData)) {
+                        $imageData = stream_get_contents($imageData);
+                    }
+
+                    // Then we convert the string in base64 and save the source in the array that will be sent to the view
+                    $url = 'data:image/jpeg;base64,'.base64_encode($imageData);
+                }
+
+                $userItineraries[] = [
+                    'id' => $itinerary->getId(),
+                    'name' => $itinerary->getName(),
+                    'description' => $itinerary->getDescription(),
+                    'time' => $time,
+                    'distance' => $distance,
+                    'note' => $itinerary->getNote(),
+                    'image' => $url,
+                ];
+            }
         }
         // A selection of itineraries we recommend
         // Get the itineraries with the ids 1, 2, 3, 4 and 5 from the database
