@@ -4,9 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Itinerary;
 use App\Entity\PathOrder;
-use App\Entity\Place;
 use App\Form\ItineraryType;
-use App\Repository\ImageRepository;
 use App\Repository\ItineraryRepository;
 use App\Repository\PathOrderRepository;
 use App\Repository\PlaceRepository;
@@ -23,9 +21,53 @@ class ItineraryController extends AbstractController
     #[Route('/itinerary', name: 'app_itinerary')]
     public function index(
         ItineraryRepository $itineraryRepository,
-        ImageRepository $imageRepository
     ): Response {
-        $userItineraries= $itineraryRepository->findBy(['user' => $this->getUser()]);
+        $getuserItineraries = $itineraryRepository->findBy(['user' => $this->getUser()]);
+        $userItineraries = [];
+        foreach ($getuserItineraries as $itinerary) {
+            // The duration of an itinerary is stored in minutes, so we will convert it to HH:MM format
+            // before sending it to the view
+            $itineraryTime = $itinerary->getTime();
+            $time = '';
+
+            if ($itineraryTime) {
+                $hours = round($itineraryTime);
+                $minutes = $itineraryTime - $hours / 100 * 60;
+                $nbQuinzaine = round($minutes / 4);
+
+                // Format the time as HH:MM
+                $time = $hours.'h'.(15 * $nbQuinzaine);
+            }
+
+            $distance = $itinerary->getdistance().' km';
+
+            // We will use a default image if the itinerary has no image
+            $itineraryImage = $itinerary->getImage();
+            $url = '/images/default.jpg';
+
+            if (!empty($itineraryImage)) {
+                // Get the BLOB field of the image
+                $imageData = $itineraryImage->getImage();
+
+                // If this is a stream, we have to read the content
+                if (is_resource($imageData)) {
+                    $imageData = stream_get_contents($imageData);
+                }
+
+                // Then we convert the string in base64 and save the source in the array that will be sent to the view
+                $url = 'data:image/jpeg;base64,'.base64_encode($imageData);
+            }
+
+            $userItineraries[] = [
+                'id' => $itinerary->getId(),
+                'name' => $itinerary->getName(),
+                'description' => $itinerary->getDescription(),
+                'time' => $time,
+                'distance' => $distance,
+                'note' => $itinerary->getNote(),
+                'image' => $url,
+            ];
+        }
         // A selection of itineraries we recommend
         // Get the itineraries with the ids 1, 2, 3, 4 and 5 from the database
         $getRecommendedItineraries = $itineraryRepository->findBy(['id' => [1, 2, 3, 4, 5]]);
@@ -39,11 +81,11 @@ class ItineraryController extends AbstractController
 
             if ($itineraryTime) {
                 $hours = round($itineraryTime);
-                $minutes = $itineraryTime-$hours/100*60;
-                $nbQuinzaine = round($minutes/4);
+                $minutes = $itineraryTime - $hours / 100 * 60;
+                $nbQuinzaine = round($minutes / 4);
 
                 // Format the time as HH:MM
-                $time = $hours.'h'.(15*$nbQuinzaine);
+                $time = $hours.'h'.(15 * $nbQuinzaine);
             }
 
             $distance = $itinerary->getdistance().' km';
@@ -77,6 +119,7 @@ class ItineraryController extends AbstractController
         }
 
         dump($recommendedItineraries);
+        dump($userItineraries);
 
         return $this->render('itinerary/index.html.twig', [
             'user_itineraries' => $userItineraries,
@@ -87,7 +130,7 @@ class ItineraryController extends AbstractController
     #[Route('/itinerary/{id}', name: 'app_itinerary_show', requirements: ['id' => '\d+'])]
     public function show(
         PathOrderRepository $pathOrderRepository,
-        #[MapEntity(expr: 'repository.find(id)')] ?Itinerary $itinerary = null
+        #[MapEntity(expr: 'repository.find(id)')] ?Itinerary $itinerary = null,
     ): Response {
         if (!$itinerary) {
             return $this->redirectToRoute('app_itinerary');
@@ -99,11 +142,11 @@ class ItineraryController extends AbstractController
 
         if ($itineraryTime) {
             $hours = round($itineraryTime);
-            $minutes = $itineraryTime-$hours/100*60;
-            $nbQuinzaine = round($minutes/4);
+            $minutes = $itineraryTime - $hours / 100 * 60;
+            $nbQuinzaine = round($minutes / 4);
 
             // Format the time as HH:MM
-            $time = $hours.'h'.(15*$nbQuinzaine);
+            $time = $hours.'h'.(15 * $nbQuinzaine);
         }
 
         $distance = $itinerary->getdistance().' km';
@@ -141,6 +184,7 @@ class ItineraryController extends AbstractController
         $entityManager->persist($itinerary);
         $entityManager->flush();
         $this->addFlash('route', 'create');
+
         return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
     }
 
@@ -153,6 +197,9 @@ class ItineraryController extends AbstractController
         ItineraryRepository $itineraryRepository,
         #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = '',
     ): Response {
+        if (!$itinerary) {
+            return $this->redirectToRoute('app_itinerary');
+        }
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
         $form = $this->createForm(ItineraryType::class, $itinerary);
@@ -160,23 +207,24 @@ class ItineraryController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             // $form->getData() holds the submitted values
-            if ($itineraryRepository->countPlaceForOne($itinerary->getId())< 2) {
+            if ($itineraryRepository->countPlaceForOne($itinerary->getId()) < 2) {
                 $entityManager->remove($itinerary);
+
                 return $this->redirectToRoute('app_itinerary');
             }
             $itinerary = $form->getData();
             $distance = 0;
-            $latPre = 0;//lgntude du lieux d'avant
-            $lngPre = 0;//lattitude du lieux d'avant
+            $latPre = 0; // lgntude du lieux d'avant
+            $lngPre = 0; // lattitude du lieux d'avant
             $time = 0;
             $total = 0;
             $nbNote = 0;
             foreach ($itinerary->getPathOrder() as $pathOrder) {
                 $place = $pathOrder->getPlace();
                 $time += $place->getVisitTime();
-                $nbNote += 1;
+                ++$nbNote;
                 $total += $place->getNote();
-                if ($latPre != 0 && $lngPre != 0) {
+                if (0 != $latPre && 0 != $lngPre) {
                     $pi80 = M_PI / 180;
                     $lat1 = $latPre * $pi80;
                     $lng1 = $lngPre * $pi80;
@@ -188,7 +236,7 @@ class ItineraryController extends AbstractController
                     $a = sin($dlat / 2) * sin($dlat / 2) + cos($lat1) * cos($lat2)
                         * sin($dlng / 2) * sin($dlng / 2);
                     $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
-                    $km = 6372.797 * $c;// rayon moyen de la Terre en km
+                    $km = 6372.797 * $c; // rayon moyen de la Terre en km
 
                     $distance += $km * 1.2;
                 }
@@ -267,15 +315,16 @@ class ItineraryController extends AbstractController
         Request $request,
         ItineraryRepository $itineraryRepository,
         PlaceRepository $placeRepository,
-        PathOrderRepository $pathOrderRepository
+        PathOrderRepository $pathOrderRepository,
     ): Response {
-        $itinerary = $itineraryRepository->findOneBy(['id'=>$request->request->get('itinerary_id')]);
-        $place = $placeRepository->findOneBy(['id'=>$request->request->get('place_id')]);
+        $itinerary = $itineraryRepository->findOneBy(['id' => $request->request->get('itinerary_id')]);
+        $place = $placeRepository->findOneBy(['id' => $request->request->get('place_id')]);
 
-        $pathOrder = $pathOrderRepository->findOneBy(['itinerary'=> $itinerary->getId(), 'place'=> $place->getId()]);
+        $pathOrder = $pathOrderRepository->findOneBy(['itinerary' => $itinerary->getId(), 'place' => $place->getId()]);
         if ($pathOrder) {
             return $this->json($pathOrder->getId(), Response::HTTP_OK);
         }
+
         return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
     }
 }
