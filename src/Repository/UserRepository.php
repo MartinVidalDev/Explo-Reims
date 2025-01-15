@@ -16,6 +16,37 @@ class UserRepository extends ServiceEntityRepository
         parent::__construct($registry, User::class);
     }
 
+    /**
+     * The getTotalUsers method retrieves the total number of users in the database.
+     *
+     * @return int The total number of users
+     */
+    public function getTotalUsers(): int
+    {
+        return (int) $this->createQueryBuilder('u')
+            ->select('COUNT(u.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
+     * The findLatestLoggedInUsers method retrieves the latest logged-in users from the database,
+     * ordered by their last login time in descending order.
+     *
+     * @param int $limit The maximum number of users to retrieve. Defaults to 5.
+     * @return User[] The latest logged-in users
+     */
+    public function findLatestLoggedInUsers(int $limit = 5): array
+    {
+        return $this->createQueryBuilder('u')
+            ->where('u.lastLogin IS NOT NULL')
+            ->orderBy('u.lastLogin', 'DESC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+
     //    /**
     //     * @return User[] Returns an array of User objects
     //     */

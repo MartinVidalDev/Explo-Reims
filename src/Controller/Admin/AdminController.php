@@ -9,6 +9,7 @@ use App\Form\CategoryType;
 use App\Form\PlaceType;
 use App\Form\UserType;
 use App\Repository\CategoryRepository;
+use App\Repository\ItineraryRepository;
 use App\Repository\PlaceRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -25,8 +26,22 @@ class AdminController extends AbstractController
     #[Route('/admin', name: 'app_admin')]
     public function index(): Response
     {
-        return $this->render('admin/index.html.twig', [
-            'controller_name' => 'AdminController',
+        return $this->redirectToRoute('app_admin_analytics');
+    }
+
+    #[Route('/admin/analytics', name: 'app_admin_analytics')]
+    public function showAnalytics(UserRepository $userRepository, PlaceRepository $placeRepository, ItineraryRepository $itineraryRepository): Response
+    {
+        $totalUsers = $userRepository->getTotalUsers();
+        $bestPlace = $placeRepository->getPlaceWithHighestAverageNote();
+        $lastUsers = $userRepository->findLatestLoggedInUsers();
+        $bestItinerary = $itineraryRepository->findItineraryWithHighestNote();
+
+        return $this->render('admin/analytics.html.twig', [
+            'totalUsers' => $totalUsers,
+            'bestPlace' => $bestPlace,
+            'lastUsers' => $lastUsers,
+            'bestItinerary' => $bestItinerary,
         ]);
     }
 

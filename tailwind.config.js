@@ -46,7 +46,22 @@ module.exports = {
       width: {
         'calc-sidebar': 'calc(100vh - 280px',
         '70': '280px',
-      }
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+      },
+      animation: {
+        fadeIn: 'fadeIn 2s ease-in-out',
+      },
+      spacing: {
+        'delay-100': '100ms',
+        'delay-200': '200ms',
+        'delay-300': '300ms',
+        'delay-400': '400ms',
+      },
     },
   },
   plugins: [

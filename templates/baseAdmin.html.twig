@@ -13,17 +13,21 @@
     {% endblock %}
 </head>
 <body class="flex overflow-x-hidden min-h-full bg-white_smoke">
-<input class="hidden peer" type="checkbox" name="" id="sidebar-toggle" />
+<input class="peer hidden" type="checkbox" name="" id="sidebar-toggle" checked/>
 
 <div class="sidebar peer-checked:-translate-x-full w-70 fixed left-0 top-0 h-full py-4 px-6 bg-main_admin
                 text-white z-20 translate-x-0 duration-300">
 
     <div class="sidebar-main mt-[70px]">
         <div class="sidebar-user my-4 mx-0 text-center">
-            <img class="w-28 h-28 rounded-full m-auto" src="{{ asset('images/default.jpg') }}" alt="" />
+            {% if app.user.image is not null %}
+                    <img src="{{ path('app_imageById', {'id': app.user.image.id}) }}" alt="Image" class="w-full max-w-[64px] max-h-[64px] h-auto rounded-full">
+                {% else %}
+                    <img class="w-28 h-28 rounded-full m-auto" src="{{ asset('images/default.jpg') }}" alt="" />
+            {% endif %}
             <div>
-                <h3 class="text-base">Martin Vidal</h3>
-                <span class="text-sm">exemple@gmail.com</span>
+                <h3 class="text-base">{{ app.user.firstname }} {{ app.user.lastname }}</h3>
+                <span class="text-sm">{{ app.user.email }}</span>
             </div>
         </div>
 

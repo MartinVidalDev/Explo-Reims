@@ -48,6 +48,21 @@ class ItineraryRepository extends ServiceEntityRepository
 
         return $req->getQuery()->getOneOrNullResult()[1];
     }
+
+    /**
+     * Finds the itinerary with the highest average note.
+     *
+     * @return Itinerary|null The itinerary with the highest average note, or null if not found.
+     */
+    public function findItineraryWithHighestNote(): ?Itinerary
+    {
+        $req = $this->createQueryBuilder('i')
+            ->select('i')
+            ->orderBy('i.note', 'DESC')
+            ->setMaxResults(1);
+
+        return $req->getQuery()->getOneOrNullResult();
+    }
     //    /**
     //     * @return Itinerary[] Returns an array of Itinerary objects
     //     */
