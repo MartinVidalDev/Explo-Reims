@@ -13,8 +13,10 @@
             </div>
             {% if user_itineraries %}
                 {{ include('_itineraries_list.html.twig', {itineraries: user_itineraries, user: 'user'}) }}
-            {% else %}
+            {% elseif logon %}
                 <span class="font-montserrat text-dark_blue italic font-medium">Vous n'avez pas de parcours.</span>
+            {% else %}
+                <span class="font-montserrat text-dark_blue italic font-medium">Vous n'êtes pas connecter.</span>
             {% endif %}
         </section>
         <section class="flex flex-col">

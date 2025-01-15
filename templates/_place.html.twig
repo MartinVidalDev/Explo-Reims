@@ -3,7 +3,7 @@
     hover:shadow-[0px_6px_10px_rgba(0,0,0,0.3)] m-2">
     <img class="rounded-t-xl sm:rounded-t-2xl shadow-md mb-2 w-full h-26 sm:h-32 object-cover"
          src="{{ path('app_imageByPlaceId', {id: place.id}) }}" alt="image"/>
-    {% if Route ?? false and Route == 'update' or Route == 'create' %}
+    {% if Route ?? false and (Route == 'update' or Route == 'create') %}
         {{ include('itinerary/_update.html.twig') }}
     {% endif %}
     <div class="px-2 pb-2">

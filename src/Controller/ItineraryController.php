@@ -123,13 +123,15 @@ class ItineraryController extends AbstractController
                 'image' => $url,
             ];
         }
-
-        dump($recommendedItineraries);
-        dump($userItineraries);
+        $logon = false;
+        if ($this->getUser()) {
+            $logon = true;
+        }
 
         return $this->render('itinerary/index.html.twig', [
             'user_itineraries' => $userItineraries,
             'recommended_itineraries' => $recommendedItineraries,
+            'logon' => $logon,
         ]);
     }
 
@@ -171,11 +173,17 @@ class ItineraryController extends AbstractController
             ];
         }
 
+        $own = false;
+        if ($this->getUser() && $itinerary->getUser()->getId() != $this->getUser()->getId()) {
+            $own = true;
+        }
+
         return $this->render('itinerary/show.html.twig', [
             'itinerary' => $itinerary,
             'time' => $time,
             'distance' => $distance,
             'places' => $itineraryPlaces,
+            'own' => $own,
         ]);
     }
 
@@ -203,11 +211,13 @@ class ItineraryController extends AbstractController
         ItineraryRepository $itineraryRepository,
         #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = '',
     ): Response {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         if (!$itinerary) {
             return $this->redirectToRoute('app_itinerary');
         }
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
-
+        if ($itinerary->getUser()->getId() != $this->getUser()->getId()) {
+            return $this->redirectToRoute('app_itinerary');
+        }
         $form = $this->createForm(ItineraryType::class, $itinerary);
 
         $form->handleRequest($request);
