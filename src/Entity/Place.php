@@ -64,7 +64,7 @@ class Place
     /**
      * @var Collection<int, PathOrder>
      */
-    #[ORM\OneToMany(targetEntity: PathOrder::class, mappedBy: 'place')]
+    #[ORM\OneToMany(targetEntity: PathOrder::class, mappedBy: 'place', cascade: ['remove'])]
     private Collection $pathOrder;
 
     /**
