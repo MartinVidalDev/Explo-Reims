@@ -111,6 +111,24 @@ class PlaceRepository extends ServiceEntityRepository
             ->execute();
     }
 
+    /**
+     * Retrieves the place with the highest average note from the database.
+     *
+     * @return array the place with the highest average note, or null if no places exist
+     */
+    public function getPlaceWithHighestAverageNote(): array
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->select('p.name AS name, AVG(n.note) AS avgNote')
+            ->leftJoin('p.notes', 'n')
+            ->groupBy('p.id')
+            ->orderBy('avgNote', 'DESC')
+            ->setMaxResults(1)
+        ;
+
+        return $qb->getQuery()->getResult();
+    }
+
     //    /**
     //     * @return Place[] Returns an array of Place objects
     //     */
