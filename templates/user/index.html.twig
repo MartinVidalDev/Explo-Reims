@@ -90,9 +90,21 @@
             font-size: 32px;
         }
 
-        .favorite-places{
-            text-align: center;
+        .favorite-places {
+            position: relative;
+            margin-left: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: margin-left 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+        }
 
+        .favorite-places.menu-open {
+            margin-left: 250px;
+            filter: blur(2px);
+            opacity: 0.8;
         }
 
         .profile-picture {
@@ -202,8 +214,10 @@
         function toggleMenu() {
             const menu = document.getElementById('burger-menu');
             const container = document.getElementById('profile-container');
+            const favoritePlaces = document.querySelector('.favorite-places');
             menu.classList.toggle('open');
             container.classList.toggle('menu-open');
+            favoritePlaces.classList.toggle('menu-open');
         }
     </script>
 {% endblock %}
