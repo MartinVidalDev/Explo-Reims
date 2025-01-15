@@ -31,6 +31,6 @@ class UserFixtures extends Fixture
             'password' => 'test',
             'roles' => ['ROLE_USER'],
         ])->getPassword();
-        UserFactory::createMany(10);
+        UserFactory::createMany(3);
     }
 }
