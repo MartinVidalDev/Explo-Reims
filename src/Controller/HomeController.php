@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Itinerary;
 use App\Entity\Place;
 use App\Repository\ImageRepository;
 use App\Repository\NoteRepository;
@@ -122,8 +123,8 @@ class HomeController extends AbstractController
             $manager->flush();
         }
 
-        $itinerarys = $manager->getRepository(Itinerary::class)->findAll();
-        foreach ($itinerarys as $itinerary) {
+        $itineraries = $manager->getRepository(Itinerary::class)->findAll();
+        foreach ($itineraries as $itinerary) {
             $distance = 0;
             $latPre = 0; // lgntude du lieux d'avant
             $lngPre = 0; // lattitude du lieux d'avant
