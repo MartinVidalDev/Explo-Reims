@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 class HomeController extends AbstractController
@@ -19,7 +20,8 @@ class HomeController extends AbstractController
         NoteRepository $noteRepository,
         ImageRepository $imageRepository,
         EntityManagerInterface $entityManager,
-        Request $request): Response
+        Request $request,
+        SessionInterface $session): Response
     {
         // Because it is only our selection, I decided to choose the first 3 places, but the choice isn't important
         $selectionPlaces = $placeRepository->findBy(['id' => [1, 2, 3]]);
@@ -61,14 +63,30 @@ class HomeController extends AbstractController
             }
         }
 
-        // TODO:  Places "Autour de vous"
-        $latitude = $request->query->get('latitude');
-        $longitude = $request->query->get('longitude');
-        $nearbyPlaces = [];
+        // Get the user's location with the help of the session
+        if ($request->isMethod('POST')) {
+            $data = json_decode($request->getContent(), true);
+            if (isset($data['latitude']) && isset($data['longitude'])) {
+                $latitude = $data['latitude'];
+                $longitude = $data['longitude'];
+                $session->set('user_latitude', $latitude);
+                $session->set('user_longitude', $longitude);
+            }
+        }
 
+        // Get the user's location from the session
+        $latitude = $session->get('user_latitude');
+        $longitude = $session->get('user_longitude');
+
+        $nearbyPlaces = [];
         if ($latitude && $longitude) {
             $nearbyPlaces = $placeRepository->findNearbyPlaces($latitude, $longitude);
-            dump($nearbyPlaces);
+        }
+
+        if ($request->isXmlHttpRequest()) {
+            return $this->render('nearby_places_list.html.twig', [
+                'places' => $nearbyPlaces,
+            ]);
         }
 
         return $this->render('home/index.html.twig', [
