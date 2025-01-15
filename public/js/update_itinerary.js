@@ -39,6 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (pathOrder.ok) {
                 button.dataset.id = await pathOrder.text();
             }
+        }else{
+            alert(await response.text());
         }
     };
 
