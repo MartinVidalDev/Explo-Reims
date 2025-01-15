@@ -23,8 +23,8 @@ class HomeController extends AbstractController
         ImageRepository $imageRepository,
         EntityManagerInterface $entityManager,
         Request $request,
-        SessionInterface $session,
-    ): Response {
+        SessionInterface $session): Response
+    {
         // Because it is only our selection, I decided to choose the first 3 places, but the choice isn't important
         $selectionPlaces = $placeRepository->findBy(['id' => [1, 2, 3]]);
         // This array will contain the number of ratings for each place
