@@ -207,10 +207,10 @@ class ItineraryController extends AbstractController
 
         foreach ($itinerary->getPathOrder() as $path) {
             if ($path->getPlace()->getId() === $place->getId()) {
-                return $this->json(['message' => 'Lieu déjà dedans'], Response::HTTP_BAD_REQUEST);
+                return $this->json('Lieu deja dans le parcours', Response::HTTP_BAD_REQUEST);
             }
             if ($path->getPosition() == $pos) {
-                return $this->json(['message' => 'indice déjà utilisée'], Response::HTTP_BAD_REQUEST);
+                return $this->json('position deja utilise', Response::HTTP_BAD_REQUEST);
             }
         }
         $pathOrder = new PathOrder();
@@ -221,7 +221,7 @@ class ItineraryController extends AbstractController
         $entityManager->persist($pathOrder);
         $entityManager->flush();
 
-        return $this->json(['message' => 'Lieu ajouté à l\'itinéraire!'], Response::HTTP_OK);
+        return $this->json(['message' => 'Lieu ajouté à l\'itin\351raire!'], Response::HTTP_OK);
     }
 
     #[Route('/itinerary/remove', name: 'app_itinerary_remove', methods: ['POST'])]
@@ -233,7 +233,7 @@ class ItineraryController extends AbstractController
             $entityManager->remove($pathOrder);
             $entityManager->flush();
 
-            return $this->json(['message' => 'Lieu retiré de l\'itinéraire.'], Response::HTTP_OK);
+            return $this->json(['message' => 'Lieu retiré de l\'itineraire.'], Response::HTTP_OK);
         }
 
         return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
