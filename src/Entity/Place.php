@@ -70,7 +70,7 @@ class Place
     /**
      * @var Collection<int, Image>
      */
-    #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'place')]
+    #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'place', cascade: ['remove'])]
     private Collection $images;
 
     #[ORM\Column(nullable: true)]
@@ -79,7 +79,7 @@ class Place
     /**
      * @var Collection<int, Note>
      */
-    #[ORM\OneToMany(targetEntity: Note::class, mappedBy: 'place')]
+    #[ORM\OneToMany(targetEntity: Note::class, mappedBy: 'place', cascade: ['remove'])]
     private Collection $notes;
 
     public function __construct()
