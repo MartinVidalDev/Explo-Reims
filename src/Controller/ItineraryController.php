@@ -171,7 +171,7 @@ class ItineraryController extends AbstractController
         }
         $places = $placeRepository->searchWithoutOneItinerary($search, $itinerary->getId());
 
-        return $this->render('itinerary/create.html.twig', [
+        return $this->render('itinerary/update.html.twig', [
             'form' => $form,
             'itinerary' => $itinerary,
             'places' => $places,
