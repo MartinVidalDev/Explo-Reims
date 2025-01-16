@@ -20,9 +20,21 @@ class PlaceController extends AbstractController
         #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = '',
     ): Response {
         $places = $p->searchPlaceWithCatg($search);
-
+        $user = $this->getUser();
+        $isgood = null;
+        if ($user) {
+            $isgood = [];
+            foreach ($places as $place) {
+                $isgood[$place->getId()] = false;
+            }
+            foreach ($user->getFavoritePlace() as $place) {
+                $isgood[$place->getId()] = true;
+            }
+        }
         return $this->render('place/index.html.twig', [
             'places' => $places,
+            'user' => $user,
+            'isGood' => $isgood,
         ]);
     }
 
