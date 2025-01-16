@@ -33,7 +33,6 @@ class PlaceController extends AbstractController
         }
         return $this->render('place/index.html.twig', [
             'places' => $places,
-            'user' => $user,
             'isGood' => $isgood,
         ]);
     }
