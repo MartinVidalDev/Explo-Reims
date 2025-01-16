@@ -370,6 +370,7 @@ class ItineraryController extends AbstractController
                 }
             }
             $user->addFavoriteItinerary($itinerary);
+            $itinerary->addUsers($user);
             $entityManager->flush();
 
             return $this->json(['message' => 'Favoris mis a jour.'], Response::HTTP_OK);
@@ -385,6 +386,7 @@ class ItineraryController extends AbstractController
         $user = $this->getUser();
         if ($user && $itinerary) {
             $user->removeFavoriteItinerary($itinerary);
+            $itinerary->removeUsers($user);
             $entityManager->flush();
 
             return $this->json(['message' => 'Lieu supprimer des favoris'], Response::HTTP_OK);
