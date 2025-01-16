@@ -29,7 +29,11 @@
 
 {% block body %}
     <main class="font-montserrat max-w-6xl mx-auto px-5 pt-10">
-        <h1 class="text-dark_blue font-bold text-2xl font-medieval">Modification du parcours</h1>
+        {% if Route == 'create' %}
+            <h1 class="text-dark_blue font-bold text-2xl md:text-4xl font-medieval">Création d'un itinéraire</h1>
+        {% else %}
+            <h1 class="text-dark_blue font-bold text-2xl md:text-4xl font-medieval">Modification du parcours</h1>
+        {% endif %}
         {% for warning in app.flashes('notice') %}
             {% set Route = warning %}
         {% endfor %}
@@ -38,22 +42,23 @@
         <div class="flex flex-col w-full mt-4 mb-6">
             {{ form_row(form.name, {
                 label: 'Nom de l\'itinéraire',
-                label_attr: {class: 'text-dark_blue font-semibold'},
+                label_attr: {class: 'text-dark_blue font-semibold md:text-lg'},
                 attr: {
-                    class: 'form-input p-1 text-sm',
+                    class: 'form-input p-1 text-sm md:text-base',
                     placeholder: 'Kayoux'
                 }
             }) }}
             {{ form_row(form.description,{
                 label: 'Description',
-                label_attr: {class: 'text-dark_blue font-semibold'},
+                label_attr: {class: 'text-dark_blue font-semibold md:text-lg'},
                 attr: {
-                    class: 'form-input p-1 resize-none text-sm h-32',
+                    class: 'form-input p-1 resize-none text-sm md:text-base h-32',
                     placeholder: 'Expliquez brièvement le trajet'
                 }
             }) }}
             {% if Route == 'create' %}
-                <input type="submit" value="Créer" class="shadow-md m-2 rounded-md bg-green-600 w-72 cursor-pointer"/>
+                <input type="submit" value="Créer" class="bg-gold hover:bg-white hover:text-gold border-2 border-[#422800]-2 rounded-[30px] shadow-map-button text-white
+            cursor-pointer font-semibold text-2xl px-5 leading-[50px] text-center font-truculenta w-fit mx-auto"/>
             {% else %}
                 <input type="submit" value="Modifier" class="bg-gold hover:bg-white hover:text-gold border-2 border-[#422800]-2 rounded-[30px] shadow-map-button text-white
             cursor-pointer font-semibold text-2xl px-5 leading-[50px] text-center font-truculenta w-fit mx-auto"/>
@@ -62,17 +67,17 @@
         {{ form_end(form) }}
         <input type="hidden" id="itinerary-id" value="{{ itinerary.id }}">
         <div class="justify-around rounded"></div>
-        <div class ="flex flex-col  flex-wrap align-center">
-            <h2 class="text-xl text-dark_blue font-bold font-medieval">Ajouter / Supprimer un Lieu</h2>
-            <div id = "places-list" class ="flex flex-row mt-4 flex-wrap justify-center">
+        <div class ="flex flex-col mb-20 flex-wrap align-center">
+            <h2 class="text-xl md:text-2xl text-dark_blue font-bold">Ajouter / Supprimer un Lieu</h2>
+            <div id = "places-list" class ="flex flex-col md:flex-row mt-4 flex-wrap justify-center">
                 {% set pos = 0 %}
                     {% for pathOrder in itinerary.pathOrder %}
                         {% set place = pathOrder.place %}
                         {% set pos = pos + 1 %}
-                        {{ include('_place.html.twig', {action: '-', place: place, pathOrder: pathOrder, itinerary: itinerary, Route: Route}) }}
+                        {{ include('_form_place.html.twig', {action: '-', place: place, pathOrder: pathOrder, itinerary: itinerary, Route: Route}) }}
                     {% endfor %}
                     {% for place in places %}
-                        {{ include('_place.html.twig', {action: '+', place: place, itinerary: itinerary, Route: Route, pos: pos}) }}
+                        {{ include('_form_place.html.twig', {action: '+', place: place, itinerary: itinerary, Route: Route, pos: pos}) }}
                     {% endfor %}
             </div>
         </div>
@@ -80,43 +85,3 @@
         <script src="{{ asset('js/update_itinerary.js') }}"></script>
     </main>
 {% endblock %}
-
-{#
-<div class ="sm:max-w-screen-sm lg:max-w-screen-lg m-auto bottom-20">
-    {% for warning in app.flashes('notice') %}
-        {% set Route = warning %}
-    {% endfor %}
-    {{ form_start(form) }}
-    {{ include('_flashes.html.twig') }}
-    <div class = "flex flex-col items-center justify-center">
-        {{ form_row(form.name, {label: 'Nom de l\'itinéraire', attr: {class: 'rounded-lg shadow-md', placeholder: 'Kayoux'}}) }}
-        <div class="w-80 lg:max-w-screen-sm lg:w-full xl:max-w-screen-md">
-            {{ form_row(form.description, {label: 'Description', attr: {class: 'rounded-lg shadow-md w-full', placeholder: 'Expliquez brièvement le trajet'}}) }}
-        </div>
-        {% if Route == 'create' %}
-            <input type="submit" value="Crée" class="shadow-md m-2 rounded-md bg-green-600 w-72 cursor-pointer"/>
-        {% else %}
-            <input type="submit" value="Mettre à jour" class="shadow-md m-2 rounded-md bg-green-600 w-72 cursor-pointer"/>
-        {% endif %}
-    </div>
-    {{ form_end(form) }}
-    <input type="hidden" id="itinerary-id" value="{{ itinerary.id }}">
-    <div class="justify-around rounded"></div>
-    <div class ="flex flex-col  flex-wrap align-center">
-        <h2 class="text-4xl text-dark_blue font-bold m-3">Ajouter / Supprimer un Lieu</h2>
-        <div id = "places-list" class ="flex flex-row flex-wrap justify-center">
-            {% set pos = 0 %}
-            {% for pathOrder in itinerary.pathOrder %}
-                {% set place = pathOrder.place %}
-                {% set pos = pos + 1 %}
-                {{ include('_place.html.twig', {action: '-', place: place, pathOrder: pathOrder, itinerary: itinerary, Route: Route}) }}
-            {% endfor %}
-            {% for place in places %}
-                {{ include('_place.html.twig', {action: '+', place: place, itinerary: itinerary, Route: Route, pos: pos}) }}
-            {% endfor %}
-        </div>
-    </div>
-    <script src="{{ asset('js/place.js') }}"></script>
-    <script src="{{ asset('js/update_itinerary.js') }}"></script>
-</div>
-#}
