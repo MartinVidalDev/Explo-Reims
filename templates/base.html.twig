@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -14,15 +14,15 @@
             {{ encore_entry_link_tags('app') }}
         {% endblock %}
     </head>
-    <body class="bg-pastel">
-        <nav class="bg-primary">
-            <div class="flex justify-between h-16 items-center bg-primary lg:max-w-6xl lg:m-auto">
+    <body class="bg-pastel dark:bg-dark_pastel">
+        <nav class="bg-primary dark:bg-dark_primary">
+            <div class="flex justify-between h-16 items-center bg-primary dark:bg-dark_primary lg:max-w-6xl lg:m-auto">
                 <div class="flex items-center">
                     <a href="{{ path('app_home') }}"><img class="w-10 h-10 ml-2.5 md:hidden" src="{{ asset('images/logo.svg') }}" alt="couronne"/></a>
                     <a href="{{ path('app_home') }}"><h1 class="font-medieval hidden text-4xl font-extrabold ml-3 pt-2 z-40 md:block">Explo'Reims</h1></a>
                 </div>
                 <div class="z-30 box-border border-t-2 border-zinc-300 fixed bottom-0 left-0 w-full grid content-center md:static md:border-none">
-                    <ul class="box-border flex justify-around pt-1 bg-primary font-medieval font-bold md:justify-end md:pt-0 md:text-xl
+                    <ul class="box-border flex justify-around pt-1 bg-primary dark:bg-dark_primary font-medieval font-bold md:justify-end md:pt-0 md:text-xl
                                md:pr-5 md:bg-none lg:text-xl">
                         <a href="{{ path('app_home') }}">
                             <li class="flex flex-col items-center md:mr-5">
@@ -65,6 +65,12 @@
                     {% endif %}
 
                 </div>
+                <div class="flex flex-row">
+                    <input type="checkbox" name="toggle_dark_mode" id="tdm"
+                           class="bx bx-moon bx-md theme-switch absolute block appearance-none cursor-pointer">
+                    <label for="tdm" class="bx bxs-moon bx-md theme-switch-label block overflow-hidden
+                    cursor-pointer"></label>
+                </div>
             </div>
         </nav>
         {% block body %}{% endblock %}
@@ -72,6 +78,7 @@
         {% block javascripts %}
             {{ encore_entry_script_tags('app') }}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
+            <script src="{{ asset('js/dark_mode.js') }}"></script>
         {% endblock %}
     </body>
 </html>
