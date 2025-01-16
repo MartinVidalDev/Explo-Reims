@@ -17,11 +17,32 @@
     </div>
 {% endblock %}
 {% block body %}
-    <div class =" flex flex-rox flex-wrap sm:max-w-screen-sm lg:max-w-screen-lg m-auto bottom-20 justify-center">
-        {% for place in places %}
-            {{ include('_place.html.twig', {place: place}) }}
-        {% endfor %}
-    </div>
+    <main class = "sm:max-w-screen-sm lg:max-w-screen-lg m-auto bottom-20">
+        {% if favoritePlace??false %}
+        <div class="flex items-center my-7">
+            <div class="flex-1 border-t-4 border-dark_gold"></div>
+            <h2 class="mx-2 text-2xl sm:text-4xl font-medieval font-semibold text-dark_blue text-center">Favoris</h2>
+            <div class="flex-1 border-t-4 border-dark_gold"></div>
+        </div>
+            {% if not favoritePlace is empty %}
+                <div class =" flex flex-row flex-wrap justify-center favoris">
+                    {% for place in favoritePlace %}
+                        {{ include('_place.html.twig', {place: place}) }}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="font-montserrat text-dark_blue italic font-medium">N'hésitez pas a ajouter des Favoris avec le <span class = "bx bx-heart"></span>.</p>
+            {% endif %}
+        <div class="flex items-center my-7">
+            <div class="flex-1 border-t-4 border-dark_gold"></div>
+        </div>
+        {% endif %}
+        <div class =" flex flex-row flex-wrap justify-center pasFavoris">
+            {% for place in places %}
+                {{ include('_place.html.twig', {place: place}) }}
+            {% endfor %}
+        </div>
+    </main>
     <script src ="{{ asset('js/place.js') }}"></script>
     <script src ="{{ asset('js/favoris.js') }}"></script>
 {% endblock %}
