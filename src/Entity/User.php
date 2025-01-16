@@ -9,6 +9,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
@@ -19,17 +20,42 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(length: 30)]
+    #[Assert\NotBlank(message: 'Le prénom est obligatoire')]
+    #[Assert\Length(
+        min: 2,
+        max: 30,
+        minMessage: 'Le prénom doit contenir au moins {{ limit }} caractères',
+        maxMessage: 'Le prénom doit contenir au maximum {{ limit }} caractères'
+    )]
     private ?string $firstname = null;
 
+    #[Assert\NotBlank(message: 'Le nom est obligatoire')]
+    #[Assert\Length(
+        min: 2,
+        max: 30,
+        minMessage: 'Le nom doit contenir au moins {{ limit }} caractères',
+        maxMessage: 'Le nom doit contenir au maximum {{ limit }} caractères'
+    )]
     #[ORM\Column(length: 30)]
     private ?string $lastname = null;
 
+    #[Assert\NotBlank(message: "L'email est obligatoire")]
+    #[Assert\Email(message: "L'email n'est pas valide")]
     #[ORM\Column(length: 100, unique: true)]
     private ?string $email = null;
 
+    #[Assert\Regex(
+        pattern: '/^0[1-9]([-. ]?[0-9]{2}){4}$/',
+        message: "Le numéro de téléphone n'est pas valide"
+    )]
     #[ORM\Column(nullable: true)]
     private ?string $phone = null;
 
+    #[Assert\NotBlank(message: 'Veuillez confirmer votre mot de passe')]
+    #[Assert\EqualTo(
+        propertyPath: 'password',
+        message: 'Les mots de passe ne correspondent pas'
+    )]
     #[ORM\Column(length: 255)]
     private ?string $password = null;
 
@@ -72,6 +98,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->favoriteItinerary = new ArrayCollection();
         $this->favoritePlace = new ArrayCollection();
         $this->itineraries = new ArrayCollection();
+        $this->roles = ['ROLE_USER'];
     }
 
     public function getId(): ?int
