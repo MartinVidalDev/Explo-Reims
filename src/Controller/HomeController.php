@@ -4,8 +4,6 @@ namespace App\Controller;
 
 use App\Entity\Itinerary;
 use App\Entity\Place;
-use App\Repository\ImageRepository;
-use App\Repository\NoteRepository;
 use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
