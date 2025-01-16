@@ -25,19 +25,22 @@
             <div class="flex-1 border-t-4 border-dark_gold"></div>
         </div>
             {% if not favoritePlace is empty %}
-                <div class =" flex flex-row flex-wrap justify-center favoris">
+                <p id = "text" class="font-montserrat hidden text-dark_blue italic font-medium">N'hésitez pas a ajouter des Favoris avec le <span class = "bx bx-heart"></span>.</p>
+                <div id ="pasFavoris" class =" flex flex-row flex-wrap justify-center">
                     {% for place in favoritePlace %}
                         {{ include('_place.html.twig', {place: place}) }}
                     {% endfor %}
                 </div>
             {% else %}
-                <p class="font-montserrat text-dark_blue italic font-medium">N'hésitez pas a ajouter des Favoris avec le <span class = "bx bx-heart"></span>.</p>
+                <p id= "text" class="font-montserrat text-dark_blue italic font-medium">N'hésitez pas a ajouter des Favoris avec le <span class = "bx bx-heart"></span>.</p>
+                <div id ="favoris" class =" flex flex-row flex-wrap justify-center">
+                </div>
             {% endif %}
         <div class="flex items-center my-7">
             <div class="flex-1 border-t-4 border-dark_gold"></div>
         </div>
         {% endif %}
-        <div class =" flex flex-row flex-wrap justify-center pasFavoris">
+        <div id="pasFavoris" class =" flex flex-row flex-wrap justify-center">
             {% for place in places %}
                 {{ include('_place.html.twig', {place: place}) }}
             {% endfor %}
