@@ -52,7 +52,7 @@ class ItineraryRepository extends ServiceEntityRepository
     /**
      * Finds the itinerary with the highest average note.
      *
-     * @return Itinerary|null The itinerary with the highest average note, or null if not found.
+     * @return Itinerary|null the itinerary with the highest average note, or null if not found
      */
     public function findItineraryWithHighestNote(): ?Itinerary
     {

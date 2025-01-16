@@ -31,6 +31,7 @@ class PlaceController extends AbstractController
                 $isgood[$place->getId()] = true;
             }
         }
+
         return $this->render('place/index.html.twig', [
             'places' => $places,
             'isGood' => $isgood,
@@ -58,6 +59,7 @@ class PlaceController extends AbstractController
             }
             $user->addFavoritePlace($place);
             $entityManager->flush();
+
             return $this->json(['message' => 'Favoris mis a jour.'], Response::HTTP_OK);
         }
 
@@ -72,10 +74,10 @@ class PlaceController extends AbstractController
         if ($user && $place) {
             $user->removeFavoritePlace($place);
             $entityManager->flush();
+
             return $this->json(['message' => 'Lieu supprimer des favoris'], Response::HTTP_OK);
         }
 
         return $this->json(['message' => 'Lieu non trouvé.'], Response::HTTP_NOT_FOUND);
     }
-
 }
