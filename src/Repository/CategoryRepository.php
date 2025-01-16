@@ -16,6 +16,17 @@ class CategoryRepository extends ServiceEntityRepository
         parent::__construct($registry, Category::class);
     }
 
+    public function findAllWithPlace(): array
+    {
+        return $this->createQueryBuilder('c')
+            ->addSelect('c,p as places')
+            ->Join('c.places', 'p')
+            ->addOrderBy('c.name', 'ASC')
+            ->addOrderBy('p.name', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return Category[] Returns an array of Category objects
     //     */
