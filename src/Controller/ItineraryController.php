@@ -354,4 +354,37 @@ class ItineraryController extends AbstractController
         }
         return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
     }
+
+    #[Route('/itinerary/favoris/add', name: 'app_add_favoris_itinerary', methods: ['POST'])]
+    public function addToFavoris(EntityManagerInterface $entityManager, Request $request): Response
+    {
+        $itinerary = $entityManager->getRepository(Itinerary::class)->find($request->request->get('id'));
+        $user = $this->getUser();
+        if ($user && $itinerary) {
+            foreach ($user->getFavoriteItinerary() as $favoriteitinerary) {
+                if ($favoriteitinerary->getId() === $itinerary->getId()) {
+                    return $this->json(['message' => 'Lieu deja dans les favoris'], Response::HTTP_BAD_REQUEST);
+                }
+            }
+            $user->addFavoriteItinerary($itinerary);
+            $entityManager->flush();
+            return $this->json(['message' => 'Favoris mis a jour.'], Response::HTTP_OK);
+        }
+
+        return $this->json(['message' => 'Lieu non trouve.'], Response::HTTP_NOT_FOUND);
+    }
+
+    #[Route('/itinerary/favoris/remove', name: 'app_remove_favoris_itinerary', methods: ['POST'])]
+    public function removeOfFavoris(EntityManagerInterface $entityManager, Request $request): Response
+    {
+        $itinerary = $entityManager->getRepository(Itinerary::class)->find($request->request->get('id'));
+        $user = $this->getUser();
+        if ($user && $itinerary) {
+            $user->removeFavoriteItinerary($itinerary);
+            $entityManager->flush();
+            return $this->json(['message' => 'Lieu supprimer des favoris'], Response::HTTP_OK);
+        }
+
+        return $this->json(['message' => 'Lieu non trouvé.'], Response::HTTP_NOT_FOUND);
+    }
 }
