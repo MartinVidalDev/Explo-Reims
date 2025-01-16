@@ -95,3 +95,21 @@ body {
     color: #B79629;
 }
 /* End of the CSS code for the hover effect on the mini-map */
+
+/* CSS code for forms */
+
+.form-input {
+    width: 100%;
+    background-color: #d3d3ba;
+    border: none;
+    border-bottom: 2px solid #B79629;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.form-input:focus {
+    background-color: #ece7d5;
+    border-bottom: 2px solid #ffe38e;
+}
+
+/* End of the CSS code for forms */
