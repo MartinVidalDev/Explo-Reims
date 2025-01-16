@@ -77,11 +77,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\ManyToMany(targetEntity: Itinerary::class)]
     private Collection $favoriteItinerary;
 
-    /**
-     * @var Collection<int, Place>
-     */
-    #[ORM\ManyToMany(targetEntity: Place::class)]
-    private Collection $favoritePlace;
 
     /**
      * @var Collection<int, Itinerary>
@@ -91,6 +86,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
     private ?\DateTimeInterface $lastLogin = null;
+
+    /**
+     * @var Collection<int, Place>
+     */
+    #[ORM\ManyToMany(targetEntity: Place::class, mappedBy: 'users')]
+    private Collection $favoritePlace;
 
     public function __construct()
     {
