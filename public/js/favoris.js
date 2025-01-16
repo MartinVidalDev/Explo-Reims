@@ -11,6 +11,8 @@ const addFav = async (id,route) => {
         button.classList.replace('add-fav-button', 'remove-fav-button');
         button.classList.replace('text-black', 'text-red-500');
         button.classList.replace('bx-heart', 'bxs-heart');
+        document.getElementById('favoris').appendChild(element);
+        document.getElementById('text').classList.add('hidden')
     }
 };
 
@@ -27,6 +29,12 @@ const removeFav = async (id,route) => {
         button.classList.replace('remove-fav-button', 'add-fav-button');
         button.classList.replace('text-red-500', 'text-black');
         button.classList.replace('bxs-heart', 'bx-heart');
+        document.getElementById('pasFavoris').appendChild(element);
+        let children = [].slice.call(document.getElementById('favoris').children)
+        let nb = children.length;
+        if (nb < 1) {
+            document.getElementById('text').classList.remove('hidden')
+        }
     }
 };
 
