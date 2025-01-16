@@ -99,6 +99,7 @@ body {
 /* CSS code for forms */
 
 .form-input {
+    margin-top: 10px;
     width: 100%;
     background-color: #d3d3ba;
     border: none;
