@@ -6,12 +6,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const placeId = e.target.dataset.id;
             const position = document.getElementById(`pos-input-${placeId}`).value;
             const itineraryId = e.target.dataset.itinerary;
-            await addPlace(itineraryId, placeId, position, document.getElementById(`items-${placeId}`).querySelector('.add-button'),
+            // console.log(`place-items-${placeId}`);
+            await addPlace(itineraryId, placeId, position, document.getElementById(`place-items-${placeId}`).querySelector('.add-button'),
                 document.getElementById(`pos-input-${placeId}`));
         } else if (e.target.classList.contains('remove-button')) {
             const pathOrderId = e.target.dataset.id;
             const placeId = e.target.dataset.place;
-            await removePlace(pathOrderId, document.getElementById(`items-${placeId}`).querySelector('.remove-button'),
+            // console.log(`place-items-${placeId}`);
+            await removePlace(pathOrderId, document.getElementById(`place-items-${placeId}`).querySelector('.remove-button'),
                 document.getElementById(`pos-input-${placeId}`));
         }
     });

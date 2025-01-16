@@ -292,10 +292,10 @@ class ItineraryController extends AbstractController
 
         foreach ($itinerary->getPathOrder() as $path) {
             if ($path->getPlace()->getId() === $place->getId()) {
-                return $this->json('Lieu deja dans le parcours', Response::HTTP_BAD_REQUEST);
+                return $this->json('Lieu déjà dans le parcours.', Response::HTTP_BAD_REQUEST, [], ['json_encode_options' => JSON_UNESCAPED_UNICODE]);
             }
             if ($path->getPosition() == $pos) {
-                return $this->json('position deja utilise', Response::HTTP_BAD_REQUEST);
+                return $this->json('Position déjà utilisée.', Response::HTTP_BAD_REQUEST, [], ['json_encode_options' => JSON_UNESCAPED_UNICODE]);
             }
         }
         $pathOrder = new PathOrder();

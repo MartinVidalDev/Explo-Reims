@@ -37,8 +37,9 @@ class ImageController extends AbstractController
     #[Route('/image/place/{id}', name: 'app_imageByPlaceId', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function imageByPlaceId(#[MapEntity(expr: 'repository.getOneImageByPlaceId(id)')] ?Image $image): Response
     {
+        dump($image);
         if (null == $image) {
-            $rendu = readfile('https://127.0.0.1:8000/images/default.jpg', true); // read the default image
+            $rendu = file_get_contents($this->getParameter('kernel.project_dir').'/public/images/default.jpg'); // read the default image
         } else {
             $rendu = stream_get_contents($image->getImage(), -1, 0); // read the DB image
         }
