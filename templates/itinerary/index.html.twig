@@ -3,6 +3,7 @@
 {% block title %}Parcours{% endblock %}
 
 {% block body %}
+    {{ include('itinerary/_alert.hml.twig') }}
     <main class="max-w-6xl mx-auto px-5 pt-10">
         <h1 class="font-montserrat text-dark_blue font-bold text-4xl">Parcours</h1>
         <section class="flex flex-col">
@@ -14,7 +15,10 @@
             {% if user_itineraries %}
                 {{ include('_itineraries_list.html.twig', {itineraries: user_itineraries, user: 'user'}) }}
             {% elseif logon %}
-                <span class="font-montserrat text-dark_blue italic font-medium">Vous n'avez pas de parcours.</span>
+                <div class="flex gap-6 lg:gap-10 pb-2 pt-2 w-full overflow-x-auto scrollbar scrollbar-thumb-dark_gold scrollbar-track-transparent itineraryList">
+                    <span class="font-montserrat text-dark_blue italic font-medium">Vous n'avez pas de parcours.</span>
+                    <a class = "bg-green-500 font-semibold text-3xl px-5 content-center text-dark_blue rounded-md shadow-[0px_4px_4px_rgba(0,0,0,0.25)] hover:shadow-[0px_6px_10px_rgba(0,0,0,0.3)]" href="{{ path('app_create_itinerary') }}">+</a>>
+                </div>
             {% else %}
                 <span class="font-montserrat text-dark_blue italic font-medium">Vous n'êtes pas connecter.</span>
             {% endif %}
@@ -32,5 +36,5 @@
             {% endif %}
         </section>
     </main>
-
+    <script src="{{ asset('js/delete-itinerary.js') }}" async></script>
 {% endblock %}

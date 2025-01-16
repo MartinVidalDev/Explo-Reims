@@ -4,8 +4,10 @@ namespace App\Controller;
 
 use App\Entity\Place;
 use App\Repository\PlaceRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
@@ -31,4 +33,38 @@ class PlaceController extends AbstractController
             'place' => $place,
         ]);
     }
+
+    #[Route('/place/favoris/add', name: 'app_add_favoris_place', methods: ['POST'])]
+    public function addToFavoris(EntityManagerInterface $entityManager, Request $request): Response
+    {
+        $place = $entityManager->getRepository(Place::class)->find($request->request->get('id'));
+        $user = $this->getUser();
+        if ($user && $place) {
+            foreach ($user->getFavoritePlace() as $favoritePlace) {
+                if ($favoritePlace->getId() === $place->getId()) {
+                    return $this->json(['message' => 'Lieu deja dans les favoris'], Response::HTTP_BAD_REQUEST);
+                }
+            }
+            $user->addFavoritePlace($place);
+            $entityManager->flush();
+            return $this->json(['message' => 'Favoris mis a jour.'], Response::HTTP_OK);
+        }
+
+        return $this->json(['message' => 'Lieu non trouve.'], Response::HTTP_NOT_FOUND);
+    }
+
+    #[Route('/place/favoris/remove', name: 'app_remove_favoris_place', methods: ['POST'])]
+    public function removeOfFavoris(EntityManagerInterface $entityManager, Request $request): Response
+    {
+        $place = $entityManager->getRepository(Place::class)->find($request->request->get('id'));
+        $user = $this->getUser();
+        if ($user && $place) {
+            $user->removeFavoritePlace($place);
+            $entityManager->flush();
+            return $this->json(['message' => 'Lieu supprimer des favoris'], Response::HTTP_OK);
+        }
+
+        return $this->json(['message' => 'Lieu non trouvé.'], Response::HTTP_NOT_FOUND);
+    }
+
 }
