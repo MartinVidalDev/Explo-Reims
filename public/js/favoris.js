@@ -1,5 +1,5 @@
 const addFav = async (id,route) => {
-    const response = await fetch(route+'/favoris/add', {
+    const response = await fetch(route+'favoris/add', {
         method: 'POST',
         headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         body: new URLSearchParams({id: id})
@@ -15,7 +15,7 @@ const addFav = async (id,route) => {
 };
 
 const removeFav = async (id,route) => {
-    const response = await fetch(route+'/favoris/remove', {
+    const response = await fetch(route+'favoris/remove', {
         method: 'POST',
         headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         body: new URLSearchParams({id: id})
