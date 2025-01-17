@@ -4,14 +4,14 @@
 
 {% block body %}
     <div class="relative bg-cover bg-center min-h-screen" style="background-image: url('{{ asset('images/landing_page_bg.png') }}');">
-        <!-- Bouton burger -->
+        <!-- Button burger -->
         <button id="burger-button" class="fixed top-50 left-5 bg-gray-800 text-white p-2 rounded-md z-50" onclick="toggleMenu()">
             <span class="block w-6 h-1 bg-white mb-1"></span>
             <span class="block w-6 h-1 bg-white mb-1"></span>
             <span class="block w-6 h-1 bg-white"></span>
         </button>
 
-        <!-- Menu burger déroulant -->
+        <!-- Drop-down burger menu -->
         <div id="burger-menu" class="fixed top-10 left-0 w-64 h-full bg-gray-800 text-white transition-all duration-300 -left-[300px] z-40">
             <ul class="flex flex-col space-y-4 mt-16 p-5">
                 <li><a href="{{ path('app_home') }}" class="text-lg hover:text-gray-300">Accueil</a></li>
@@ -21,23 +21,23 @@
             </ul>
         </div>
 
-        <!-- Titre de la page -->
+        <!-- Page Title -->
         <div class="text-center pt-10">
             <h1 class="text-4xl font-bold text-gray-800 bg-white bg-opacity-80 p-4 rounded-lg shadow-lg inline-block">
                 Profil Utilisateur
             </h1>
         </div>
 
-        <!-- Contenu principal -->
+        <!-- Main content -->
         <div class="pt-10 lg:pt-20 lg:flex lg:items-center lg:justify-center lg:space-x-10 max-w-7xl mx-auto transition-all duration-300">
-            <!-- Photo de profil et informations -->
+            <!-- Profile picture et information -->
             <div class="flex flex-col items-center lg:w-1/3">
-                <!-- Photo de profil -->
+                <!-- Profile picture -->
                 <div class="profile-picture w-56 h-56 overflow-hidden rounded-full border-4 border-gray-200 shadow-lg">
                     <img src="{{ asset('images/default.jpg') }}" alt="Profile Picture" class="w-full h-full object-cover">
                 </div>
 
-                <!-- Informations utilisateur -->
+                <!-- User information -->
                 <div class="profile-info mt-6 p-6 bg-white bg-opacity-80 rounded-lg shadow-lg max-w-lg text-center">
                     <div class="info text-lg mb-2"><strong>Prénom :</strong> {{ user.firstname }}</div>
                     <div class="info text-lg mb-2"><strong>Nom :</strong> {{ user.lastname }}</div>
@@ -50,7 +50,7 @@
                 </div>
             </div>
 
-            <!-- Lieux favoris -->
+            <!-- Favorite Place -->
             <div class="favorite-places mt-10 lg:mt-0 lg:w-1/3 bg-white bg-opacity-80 p-6 rounded-lg shadow-lg">
                 <h2 class="text-xl font-bold mb-4 text-center">Lieux favoris</h2>
                 {% if favoritePlaces|length > 0 %}
