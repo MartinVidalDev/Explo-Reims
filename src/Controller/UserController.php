@@ -34,7 +34,7 @@ class UserController extends AbstractController
         UserPasswordHasherInterface $passwordHasher,
         EntityManagerInterface $entityManager,
     ): Response {
-        $user = $this->getUser();
+        $user = $this->getUser(); // Utilisateur connecté
 
         if (!$user) {
             throw new AccessDeniedException('Vous devez être connecté pour accéder à cette page.');
@@ -44,26 +44,37 @@ class UserController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $oldPassword = $form->get('oldPassword')->getData();
+            $oldPassword = $form->get('current_password')->getData();
+            $newPassword = $form->get('new_password')->getData();
+
+            // Vérifie si l'ancien mot de passe est correct
             if (!$passwordHasher->isPasswordValid($user, $oldPassword)) {
                 $this->addFlash('error', 'Votre ancien mot de passe est incorrect.');
-
-                return $this->redirectToRoute('user_change_password');
+                return $this->redirectToRoute('app_user_change_password');
             }
 
-            $newPassword = $form->get('newPassword')->getData();
+            if ($newPassword !== $form->get('confirm_password')->getData()) {
+                $this->addFlash('error', 'Les mots de passe ne correspondent pas.');
+                return $this->redirectToRoute('app_user_change_password');
+            }
+
+
+            // Hache le nouveau mot de passe
             $hashedPassword = $passwordHasher->hashPassword($user, $newPassword);
             $user->setPassword($hashedPassword);
 
+            // Sauvegarde en base de données
+            $entityManager->persist($user);
             $entityManager->flush();
 
             $this->addFlash('success', 'Votre mot de passe a été modifié avec succès.');
 
-            return $this->redirectToRoute('user_profile');
+            return $this->redirectToRoute('app_user', ['id' => $user->getId()]);
         }
 
         return $this->render('user/change_password.html.twig', [
             'form' => $form->createView(),
         ]);
     }
+
 }
