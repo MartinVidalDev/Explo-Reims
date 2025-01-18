@@ -2,8 +2,21 @@
 
 ## 📖 Introduction
 
-Explo'Reims is a web application that alows users to discover the city of Reims, its monuments and notable places.
+Explo'Reims is a web application that allows users to discover the city of Reims, its monuments and notable places.
 The main feature of the application is the possibility for the users to create and follow itineraries of many places in the city.
+
+## 🗂️ Table of Contents
+
+- [Contributors](#-contributors)
+- [Project Context](#-project-context)
+- [Features](#-features)
+- [Requirements](#-requirements)
+- [Technologies](#️-technologies)
+- [Installation / Configuration](#️-installation--configuration)
+- [Composer scripts](#-composer-scripts)
+- [Project Architecture](#️-project-architecture)
+- [Screenshots](#-screenshots)
+- [Testing the application](#️-testing-the-application)
 
 ## 👥 Contributors
 
@@ -44,7 +57,7 @@ in the University Bachelor of Technology (BUT) in Computer Science.
 - **Node.js**
 - **npm**
 
-## 💻️ Technologies
+## 💻 Technologies
 
 - Backend: **Symfony**
 - Frontend: **Twig**, **Tailwind CSS**
@@ -171,7 +184,7 @@ Here are the available scripts :
 │   ├── Factory/           # Factories
 │   ├── Form/              # Symfony forms
 │   ├── Repository/        # Doctrine repositories
-│   └──  Security/          # Security classes
+│   └── Security/          # Security classes
 ├── templates/         # Twig templates for views
 ├── tests/             # Automated tests
 ├──.env                # Environment variables
@@ -188,9 +201,9 @@ Here are the available scripts :
 ![](screenshots/Database.png)
 
 - **User** : Represents a user of the application.
-- **Place** : Represents a place in Reims.
+- **Place** : Represents a place.
 - **Category** : Represents a category of places.
-- **Itinerary** : Represents an itinerary created by a user.
+- **Itinerary** : Represents an itinerary.
 - **PathOrder** : Represents the order of the places in an itinerary.
 - **Accessibility** : Represents the accessibility of a place, means put in place for disabled people.
 - **Rating** : Represents the rating of a place by a user.
