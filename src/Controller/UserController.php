@@ -34,7 +34,7 @@ class UserController extends AbstractController
         UserPasswordHasherInterface $passwordHasher,
         EntityManagerInterface $entityManager,
     ): Response {
-        $user = $this->getUser(); // Utilisateur connecté
+        $user = $this->getUser();
 
         if (!$user) {
             throw new AccessDeniedException('Vous devez être connecté pour accéder à cette page.');
@@ -47,7 +47,6 @@ class UserController extends AbstractController
             $oldPassword = $form->get('current_password')->getData();
             $newPassword = $form->get('new_password')->getData();
 
-            // Vérifie si l'ancien mot de passe est correct
             if (!$passwordHasher->isPasswordValid($user, $oldPassword)) {
                 $this->addFlash('error', 'Votre ancien mot de passe est incorrect.');
                 return $this->redirectToRoute('app_user_change_password');
@@ -59,11 +58,9 @@ class UserController extends AbstractController
             }
 
 
-            // Hache le nouveau mot de passe
             $hashedPassword = $passwordHasher->hashPassword($user, $newPassword);
             $user->setPassword($hashedPassword);
 
-            // Sauvegarde en base de données
             $entityManager->persist($user);
             $entityManager->flush();
 

@@ -15,7 +15,7 @@ class ChangePasswordType extends AbstractType
             ->add('current_password', PasswordType::class, [
                 'label' => 'Mot de passe actuel',
                 'required' => true,
-                'mapped' => false, // Non lié à l'entité User
+                'mapped' => false,
                 'attr' => [
                     'autocomplete' => 'current-password',
                     'class' => 'form-input',
@@ -24,7 +24,7 @@ class ChangePasswordType extends AbstractType
             ->add('new_password', PasswordType::class, [
                 'label' => 'Nouveau mot de passe',
                 'required' => true,
-                'mapped' => false, // Non lié à l'entité User
+                'mapped' => false,
                 'attr' => [
                     'autocomplete' => 'new-password',
                     'class' => 'form-input',
@@ -33,7 +33,7 @@ class ChangePasswordType extends AbstractType
             ->add('confirm_password', PasswordType::class, [
                 'label' => 'Confirmez le nouveau mot de passe',
                 'required' => true,
-                'mapped' => false, // Non lié à l'entité User
+                'mapped' => false,
                 'attr' => [
                     'autocomplete' => 'new-password',
                     'class' => 'form-input',
