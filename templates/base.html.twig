@@ -57,7 +57,11 @@
                     {% if not is_granted('IS_AUTHENTICATED_FULLY') %}
                         <a href="{{ path('app_login') }}"><i class="bx bxs-user text-3xl pr-2.5"></i></a>
                     {% else %}
-                    <a href="{{ path('app_user', { id: app.user.id }) }}"><i class="bx bxs-user text-3xl pr-2.5"></i></a>
+                        <a href="{{ path('app_user', { id: app.user.id }) }}">
+                            <img src="{{ asset('images/default.jpg') }}"
+                                 alt="Profile Picture"
+                                 class="w-8 h-8 rounded-full border-2 border-black">
+                        </a>
                     {% endif %}
 
                 </div>
