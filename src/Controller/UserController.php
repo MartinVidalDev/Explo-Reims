@@ -14,7 +14,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 class UserController extends AbstractController
 {
-    #[Route('/user{id}', name: 'app_user')]
+    #[Route('/user/{id<\d+>}', name: 'app_user')]
     public function index(int $id, UserRepository $userRepository): Response
     {
         $user = $userRepository->find($id);
