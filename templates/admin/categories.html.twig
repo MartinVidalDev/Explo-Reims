@@ -15,7 +15,7 @@
                 <h2 class="text-black p-2 font-bold dark:text-white">{{ category.name }}</h2>
 
                 <div class="controls box-border flex justify-between items-center pl-0">
-                    <a href="">
+                    <a href="{{ path('app_admin_delete_categories', {id: category.id}) }}">
                         <button class="close-btn bg-transparent p-2 hover:text-white
                     hover:border hover:border-red-600 hover:bg-red-600 hover:rounded-lg
                     outline-none text-red-600 text-xl cursor-pointer">Supprimer
