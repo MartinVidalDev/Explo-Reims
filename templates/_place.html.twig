@@ -7,6 +7,9 @@
         {{ include('itinerary/_update.html.twig') }}
     {% endif %}
     <div class="px-2 pb-2">
+        {% if isGood??false %}
+            {{ include('user/_favorite.html.twig',{isGood:isGood,id:place.id,route:('/place/')}) }}
+        {% endif %}
         <p class="text-dark_blue text-base">{{ place.name }}</p>
         {{ include('_note.html.twig', {place: place}) }}
         <p class="text-dark_blue text-base">{{ place.category.name }}</p>

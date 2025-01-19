@@ -77,11 +77,18 @@ class PlaceRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function searchPlaceWithCatg(string $text): array
+    public function searchPlaceWithCatg(string $text, int $id = null): array
     {
         $res = $this->createQueryBuilder('p')
             ->Select('p', 'c as category')
             ->Join('p.category', 'c');
+
+        if ($id != null) {
+            $res->LeftJoin('p.users', 'u', Expr\Join::WITH, ':id = u.id')
+                ->setParameter('id', $id)
+                ->andWhere('u is null');
+        }
+
         if (!empty($text)) {
             $res->andWhere('(p.name LIKE :val)')
                 ->setParameter('val', '%'.$text.'%');

@@ -19,10 +19,27 @@ class PlaceController extends AbstractController
         PlaceRepository $p,
         #[MapQueryParameter(options: ['regexp' => '[a-zA-Z]+'])] string $search = '',
     ): Response {
-        $places = $p->searchPlaceWithCatg($search);
-
+        $user = $this->getUser();
+        $isgood = null;
+        $place=null;
+        $favoritePlace= null;
+        if ($user) {
+            $isgood = [];
+            $places = $p->searchPlaceWithCatg($search, $user->getId());
+            $favoritePlace = $user->getFavoritePlace();
+            foreach ($places as $place) {
+                $isgood[$place->getId()] = false;
+            }
+            foreach ($favoritePlace as $place) {
+                $isgood[$place->getId()] = true;
+            }
+        } else {
+            $places = $p->searchPlaceWithCatg($search);
+        }
         return $this->render('place/index.html.twig', [
             'places' => $places,
+            'isGood' => $isgood,
+            'favoritePlace' => $favoritePlace,
         ]);
     }
 
@@ -46,7 +63,9 @@ class PlaceController extends AbstractController
                 }
             }
             $user->addFavoritePlace($place);
+            $place->addUser($user);
             $entityManager->flush();
+
             return $this->json(['message' => 'Favoris mis a jour.'], Response::HTTP_OK);
         }
 
@@ -60,11 +79,12 @@ class PlaceController extends AbstractController
         $user = $this->getUser();
         if ($user && $place) {
             $user->removeFavoritePlace($place);
+            $place->removeUser($user);
             $entityManager->flush();
+
             return $this->json(['message' => 'Lieu supprimer des favoris'], Response::HTTP_OK);
         }
 
         return $this->json(['message' => 'Lieu non trouvé.'], Response::HTTP_NOT_FOUND);
     }
-
 }

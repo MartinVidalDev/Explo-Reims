@@ -225,6 +225,7 @@ class ItineraryController extends AbstractController
             // $form->getData() holds the submitted values
             if ($itineraryRepository->countPlaceForOne($itinerary->getId()) < 2) {
                 $this->addFlash('warning', 'Il faut au minimum 2 lieux dans un itinéraire');
+
                 return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
             }
             $itinerary = $form->getData();
@@ -350,8 +351,10 @@ class ItineraryController extends AbstractController
         if ($itinerary) {
             $entityManager->remove($itinerary);
             $entityManager->flush();
+
             return $this->json(['message' => 'Lieu retiré de l\'itineraire.'], Response::HTTP_OK);
         }
+
         return $this->json(['message' => 'Itinéraire ou lieu non trouvé.'], Response::HTTP_NOT_FOUND);
     }
 
@@ -367,7 +370,9 @@ class ItineraryController extends AbstractController
                 }
             }
             $user->addFavoriteItinerary($itinerary);
+            $itinerary->addUsers($user);
             $entityManager->flush();
+
             return $this->json(['message' => 'Favoris mis a jour.'], Response::HTTP_OK);
         }
 
@@ -381,7 +386,9 @@ class ItineraryController extends AbstractController
         $user = $this->getUser();
         if ($user && $itinerary) {
             $user->removeFavoriteItinerary($itinerary);
+            $itinerary->removeUsers($user);
             $entityManager->flush();
+
             return $this->json(['message' => 'Lieu supprimer des favoris'], Response::HTTP_OK);
         }
 
