@@ -3,9 +3,11 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Category;
+use App\Entity\Itinerary;
 use App\Entity\Place;
 use App\Entity\User;
 use App\Form\CategoryType;
+use App\Form\ItineraryType;
 use App\Form\PlaceType;
 use App\Form\UserType;
 use App\Repository\CategoryRepository;
@@ -336,4 +338,93 @@ class AdminController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
+    #[Route('/admin/itineraries', name: 'app_admin_itineraries')]
+    public function showItineraries(ItineraryRepository $itineraryRepository): Response
+    {
+        $itineraries = $itineraryRepository->findAll();
+
+        return $this->render('admin/itinerary/itineraries.html.twig', [
+            'itineraries' => $itineraries,
+        ]);
+    }
+
+    #[Route('/admin/itineraries/create', name: 'app_admin_create_itinerary')]
+    public function createItinerary(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $itinerary = new Itinerary();
+
+        $itinerary->setUser($this->getUser());
+
+        $form = $this->createForm(ItineraryType::class, $itinerary);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($itinerary);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_itineraries');
+        }
+
+        return $this->render('admin/itinerary/create.html.twig', ['form' => $form->createView()]);
+    }
+
+    #[Route('/admin/itineraries/{id}/update', name: 'app_admin_update_itinerary', requirements: ['id' => '\d+'])]
+    public function updateItinerary(Itinerary $itinerary, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(ItineraryType::class, $itinerary);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            $entityManager->persist($itinerary);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_itineraries');
+        }
+
+        return $this->render('admin/itinerary/update.html.twig', [
+            'itinerary' => $itinerary,
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/admin/itineraries/{id}/delete', name: 'app_admin_delete_itinerary', requirements: ['id' => '\d+'])]
+    public function deleteItinerary(Itinerary $itinerary, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, [
+                'label' => 'Supprimer',
+                'attr' => ['class' => 'bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700'],
+            ])
+            ->add('cancel', SubmitType::class, [
+                'label' => 'Annuler',
+                'attr' => ['class' => 'bg-gray-500 text-gray-500 py-2 px-4 rounded hover:bg-gray-600'],
+            ])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $entityManager->remove($itinerary);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'L\'itinéraire a été supprimé avec succès.');
+
+                return $this->redirectToRoute('app_admin_itineraries');
+            }
+
+            return $this->redirectToRoute('app_admin_itineraries');
+        }
+
+        return $this->render('admin/itinerary/delete.html.twig', [
+            'itinerary' => $itinerary,
+            'form' => $form->createView(),
+        ]);
+    }
+
+
 }
