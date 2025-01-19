@@ -21,7 +21,7 @@
                     <a href="{{ path('app_home') }}"><img class="w-10 h-10 ml-2.5 md:hidden" src="{{ asset('images/logo.svg') }}" alt="couronne"/></a>
                     <a href="{{ path('app_home') }}"><h1 class="font-medieval hidden text-4xl font-extrabold ml-3 pt-2 z-40 md:block dark:text-primary">Explo'Reims</h1></a>
                 </div>
-                <div class="z-30 box-border border-t-2 border-zinc-300 fixed bottom-0 left-0 w-full grid content-center md:static md:border-none">
+                <div class="z-30 box-border border-t-2 border-zinc-300 dark:border-gray-700 fixed bottom-0 left-0 w-full grid content-center md:static md:border-none">
                     <ul class="box-border flex justify-around pt-1 bg-primary dark:bg-black font-medieval font-bold md:justify-end md:pt-0 md:text-xl
                                md:pr-5 md:bg-none lg:text-xl">
                         <a href="{{ path('app_home') }}">
@@ -68,7 +68,7 @@
                         <a href="{{ path('app_user', { id: app.user.id }) }}">
                             <img src="{{ asset('images/default.jpg') }}"
                                  alt="Profile Picture"
-                                 class="w-8 h-8 rounded-full border-2 border-black">
+                                 class="w-8 h-8 rounded-full border-2 border-black dark:border-white">
                         </a>
                     {% endif %}
                 </div>
