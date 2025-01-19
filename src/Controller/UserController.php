@@ -18,8 +18,13 @@ class UserController extends AbstractController
     public function index(int $id, UserRepository $userRepository): Response
     {
         $user = $userRepository->find($id);
+
         if (!$user) {
             throw $this->createNotFoundException('Utilisateur introuvable.');
+        }
+
+        if ($this->getUser()->getId() != $id) {
+            return $this->redirectToRoute('app_home');
         }
 
         return $this->render('user/index.html.twig', [
@@ -49,14 +54,15 @@ class UserController extends AbstractController
 
             if (!$passwordHasher->isPasswordValid($user, $oldPassword)) {
                 $this->addFlash('error', 'Votre ancien mot de passe est incorrect.');
+
                 return $this->redirectToRoute('app_user_change_password');
             }
 
             if ($newPassword !== $form->get('confirm_password')->getData()) {
                 $this->addFlash('error', 'Les mots de passe ne correspondent pas.');
+
                 return $this->redirectToRoute('app_user_change_password');
             }
-
 
             $hashedPassword = $passwordHasher->hashPassword($user, $newPassword);
             $user->setPassword($hashedPassword);
@@ -73,5 +79,4 @@ class UserController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
-
 }
