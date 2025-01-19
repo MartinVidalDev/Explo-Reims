@@ -50,9 +50,17 @@
                         </a>
                     </ul>
                 </div>
+
                 <div class="flex flex-row">
                     {% block research %}
                     {% endblock %}
+
+                    <div class="flex flex-row relative w-10">
+                        <input type="checkbox" name="toggle_dark_mode" id="tdm"
+                               class="bx bx-moon dark:text-primary bx-md theme-switch absolute block appearance-none cursor-pointer">
+                        <label for="tdm" class="bx bxs-moon bx-md theme-switch-label block overflow-hidden
+                    cursor-pointer"></label>
+                    </div>
 
                     {% if not is_granted('IS_AUTHENTICATED_FULLY') %}
                         <a href="{{ path('app_login') }}"><i class="bx bxs-user dark:text-primary text-3xl pr-2.5"></i></a>
@@ -63,13 +71,6 @@
                                  class="w-8 h-8 rounded-full border-2 border-black">
                         </a>
                     {% endif %}
-
-                </div>
-                <div class="flex flex-row">
-                    <input type="checkbox" name="toggle_dark_mode" id="tdm"
-                           class="bx bx-moon dark:text-primary bx-md theme-switch absolute block appearance-none cursor-pointer">
-                    <label for="tdm" class="bx bxs-moon bx-md theme-switch-label block overflow-hidden
-                    cursor-pointer"></label>
                 </div>
             </div>
         </nav>
