@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Repository\CategoryRepository;
+use App\Repository\PlaceRepository;
 use App\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -14,19 +15,19 @@ class CategoryController extends AbstractController
     #[Route('/category', name: 'app_category')]
     public function index(CategoryRepository $categoryRepository, UserRepository $userRepository): Response
     {
-        $categories = $categoryRepository->findAllWithcategory();
+        $categories = $categoryRepository->findAllWithPlace();
 
         $user = $this->getUser();
         $isgood = null;
         if ($user) {
             $isgood = [];
             foreach ($categories as $category) {
-                foreach ($category->getcategorys() as $category) {
-                    $isgood[$category->getId()] = false;
+                foreach ($category->getPlaces() as $place) {
+                    $isgood[$place->getId()] = false;
                 }
             }
-            foreach ($user->getFavoritecategory() as $category) {
-                $isgood[$category->getId()] = true;
+            foreach ($user->getFavoritePlace() as $place) {
+                $isgood[$place->getId()] = true;
             }
         }
 

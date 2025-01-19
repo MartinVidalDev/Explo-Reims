@@ -36,7 +36,7 @@
                 </div>
             </section>
         </div>
-        <div id="places" data-places="{{ places|json_encode|e('html_attr') }}"></div>
+        <div id="places" class="mt-8" data-places="{{ places|json_encode|e('html_attr') }}"></div>
 
         <div class="shadow-itinerary-map-shadow flex-shrink-0 rounded md:w-1/2">
             <div id="map" class="h-40 md:h-full z-10"></div>
@@ -44,4 +44,5 @@
 
         <script src="{{ asset('js/itinerary-map.js') }}"></script>
     </main>
+    {{ include('_footer.html.twig') }}
 {% endblock %}

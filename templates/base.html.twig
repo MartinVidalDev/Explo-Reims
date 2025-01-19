@@ -55,11 +55,11 @@
                     {% block research %}
                     {% endblock %}
 
-                    <div class="flex flex-row relative w-10">
+                    <div class="flex flex-row relative w-10 items-center">
                         <input type="checkbox" name="toggle_dark_mode" id="tdm"
-                               class="bx bx-moon dark:text-primary bx-md theme-switch absolute block appearance-none cursor-pointer text-xl">
-                        <label for="tdm" class="bx bxs-moon bx-md theme-switch-label block overflow-hidden
-                    cursor-pointer text-xl"></label>
+                               class="bx bx-moon dark:text-primary bx-md theme-switch absolute block appearance-none cursor-pointer text-xl-center">
+                        <label for="tdm" class="bx bx-moon bx-md theme-switch-label block overflow-hidden
+                    cursor-pointer text-lg"></label>
                     </div>
 
                     {% if not is_granted('IS_AUTHENTICATED_FULLY') %}
