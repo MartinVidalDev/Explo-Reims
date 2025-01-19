@@ -9,11 +9,11 @@
     {% for place in places %}
         <div class="z-50 grid place-items-center min-h-full">
             <dialog class="dialog-{{ place.id }} w-full max-w-sm border border-white_smoke rounded-sm
-                           text-left p-2">
-                <h2 class="text-black p-2 font-bold">{{ place.name }}</h2>
-                <h3 class="mb-2 text-black pl-2 italic text-sm">{{ place.address }}</h3>
-                <p class="mb-6 text-slate-700 p-2 text-sm">{{ place.description }}</p>
-                <dl class="pl-2">
+                           text-left p-2 dark:bg-dark_cards">
+                <h2 class="text-black p-2 font-bold dark:text-white">{{ place.name }}</h2>
+                <h3 class="mb-2 text-black pl-2 italic text-sm dark:text-white">{{ place.address }}</h3>
+                <p class="mb-6 text-slate-700 p-2 text-sm dark:text-white">{{ place.description }}</p>
+                <dl class="pl-2 dark:text-white">
                     <dt class="font-semibold">Latitude</dt>
                     <dd class="ml-4">{{ place.latitude }}</dd>
 
