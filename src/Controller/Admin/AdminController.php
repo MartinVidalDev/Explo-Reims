@@ -132,7 +132,7 @@ class AdminController extends AbstractController
             ])
             ->add('cancel', SubmitType::class, [
                 'label' => 'Annuler',
-                'attr' => ['class' => 'z-50 bg-gray-500 text-black py-2 px-4 rounded hover:bg-gray-500'],
+                'attr' => ['class' => 'z-50 bg-gray-500 text-black dark:text-white dark:bg-[#313438] py-2 px-4 rounded hover:bg-gray-500'],
             ])
             ->getForm();
 
@@ -216,7 +216,7 @@ class AdminController extends AbstractController
             ])
             ->add('cancel', SubmitType::class, [
                 'label' => 'Annuler',
-                'attr' => ['class' => 'z-50 bg-gray-400 text-black py-2 px-4 rounded hover:bg-gray-500'],
+                'attr' => ['class' => 'z-50 bg-gray-400 text-black dark:text-white dark:bg-[#313438] py-2 px-4 rounded hover:bg-gray-500'],
             ])
             ->getForm();
 
@@ -314,7 +314,7 @@ class AdminController extends AbstractController
             ])
             ->add('cancel', SubmitType::class, [
                 'label' => 'Annuler',
-                'attr' => ['class' => 'z-50 bg-gray-500 text-gray-500 py-2 px-4 rounded hover:bg-gray-500'],
+                'attr' => ['class' => 'z-50 bg-gray-500 text-black dark:text-white dark:bg-[#313438] py-2 px-4 rounded hover:bg-gray-500'],
             ])
             ->getForm();
 
@@ -401,7 +401,7 @@ class AdminController extends AbstractController
             ])
             ->add('cancel', SubmitType::class, [
                 'label' => 'Annuler',
-                'attr' => ['class' => 'bg-gray-500 text-gray-500 py-2 px-4 rounded hover:bg-gray-600'],
+                'attr' => ['class' => 'bg-gray-500 text-gray-500 dark:text-white py-2 px-4 rounded hover:bg-gray-600'],
             ])
             ->getForm();
 
