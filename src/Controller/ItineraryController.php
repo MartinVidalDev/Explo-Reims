@@ -209,7 +209,7 @@ class ItineraryController extends AbstractController
         return $this->redirectToRoute('app_update_itinerary', ['id' => $itinerary->getId()]);
     }
 
-    #[Route('/itinerary/update/{id}', name: 'app_update_itinerary')]
+    #[Route('/itinerary/update/{id}', name: 'app_update_itinerary',  requirements: ['id' => '\d+'])]
     public function update(
         #[MapEntity(expr: 'repository.findWithPlace(id)')] ?Itinerary $itinerary,
         Request $request,
