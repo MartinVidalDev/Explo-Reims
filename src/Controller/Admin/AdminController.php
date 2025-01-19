@@ -336,4 +336,14 @@ class AdminController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
+    #[Route('/admin/itineraries', name: 'app_admin_itineraries')]
+    public function showItineraries(ItineraryRepository $itineraryRepository): Response
+    {
+        $itineraries = $itineraryRepository->findAll();
+
+        return $this->render('admin/itinerary/itineraries.html.twig', [
+            'itineraries' => $itineraries,
+        ]);
+    }
 }
