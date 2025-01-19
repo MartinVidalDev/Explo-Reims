@@ -53,7 +53,7 @@ class PlaceController extends AbstractController
     }
 
     #[Route('/place/{slug}', name: 'app_place_incorrect')]
-    public function updateIncorrect(): RedirectResponse
+    public function placeIdIncorrect(): RedirectResponse
     {
         return $this->redirectToRoute('app_place');
     }
