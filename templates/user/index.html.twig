@@ -12,8 +12,8 @@
         </button>
 
         <!-- Drop-down burger menu -->
-        <div id="burger-menu" class="fixed top-0 w-64 h-full bg-gray-800 text-white transition-all duration-300 -left-[300px] z-40">
-            <ul class="flex flex-col space-y-4 mt-24 p-5"> <!-- Augmenter 'mt-16' à 'mt-24' -->
+        <div id="burger-menu" class="fixed top-0 w-64 h-full bg-gray-800 text-white transition-all duration-300 -left-[300px] z-40 flex items-center">
+            <ul class="flex flex-col space-y-8 p-5">
                 <li><a href="{{ path('app_home') }}" class="text-lg hover:text-gray-300">Accueil</a></li>
                 <li><a href="{{ path('app_place') }}" class="text-lg hover:text-gray-300">Lieux</a></li>
                 <li><a href="{{ path('app_itinerary') }}" class="text-lg hover:text-gray-300">Parcours</a></li>
