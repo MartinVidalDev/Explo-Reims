@@ -58,7 +58,7 @@ body {
 
 @layer components {
     .input-field {
-        @apply w-full p-2 border border-gray-300 bg-white text-gray-900 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+        @apply w-full p-2 border border-gray-300 bg-white dark:bg-dark_bg dark:text-white dark:border-[#313438] text-gray-900 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
     }
 }
 
@@ -114,3 +114,7 @@ body {
 }
 
 /* End of the CSS code for forms */
+
+* {
+    @apply transition-colors duration-200;
+}

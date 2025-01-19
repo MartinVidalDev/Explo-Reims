@@ -28,6 +28,8 @@ module.exports = {
         menu_head: '#8da2fb',
         white_smoke: '#efefef',
         p_admin: '#5850ec',
+        dark_bg: '#272727',
+        dark_cards: '#121212',
       },
       boxShadow: {
         'map-button': '2px 4px 0px 0px rgba(0, 0, 0, 0.77)',
@@ -70,5 +72,6 @@ module.exports = {
   plugins: [
     require('tailwind-scrollbar')
   ],
+  darkMode: "class",
 }
 
