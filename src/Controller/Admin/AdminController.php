@@ -3,9 +3,11 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Category;
+use App\Entity\Itinerary;
 use App\Entity\Place;
 use App\Entity\User;
 use App\Form\CategoryType;
+use App\Form\ItineraryType;
 use App\Form\PlaceType;
 use App\Form\UserType;
 use App\Repository\CategoryRepository;
@@ -345,5 +347,26 @@ class AdminController extends AbstractController
         return $this->render('admin/itinerary/itineraries.html.twig', [
             'itineraries' => $itineraries,
         ]);
+    }
+
+    #[Route('/admin/itineraries/create', name: 'app_admin_create_itinerary')]
+    public function createItinerary(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $itinerary = new Itinerary();
+
+        $itinerary->setUser($this->getUser());
+
+        $form = $this->createForm(ItineraryType::class, $itinerary);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($itinerary);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_itineraries');
+        }
+
+        return $this->render('admin/itinerary/create.html.twig', ['form' => $form->createView()]);
     }
 }
