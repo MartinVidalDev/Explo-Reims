@@ -4,19 +4,19 @@
     Édition des parcours
 {% endblock %}
 
-{% set tdClass = 'border-y-2 border-zinc-100 py-3 px-2 lg:py-4 lg:px-3' %}
-{% set thClass = 'font-poppins py-3 px-2 bg-[#EDF3F9] lg:py-4 lg:px-3' %}
+{% set tdClass = 'border-y-2 border-zinc-100 py-3 px-2 lg:py-4 lg:px-3 dark:text-white dark:border-[#313438]' %}
+{% set thClass = 'font-poppins py-3 px-2 bg-[#EDF3F9] lg:py-4 lg:px-3 dark:bg-[#21252A] dark:text-white' %}
 
 {% block body %}
 
     {% for itinerary in itineraries %}
         <div class="z-50 grid place-items-center min-h-full">
-            <dialog class="dialog-{{ itinerary.id }} w-full max-w-sm border border-white_smoke rounded-sm text-left p-4">
+            <dialog class="dialog-{{ itinerary.id }} w-full max-w-sm border border-white_smoke rounded-sm text-left p-4 dark:bg-dark_cards">
                 <div class="flex flex-col">
-                    <div class="flex justify-between items-center">
+                    <div class="flex justify-between items-center dark:text-white">
                         <div class="flex flex-col">
                             <div>
-                                <h2 class="text-black font-bold">{{ itinerary.name }}</h2>
+                                <h2 class="text-black font-bold dark:text-white">{{ itinerary.name }}</h2>
                                 <p class="italic">{{ itinerary.description }}</p>
                             </div>
                             <div>
@@ -67,10 +67,10 @@
         </div>
     {% endfor %}
 
-    <div class="flex flex-col bg-white px-2 py-3 border border-slate-500 rounded-lg flex-grow overflow-x-auto max-w-full">
+    <div class="flex flex-col bg-white px-2 py-3 md:px-4 md:py-5 lg:px-6 lg:py-7 border border-slate-500 rounded-lg flex-grow overflow-x-auto max-w-full dark:bg-dark_cards">
         <div class="flex justify-between items-center">
             <div>
-                <h1 class="text-base mb-3 md:text-2xl lg:text-4xl font-poppins">Liste des parcours</h1>
+                <h1 class="text-base mb-3 md:text-2xl lg:text-4xl font-poppins dark:text-white">Liste des parcours</h1>
             </div>
             <div class="flex">
                 <a href="{{ path('app_admin_create_itinerary') }}"><button class="md:hidden bg-green-500 text-white rounded-full py-1 px-3 mb-3"><span class="las la-plus"></span></button></a>
