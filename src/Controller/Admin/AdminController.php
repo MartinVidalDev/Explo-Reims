@@ -401,7 +401,7 @@ class AdminController extends AbstractController
             ])
             ->add('cancel', SubmitType::class, [
                 'label' => 'Annuler',
-                'attr' => ['class' => 'bg-gray-500 text-gray-500 py-2 px-4 rounded hover:bg-gray-600'],
+                'attr' => ['class' => 'bg-gray-500 text-gray-500 dark:text-white py-2 px-4 rounded hover:bg-gray-600'],
             ])
             ->getForm();
 
