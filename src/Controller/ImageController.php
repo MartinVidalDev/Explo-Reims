@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\Image;
+use App\Repository\ImageRepository;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -35,9 +36,9 @@ class ImageController extends AbstractController
     }
 
     #[Route('/image/place/{id}', name: 'app_imageByPlaceId', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function imageByPlaceId(#[MapEntity(expr: 'repository.getOneImageByPlaceId(id)')] ?Image $image): Response
+    public function imageByPlaceId(Int $id, ImageRepository $imageRepository): Response
     {
-        dump($image);
+        $image = $imageRepository->getOneImageByPlaceId($id);
         if (null == $image) {
             $rendu = file_get_contents($this->getParameter('kernel.project_dir').'/public/images/default.jpg'); // read the default image
         } else {
