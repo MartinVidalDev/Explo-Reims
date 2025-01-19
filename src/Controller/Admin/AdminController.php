@@ -391,5 +391,40 @@ class AdminController extends AbstractController
         ]);
     }
 
+    #[Route('/admin/itineraries/{id}/delete', name: 'app_admin_delete_itinerary', requirements: ['id' => '\d+'])]
+    public function deleteItinerary(Itinerary $itinerary, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, [
+                'label' => 'Supprimer',
+                'attr' => ['class' => 'bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700'],
+            ])
+            ->add('cancel', SubmitType::class, [
+                'label' => 'Annuler',
+                'attr' => ['class' => 'bg-gray-500 text-gray-500 py-2 px-4 rounded hover:bg-gray-600'],
+            ])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $entityManager->remove($itinerary);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'L\'itinéraire a été supprimé avec succès.');
+
+                return $this->redirectToRoute('app_admin_itineraries');
+            }
+
+            return $this->redirectToRoute('app_admin_itineraries');
+        }
+
+        return $this->render('admin/itinerary/delete.html.twig', [
+            'itinerary' => $itinerary,
+            'form' => $form->createView(),
+        ]);
+    }
+
 
 }
