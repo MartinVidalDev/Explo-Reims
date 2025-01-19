@@ -369,4 +369,27 @@ class AdminController extends AbstractController
 
         return $this->render('admin/itinerary/create.html.twig', ['form' => $form->createView()]);
     }
+
+    #[Route('/admin/itineraries/{id}/update', name: 'app_admin_update_itinerary', requirements: ['id' => '\d+'])]
+    public function updateItinerary(Itinerary $itinerary, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(ItineraryType::class, $itinerary);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            $entityManager->persist($itinerary);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_admin_itineraries');
+        }
+
+        return $this->render('admin/itinerary/update.html.twig', [
+            'itinerary' => $itinerary,
+            'form' => $form->createView(),
+        ]);
+    }
+
+
 }
