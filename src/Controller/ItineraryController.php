@@ -11,6 +11,7 @@ use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -187,6 +188,12 @@ class ItineraryController extends AbstractController
         ]);
     }
 
+    #[Route('/itinerary/{slug}', name: 'app_itinerary_incorrect')]
+    public function itineraryIdIncorrect(): RedirectResponse
+    {
+        return $this->redirectToRoute('app_itinerary');
+    }
+
     #[Route('/itinerary/create', name: 'app_create_itinerary')]
     public function create(
         EntityManagerInterface $entityManager,
@@ -278,6 +285,12 @@ class ItineraryController extends AbstractController
             'places' => $places,
             'Route' => 'update',
         ]);
+    }
+
+    #[Route('/itinerary/update/{slug}', name: 'app_itinerary_update_incorrect')]
+    public function updateIncorrect(): RedirectResponse
+    {
+        return $this->redirectToRoute('app_itinerary');
     }
 
     #[Route('/itinerary/add', name: 'app_itinerary_add', methods: ['POST'])]
