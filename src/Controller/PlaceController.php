@@ -22,8 +22,8 @@ class PlaceController extends AbstractController
     ): Response {
         $user = $this->getUser();
         $isgood = null;
-        $place=null;
-        $favoritePlace= null;
+        $place = null;
+        $favoritePlace = null;
         if ($user) {
             $isgood = [];
             $places = $p->searchPlaceWithCatg($search, $user->getId());
@@ -37,6 +37,7 @@ class PlaceController extends AbstractController
         } else {
             $places = $p->searchPlaceWithCatg($search);
         }
+
         return $this->render('place/index.html.twig', [
             'places' => $places,
             'isGood' => $isgood,
@@ -45,8 +46,12 @@ class PlaceController extends AbstractController
     }
 
     #[Route('/place/{id}', name: 'app_placeById', requirements: ['id' => '\d+'])]
-    public function placeById(#[MapEntity(expr: 'repository.findAllForOne(id)')] Place $place): Response
+    public function placeById(#[MapEntity(expr: 'repository.findAllForOne(id)')] ?Place $place = null): Response
     {
+        if (!$place) {
+            return $this->redirectToRoute('app_place');
+        }
+
         return $this->render('place/placeById.html.twig', [
             'place' => $place,
         ]);
