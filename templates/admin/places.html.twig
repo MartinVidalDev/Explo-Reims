@@ -2,8 +2,8 @@
 
 {% block title %}Lieux{% endblock %}
 
-{% set tdClass = 'border-y-2 border-zinc-100 py-3 px-2 lg:py-4 lg:px-3' %}
-{% set thClass = 'font-poppins py-3 px-2 bg-[#EDF3F9] lg:py-4 lg:px-3' %}
+{% set tdClass = 'border-y-2 border-zinc-100 py-3 px-2 lg:py-4 lg:px-3 dark:text-white dark:border-[#313438]' %}
+{% set thClass = 'font-poppins py-3 px-2 bg-[#EDF3F9] lg:py-4 lg:px-3 dark:bg-[#21252A] dark:text-white' %}
 
 {% block body %}
     {% for place in places %}
@@ -38,18 +38,13 @@
             </dialog>
         </div>
     {% endfor %}
-    <div class="flex flex-col bg-white px-2 py-3 border border-slate-500 rounded-lg flex-grow overflow-x-auto max-w-full">
+    <div class="flex flex-col bg-white px-2 py-3 md:px-4 md:py-5 lg:px-6 lg:py-7 border border-slate-500 rounded-lg flex-grow overflow-x-auto max-w-full dark:bg-dark_cards">
         <div class="flex justify-between items-center">
             <div>
-                <h1 class="text-base mb-3 md:text-2xl lg:text-4xl font-poppins">Liste des lieux</h1>
+                <h1 class="text-base mb-3 md:text-2xl lg:text-4xl font-poppins dark:text-white">Liste des lieux</h1>
             </div>
             <div class="flex">
-                <form id="delete-form" method="post" action="{{ path('app_admin_delete_selected_places') }}">
-                    <div id="ids-container"></div>
-                    <button type="submit" class="hidden bg-red-500 text-white rounded-full py-1 px-3 mb-3 disabled:bg-red-400 md:inline-block lg:text-base mr-1.5 lg:mr-8" disabled>
-                        <span class="las la-trash md:mr-1"></span>Supprimer
-                    </button>
-                </form>
+                <a href="{{ path('app_admin_create_places') }}"><button class="md:hidden bg-green-500 text-white rounded-full py-1 px-3 mb-3"><span class="las la-plus"></span></button></a>
                 <a href="{{ path('app_admin_create_places') }}"><button class="hidden md:block bg-green-500 text-white rounded-full py-1 px-3 mb-3 lg:text-base lg:mr-8"><span class="las la-plus md:mr-1"></span>Ajouter</button></a>
             </div>
         </div>
