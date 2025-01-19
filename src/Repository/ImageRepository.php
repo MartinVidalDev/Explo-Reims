@@ -19,8 +19,7 @@ class ImageRepository extends ServiceEntityRepository
     public function getOneImageByPlaceId(int $placeId): ?Image
     {
         return $this->createQueryBuilder('i')
-            ->innerJoin('i.place', 'p')
-            ->where('p.id = :placeId')
+            ->innerJoin('i.place', 'p', 'WITH', 'p.id = :placeId')
             ->setParameter('placeId', $placeId)
             ->setMaxResults(1)
             ->getQuery()
