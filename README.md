@@ -12,11 +12,11 @@ The main feature of the application is the possibility for the users to create a
 - [Features](#-features)
 - [Requirements](#-requirements)
 - [Technologies](#️-technologies)
+- [Testing the application](#️-testing-the-application)
 - [Installation / Configuration](#️-installation--configuration)
 - [Composer scripts](#-composer-scripts)
 - [Project Architecture](#️-project-architecture)
 - [Screenshots](#-screenshots)
-- [Testing the application](#️-testing-the-application)
 
 ## 👥 Contributors
 
@@ -62,6 +62,19 @@ in the University Bachelor of Technology (BUT) in Computer Science.
 - Backend: **Symfony**
 - Frontend: **Twig**, **Tailwind CSS**
 - Database: **MySQL**
+
+## 🛠️ Testing the application
+
+You can access the online application at the following address : [Explo'Reims](https://2A4V3-31UVM0129.ad-urca.univ-reims.fr/)
+
+⚠️ You must be connected to the IUT VPN to access the application in production. ⚠️
+
+Our application is hosted on an apache2 server on our virtual machine **sae301.vv**.
+
+In the development context, here are some users you can use to log to the app, all of them having the password **test** :
+
+- Admin : **admin@example.com**, **root@example.com**
+- User : **alain.proviste@example.com**
 
 ## 🚀 Installation / Configuration
 
@@ -145,6 +158,21 @@ Then run the command that you can find on the Symfony website, : [Symfony CLI](h
 
 >  💡 If you don't have a DB, it will be created with “yourBDName” in all cases.
 
+### Create the fixtures
+
+Run the following command :
+
+```bash
+composer db
+```
+
+### Launch the local server in dev environment
+
+Run the following command :
+
+```bash
+composer start-dev
+```
 
 ## 📝 Composer scripts
 
@@ -327,11 +355,3 @@ The same principle applies to the categories, itineraries and users.
 ![Users list](screenshots/user_crud.png)
 
 A notable difference is that you can see the roles of the users.
-
-
-## 🛠️ Testing the application
-
-In the development context, here are some users you can use to log to the app, all of them having the password **test** :
-
-- Admin : **admin@example.com**, **root@example.com**
-- User : **alain.proviste@example.com**
