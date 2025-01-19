@@ -30,8 +30,8 @@ const removeFav = async (id,route) => {
         button.classList.replace('text-red-500', 'text-black');
         button.classList.replace('bxs-heart', 'bx-heart');
         document.getElementById('pasFavoris').appendChild(element);
-        let children = [].slice.call(document.getElementById('favoris').children)
-        let nb = children.length;
+        //let children = [].slice.call()
+        let nb = document.getElementById('favoris').children.length;
         if (nb < 1) {
             document.getElementById('text').classList.remove('hidden')
         }

@@ -25,8 +25,8 @@
             <div class="flex-1 border-t-4 border-dark_gold"></div>
         </div>
             {% if not favoritePlace is empty %}
-                <p id = "text" class="font-montserrat hidden text-dark_blue dark:text-primary italic font-medium text-center">N'hésitez pas a ajouter des Favoris avec le <span class = "bx bx-heart dark:text-white"></span>.</p>
-                <div id ="pasFavoris" class =" flex flex-row flex-wrap justify-center">
+                <p id = "text" class="font-montserrat hidden text-dark_blue dark:text-primary italic font-medium text-center">N'hésitez pas a ajouter des Favoris avec le <span class = "bx bx-heart"></span>.</p>
+                <div id ="favoris" class =" flex flex-row flex-wrap justify-center">
                     {% for place in favoritePlace %}
                         {{ include('_place.html.twig', {place: place}) }}
                     {% endfor %}
