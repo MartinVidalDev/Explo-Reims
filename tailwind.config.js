@@ -4,6 +4,7 @@ module.exports = {
     "./assets/**/*.js",
     "./templates/**/*.html.twig",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
@@ -19,8 +20,10 @@ module.exports = {
         gold: '#c7aa5f',
         almond_pastel: '#FEF0CB',
         dark_blue: '#0D234B',
+        l_dark_blue:'#25395d',
         dark_gold: '#B79629',
         burgundy_red: '#540321',
+        l_burgundy_red: '#76354d',
         main_admin: '#1a202e',
         menu_head: '#8da2fb',
         white_smoke: '#efefef',

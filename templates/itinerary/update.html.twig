@@ -20,7 +20,7 @@
             <ul>
                 <form class="m-2 p-2 bg-white rounded-sm right-0 flex flex-col " action="{{ path('app_update_itinerary', {id: itinerary.id}) }}" method ="GET">
                     <input class="rounded-sm mb-1" type="search" placeholder="recherche" name="search">
-                    <button class="bg-green-500 rounded-sm" type="submit">recherche</button>
+                    <button class="bg-green-500 dark:bg-green-900 rounded-sm" type="submit">recherche</button>
                 </form>
             </ul>
         </nav>
@@ -30,9 +30,9 @@
 {% block body %}
     <main class="font-montserrat max-w-6xl mx-auto px-5 pt-10">
         {% if Route == 'create' %}
-            <h1 class="text-dark_blue font-bold text-2xl md:text-4xl font-medieval">Création d'un itinéraire</h1>
+            <h1 class="text-dark_blue dark:text-primary font-bold text-2xl md:text-4xl font-medieval">Création d'un itinéraire</h1>
         {% else %}
-            <h1 class="text-dark_blue font-bold text-2xl md:text-4xl font-medieval">Modification du parcours</h1>
+            <h1 class="text-dark_blue dark:text-primary font-bold text-2xl md:text-4xl font-medieval">Modification du parcours</h1>
         {% endif %}
         {% for warning in app.flashes('notice') %}
             {% set Route = warning %}
@@ -42,7 +42,7 @@
         <div class="flex flex-col w-full mt-4 mb-6">
             {{ form_row(form.name, {
                 label: 'Nom de l\'itinéraire',
-                label_attr: {class: 'text-dark_blue font-semibold md:text-lg'},
+                label_attr: {class: 'text-dark_blue dark:text-primary font-semibold md:text-lg'},
                 attr: {
                     class: 'form-input p-1 text-sm md:text-base',
                     placeholder: 'Kayoux'
@@ -50,7 +50,7 @@
             }) }}
             {{ form_row(form.description,{
                 label: 'Description',
-                label_attr: {class: 'text-dark_blue font-semibold md:text-lg'},
+                label_attr: {class: 'text-dark_blue dark:text-primary font-semibold md:text-lg'},
                 attr: {
                     class: 'form-input p-1 resize-none text-sm md:text-base h-32',
                     placeholder: 'Expliquez brièvement le trajet'
@@ -68,7 +68,7 @@
         <input type="hidden" id="itinerary-id" value="{{ itinerary.id }}">
         <div class="justify-around rounded"></div>
         <div class ="flex flex-col mb-20 flex-wrap align-center">
-            <h2 class="text-xl md:text-2xl text-dark_blue font-bold">Ajouter / Supprimer un Lieu</h2>
+            <h2 class="text-xl md:text-2xl text-dark_blue dark:text-primary font-bold">Ajouter / Supprimer un Lieu</h2>
             <div id = "places-list" class ="flex flex-col md:flex-row mt-4 flex-wrap justify-center">
                 {% set pos = 0 %}
                     {% for pathOrder in itinerary.pathOrder %}
