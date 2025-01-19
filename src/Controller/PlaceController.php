@@ -7,6 +7,7 @@ use App\Repository\PlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -49,6 +50,12 @@ class PlaceController extends AbstractController
         return $this->render('place/placeById.html.twig', [
             'place' => $place,
         ]);
+    }
+
+    #[Route('/place/{slug}', name: 'app_place_incorrect')]
+    public function updateIncorrect(): RedirectResponse
+    {
+        return $this->redirectToRoute('app_place');
     }
 
     #[Route('/place/favoris/add', name: 'app_add_favoris_place', methods: ['POST'])]
